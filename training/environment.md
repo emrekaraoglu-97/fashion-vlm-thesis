@@ -60,8 +60,9 @@ pip install "deepspeed==0.18.9"     # multi-GPU only; README recommendation
 pip install "flash-attn==2.8.3" --no-build-isolation   # pinned in install_all.sh; needs a matching torch/CUDA wheel
 ```
 
-Without flash-attn, leave `--attn_impl` unset and ms-swift uses whatever
-the model config says (sdpa). `--padding_free` and `--packing` want
+Without flash-attn, leave `--attn_impl` unset; the docs say ms-swift then
+reads it from the model's `config.json`, which for Qwen2.5-VL means the
+transformers default (sdpa). `--padding_free` and `--packing` want
 flash-attn, so those stay off on a machine where it does not build.
 
 Finish with `pip check` and `pip freeze > training/requirements.lock.txt`
@@ -94,7 +95,7 @@ from Hugging Face (`--use_hf true`), about 7.5 GB.
 ```bash
 CUDA_VISIBLE_DEVICES=0 \
 MAX_PIXELS=1003520 \
-ROOT_IMAGE_DIR=datasets/processed/smoke \
+ROOT_IMAGE_DIR=$PWD/datasets/processed/smoke \
 swift sft \
     --model Qwen/Qwen2.5-VL-3B-Instruct \
     --use_hf true \
@@ -119,10 +120,14 @@ swift sft \
     --output_dir output/smoke
 ```
 
-What to look at in the log. Near the top ms-swift prints the trainable
-parameter count; for LLM-only LoRA at rank 8 on the 3B it should be a few
-million, and the module list should contain `language_model` names only,
-nothing under `visual`. The warning `none of the inputs have
+What to look at in the log. Before training starts ms-swift logs the whole
+module tree (`model: ...`) and then `model_parameter_info` with the
+trainable count. The `lora_A`/`lora_B` wrappers should appear under the
+language model only, nothing under `visual`, and the trainable count for
+rank 8 on the 3B should be a few million out of 3.75 billion. (For
+multimodal models ms-swift turns `all-linear` into a regex, so
+`adapter_config.json` in the checkpoint shows a pattern rather than a
+list; that is normal.) The warning `none of the inputs have
 requires_grad=True` is expected with the ViT frozen (FAQ Q7). The loss
 should be a finite number from step 1 and drift down over ten steps. If
 rows get dropped with a "truncation" message, `--max_length` is too small
@@ -134,7 +139,7 @@ Then check the adapter loads and answers on the held-out rows:
 ```bash
 CUDA_VISIBLE_DEVICES=0 \
 MAX_PIXELS=1003520 \
-ROOT_IMAGE_DIR=datasets/processed/smoke \
+ROOT_IMAGE_DIR=$PWD/datasets/processed/smoke \
 swift infer \
     --adapters output/smoke/v0-xxx/checkpoint-10 \
     --load_data_args true \

@@ -1,0 +1,162 @@
+# Sources used for the evaluation and related-work notes
+
+Reading pass of 2026-10-18. These are the pages I actually opened or whose
+listing I used to confirm a venue. Search queries themselves are not listed.
+
+## Fashion VQA and attribute evaluation
+
+- https://arxiv.org/abs/2208.11253v1 (FashionVQA, arXiv page)
+- https://openaccess.thecvf.com/content/CVPR2023W/CVFAD/papers/Wang_FashionVQA_A_Domain-Specific_Visual_Question_Answering_System_CVPRW_2023_paper.pdf (FashionVQA, CVPRW 2023 PDF, evaluation details)
+- https://arxiv.org/pdf/2603.02658 (OmniFashion)
+- https://arxiv.org/abs/2601.15711v1 (Shukla and Sonalkar, three-tier attribute evaluation)
+- https://arxiv.org/abs/2507.07079v1 (attribute confusion in fashion text-to-image; read, not cited)
+- https://arxiv.org/abs/1505.00468 (VQA)
+- https://openaccess.thecvf.com/content_iccv_2015/html/Antol_VQA_Visual_Question_ICCV_2015_paper.html (VQA, ICCV 2015 listing)
+- https://arxiv.org/abs/1612.00837 (VQA v2)
+- https://openaccess.thecvf.com/content_cvpr_2017/html/Goyal_Making_the_v_CVPR_2017_paper.html (VQA v2, CVPR 2017 listing)
+- https://arxiv.org/abs/1809.02156 (CHAIR)
+- https://aclanthology.org/D18-1437/ (CHAIR, EMNLP 2018 listing)
+- https://arxiv.org/abs/2305.10355 (POPE)
+- https://aclanthology.org/2023.emnlp-main.20/ (POPE, EMNLP 2023 listing)
+- https://arxiv.org/abs/2308.02490 (MM-Vet)
+- https://icml.cc/virtual/2024/poster/34344 (MM-Vet, ICML 2024 listing)
+- https://arxiv.org/abs/2307.06281 and https://arxiv.org/html/2307.06281v5 (MMBench, including CircularEval details)
+- https://link.springer.com/chapter/10.1007/978-3-031-72658-3_13 (MMBench, ECCV 2024 listing)
+
+## Outfit compatibility
+
+- https://ar5iv.labs.arxiv.org/html/1803.09196 (Vasileva et al., type-aware embeddings, protocol details)
+- https://openaccess.thecvf.com/content_ECCV_2018/html/Mariya_Vasileva_Learning_Type-Aware_Embeddings_ECCV_2018_paper.html (ECCV 2018 listing)
+- https://arxiv.org/abs/1707.05691 (Han et al., bi-LSTM)
+- https://api.crossref.org/works/10.1145/3123266.3123394 (Han et al., MM '17 record)
+- https://arxiv.org/abs/1902.03646 (Cucurull et al.)
+- https://openaccess.thecvf.com/content_CVPR_2019/html/Cucurull_Context-Aware_Visual_Compatibility_Prediction_CVPR_2019_paper.html (CVPR 2019 listing)
+- https://arxiv.org/abs/1912.08967 (Lin et al., CSA-Net)
+- https://openaccess.thecvf.com/content_CVPR_2020/html/Lin_Fashion_Outfit_Complementary_Item_Retrieval_CVPR_2020_paper.html (CVPR 2020 listing)
+- https://arxiv.org/abs/2204.04812 (OutfitTransformer, arXiv)
+- https://openaccess.thecvf.com/content/WACV2023/html/Sarkar_OutfitTransformer_Learning_Outfit_Representations_for_Fashion_Recommendation_WACV_2023_paper.html (WACV 2023 listing)
+- https://arxiv.org/abs/1806.08977 (Lin et al., explainable outfit recommendation)
+- https://openaccess.thecvf.com/content/CVPR2021W/CVFAD/html/Kaicheng_Modeling_Fashion_Compatibility_With_Explanation_by_Using_Bidirectional_LSTM_CVPRW_2021_paper.html (Pang et al., CVPRW 2021)
+- https://export.arxiv.org/pdf/2312.11554 (Wang et al., AAAI 2024, explanation evaluation)
+- https://arxiv.org/pdf/2511.07573v2 (hybrid multimodal framework on Polyvore; read, not cited)
+- https://arxiv.org/html/2409.12150v1 (Decoding Style, Walmart)
+- https://arxiv.org/html/2502.15696v1 (Shi and Yang, RecSys 2024)
+- https://arxiv.org/pdf/2606.13001 (CFALR)
+- https://www.arxiv.org/pdf/2509.23242 (TATTOO)
+- https://mlanthology.org/iccv/2025/zhai2025iccv-text2outfit (Text2Outfit listing)
+- https://openaccess.thecvf.com/content/ICCV2025/papers/Zhai_Text2Outfit_Controllable_Outfit_Generation_with_Multimodal_Language_Models_ICCV_2025_paper.pdf (Text2Outfit, ICCV 2025 listing)
+- https://arxiv.org/abs/2604.09249 (FashionStylist)
+- https://www.emergentmind.com/papers/2604.09249 (FashionStylist summary page; superseded by the arXiv page)
+
+## Style classification and label noise
+
+- https://openaccess.thecvf.com/content_ICCV_2017_workshops/papers/w32/Takagi_What_Makes_a_ICCV_2017_paper.pdf (FashionStyle14)
+- https://arxiv.org/html/2512.20088v1 (IRSN)
+- https://openaccess.thecvf.com/content/CVPR2023/papers/Han_FashionSAP_Symbols_and_Attributes_Prompt_for_Fine-Grained_Fashion_Vision-Language_Pre-Training_CVPR_2023_paper.pdf (FashionSAP)
+- https://arxiv.org/abs/2306.00176 (Pangakis et al.)
+- https://www.pnas.org/doi/10.1073/pnas.2305016120 (Gilardi et al., PNAS listing)
+- https://arxiv.org/abs/2103.14749 (Northcutt et al., label errors in test sets)
+- https://arxiv.org/abs/1911.00068 (confident learning)
+- https://jair.org/index.php/jair/article/view/12125 (confident learning, JAIR listing)
+- https://arxiv.org/abs/2007.08199 (Song et al., noisy labels survey)
+- https://ieeexplore.ieee.org/abstract/document/9729424/ (Song et al., IEEE TNNLS listing)
+
+## Styling advice, dialogue, LLM judges
+
+- https://arxiv.org/abs/2306.05685 (MT-Bench / Chatbot Arena judge paper)
+- https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract-Datasets_and_Benchmarks.html (NeurIPS 2023 D&B listing)
+- https://arxiv.org/abs/2403.04132 (Chatbot Arena platform paper)
+- https://proceedings.mlr.press/v235/chiang24b.html (Chatbot Arena, ICML 2024 listing)
+- https://arxiv.org/abs/2404.04475 (Length-controlled AlpacaEval)
+- https://openreview.net/pdf/76a4afefba676b543f4c4ca61529f92e828e171f.pdf (LC-AlpacaEval, COLM 2024 version)
+- https://arxiv.org/abs/2305.14387 (AlpacaFarm)
+- https://proceedings.neurips.cc/paper_files/paper/2023/file/5fc47800ee5b30b8777fdd30abcaaf3b-Paper-Conference.pdf (AlpacaFarm, NeurIPS 2023)
+- https://arxiv.org/abs/2406.11939 (Arena-Hard)
+- https://arxiv.org/abs/2303.16634 (G-Eval)
+- https://aclanthology.org/2023.emnlp-main.153/ (G-Eval, EMNLP 2023 listing)
+- https://arxiv.org/abs/2305.17926 (LLMs are not fair evaluators)
+- https://aclanthology.org/2024.acl-long.511/ (ACL 2024 listing)
+- https://arxiv.org/abs/2404.13076 (LLM evaluators recognize and favor their own generations)
+- https://proceedings.neurips.cc/paper_files/paper/2024/file/7f1f0218e45f5414c79c0679633e47bc-Paper-Conference.pdf (NeurIPS 2024 version)
+- https://arxiv.org/abs/2411.15594 (Survey on LLM-as-a-judge)
+- https://arxiv.org/abs/2305.15717 (The false promise of imitating proprietary LLMs)
+- https://arxiv.org/html/2510.21151v1 (VOGUE)
+- https://preview.aclanthology.org/credits/2026.eacl-long.244 (ConvApparel, EACL 2026)
+- https://ojs.aaai.org/index.php/AAAI/article/view/11331 (MMD, AAAI 2018)
+- https://arxiv.org/abs/2410.23730 and https://arxiv.org/html/2410.23730v1 (GPT-4V fashion aesthetic evaluation)
+- https://arxiv.org/html/2504.17826v1 and https://arxiv.org/abs/2504.17826 (FashionM3)
+- https://arxiv.org/abs/2305.02307 (Fashionpedia-Taste)
+- https://www.promptlayer.com/research-papers/what-should-i-wear-to-a-party-in-a-greek-taverna-evaluation-for-conversational-agents-in-the-fashion-domain (secondary page for Maronikolakis et al. 2024; the paper itself was not found, so it is not cited)
+- https://aclanthology.org/volumes/2024.ecnlp-1/ (checked for the Maronikolakis paper; not there)
+- https://aclanthology.org/2024.ecnlp-1.2.xml (Osebe et al., multimodal co-reference in shopping agents; read, not cited)
+- https://arxiv.org/abs/2506.11112v2 (Dagstuhl CAFE manifesto on evaluating conversational agents; read, not cited)
+
+## Size and fit
+
+- https://cseweb.ucsd.edu/~jmcauley/pdfs/recsys18e.pdf (Misra et al., RecSys 2018)
+- https://api.crossref.org/works/10.1145/3109859.3109891 (Sembium et al., RecSys 2017 record)
+- https://arxiv.org/pdf/2105.01564 (PreSizE)
+- https://arxiv.org/abs/2309.15217 (RAGAS)
+- https://aclanthology.org/2024.eacl-demo.16/ (RAGAS, EACL 2024 demo listing)
+- https://arxiv.org/abs/2305.14251 (FActScore)
+- https://aclanthology.org/2023.emnlp-main.741/ (FActScore, EMNLP 2023 listing)
+
+## Seeds, variance, significance, agreement, text metrics
+
+- https://arxiv.org/abs/2002.06305 (Dodge et al.)
+- https://arxiv.org/abs/1707.09861 (Reimers and Gurevych)
+- https://aclanthology.org/D17-1035/ (EMNLP 2017 listing)
+- https://arxiv.org/abs/2103.03098 (Bouthillier et al.)
+- https://proceedings.mlsys.org/paper_files/paper/2021/file/0184b0cd3cfb185989f858a1d9f5c1eb-Paper.pdf (MLSys 2021 version)
+- https://aclanthology.org/P18-1128/ (Dror et al., ACL 2018)
+- https://aclanthology.org/J08-4004/ (Artstein and Poesio)
+- https://aclanthology.org/P02-1040/ (BLEU)
+- https://aclanthology.org/W04-1013/ (ROUGE)
+- https://arxiv.org/abs/1904.09675 (BERTScore)
+
+## Fashion VLMs and surveys
+
+- https://arxiv.org/abs/2204.03972v4 (FashionCLIP, arXiv)
+- https://api.crossref.org/works/10.1038/s41598-022-23052-9 (FashionCLIP, Scientific Reports record)
+- https://doaj.org/article/d3100ce49df1460988e379136d7eaad3 (FashionCLIP, DOAJ listing)
+- https://arxiv.org/abs/2103.16110 (Kaleido-BERT)
+- https://openaccess.thecvf.com/content/CVPR2021/html/Zhuge_Kaleido-BERT_Vision-Language_Pre-Training_on_Fashion_Domain_CVPR_2021_paper.html (CVPR 2021 listing)
+- https://openaccess.thecvf.com/content/CVPR2022/html/Goenka_FashionVLP_Vision_Language_Transformer_for_Fashion_Retrieval_With_Feedback_CVPR_2022_paper.html (FashionVLP)
+- https://aclanthology.org/2022.emnlp-main.716/ (FaD-VLP)
+- https://arxiv.org/abs/2303.02483v1 (FAME-ViL)
+- https://openaccess.thecvf.com/content/CVPR2023/html/Han_FAME-ViL_Multi-Tasking_Vision-Language_Model_for_Heterogeneous_Fashion_Tasks_CVPR_2023_paper.html (CVPR 2023 listing)
+- https://arxiv.org/abs/1905.12794 (Fashion IQ)
+- https://openaccess.thecvf.com/content/CVPR2021/html/Wu_Fashion_IQ_A_New_Dataset_Towards_Retrieving_Images_by_Natural_CVPR_2021_paper.html (CVPR 2021 listing)
+- https://arxiv.org/abs/2408.11305 (UniFashion)
+- https://aclanthology.org/2024.emnlp-main.89/ (UniFashion, EMNLP 2024 listing)
+- https://doi.org/10.1145/3607827.3616844 and https://api.crossref.org/works/10.1145/3607827.3616844 (Fashion-GPT)
+- https://arxiv.org/abs/2509.09324v1 (BUG / FashionEdit; read, not cited)
+- https://arxiv.org/abs/2410.11327v1 (Sequential LLM framework for fashion recommendation)
+- https://aclanthology.org/2024.emnlp-industry.95/ (EMNLP 2024 industry listing)
+- https://arxiv.org/abs/2408.02006 (LLaSA)
+- https://api.crossref.org/works/10.1145/3624733 (Deldjoo et al., ACM Computing Surveys)
+- https://arxiv.org/abs/2505.09777v1 (Lopez-Avila and Du survey)
+- https://arxiv.org/abs/2505.17141 (fashion and generative AI systematic review; read, not cited)
+
+## LoRA, PEFT, forgetting
+
+- https://arxiv.org/abs/2106.09685 (LoRA)
+- https://iclr.cc/virtual/2022/poster/6319 (LoRA, ICLR 2022 listing)
+- https://arxiv.org/abs/2305.14314 (QLoRA)
+- https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html (QLoRA, NeurIPS 2023 listing)
+- https://arxiv.org/abs/2405.09673 (LoRA learns less and forgets less)
+- https://proceedings.mlr.press/v234/zhai24a.html (Zhai et al., CPAL 2024)
+
+## Base VLMs and synthetic instruction data
+
+- https://arxiv.org/abs/2304.08485 and https://arxiv.org/html/2304.08485v2 (LLaVA, including the data generation and LLaVA-Bench details)
+- https://neurips.cc/virtual/2023/oral/73817 (LLaVA, NeurIPS 2023 oral listing)
+- https://arxiv.org/abs/2310.03744 (LLaVA-1.5)
+- https://openaccess.thecvf.com/content/CVPR2024/html/Liu_Improved_Baselines_with_Visual_Instruction_Tuning_CVPR_2024_paper.html (CVPR 2024 listing)
+- https://arxiv.org/abs/2308.12966 (Qwen-VL)
+- https://arxiv.org/abs/2409.12191 (Qwen2-VL)
+- https://arxiv.org/abs/2502.13923 (Qwen2.5-VL)
+- https://arxiv.org/abs/2311.12793 (ShareGPT4V)
+- https://link.springer.com/chapter/10.1007/978-3-031-72643-9_22 (ShareGPT4V, ECCV 2024 listing)
+- https://arxiv.org/abs/2212.10560 (Self-Instruct)
+- https://aclanthology.org/2023.acl-long.754/ (Self-Instruct, ACL 2023 listing)

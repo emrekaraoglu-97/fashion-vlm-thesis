@@ -6,8 +6,8 @@ URL is listed in `sources.md`. Where I could not verify a number I say so.
 
 The question this note answers: which of the three common routes for LoRA
 fine-tuning Qwen2.5-VL should the thesis start with, given that the training
-set mixes image+text rows and text-only rows in one file, and that the
-compute is one GPU for most of the work.
+set mixes image+text rows and text-only rows in one file, and whether one
+24 GB or 48 GB card is enough for the 3B and the 7B.
 
 ## Which checkpoints exist right now
 
@@ -22,9 +22,10 @@ Instruct and Thinking variants, MoE `30B-A3B` and `235B-A22B`, plus FP8 and
 GGUF copies and, since January 2026, `Qwen3-VL-Embedding` and
 `Qwen3-VL-Reranker`. Qwen3-VL spends one visual token per 32x32 pixels
 instead of 28x28, so the pixel limits are expressed differently (ms-swift
-uses `IMAGE_MAX_TOKEN_NUM` for it and `MAX_PIXELS` for Qwen2.5-VL). On top of that, the Qwen3.5 series from
-February 2026 (0.8B, 2B, 4B, 9B, 27B, 35B-A3B and larger) is natively
-multimodal; every Qwen3.5 repo carries the `image-text-to-text` pipeline tag.
+uses `IMAGE_MAX_TOKEN_NUM` for it and `MAX_PIXELS` for Qwen2.5-VL). On top
+of that, the Qwen3.5 series from February 2026 (0.8B, 2B, 4B, 9B, 27B,
+35B-A3B and larger) is natively multimodal; every Qwen3.5 repo carries the
+`image-text-to-text` pipeline tag.
 
 All three routes below support Qwen3-VL as well, and LLaMA-Factory's current
 example config is actually written for `Qwen3-VL-4B-Instruct`. Whether to
@@ -75,7 +76,7 @@ Face instead of ModelScope, and our own JSONL:
 ```bash
 CUDA_VISIBLE_DEVICES=0 \
 MAX_PIXELS=1003520 \
-ROOT_IMAGE_DIR=datasets/processed \
+ROOT_IMAGE_DIR=$PWD/datasets/processed \
 swift sft \
     --model Qwen/Qwen2.5-VL-3B-Instruct \
     --use_hf true \
@@ -168,10 +169,11 @@ code handles it: the converter turns a missing or empty `images` into
 that has no images at all, with a comment that this avoids hangs under
 ZeRO-3 and FSDP. The shipped example config trains `mllm_demo` together
 with the text-only `identity` and `alpaca_en_demo` datasets. Issue #5648
-(Qwen2-VL, mixed image and text datasets hanging under ZeRO-3) is the bug
-that dummy image fixed, reportedly in 0.9.2. So mixing works, but it was
-added as a fix rather than designed in, and a small mixed batch should be
-tested before a long run.
+(Qwen2-VL, mixed image and text datasets hanging under ZeRO-3) looks like
+the bug that dummy image was added for; a commenter there says PR #6233
+fixed it in 0.9.2, and the maintainer's first advice was to use ZeRO-2. So
+mixing works, but it arrived as a fix rather than a design, and a small
+mixed batch should be tested before a long run.
 
 LoRA targets. `finetuning_type: lora` with `lora_target: all` (the
 default). For composite models `all` is expanded to full module names and
@@ -195,9 +197,10 @@ QLoRA is `quantization_bit: 4` plus `quantization_method: bnb` in the yaml
 
 Things people hit. Issue #6938 (Qwen2.5-VL LoRA failing with
 `Target module Conv3d(...) is not supported`) came from an old peft and
-from targeting the vision patch embedding; `lora_target: all` with the
-current pins avoids it, which is also why `patch_embed` is on the
-`lora_conflict_keys` list. Issue #7963 is LoRA on the AWQ checkpoint
+from LoRA landing on the vision patch embedding (a `Conv3d`). The thread
+has no confirmed fix, but today `patch_embed` sits on the
+`lora_conflict_keys` list for `qwen2_5_vl`, so `lora_target: all` skips it;
+I take that to be the fix. Issue #7963 is LoRA on the AWQ checkpoint
 across several GPUs failing. Qwen2.5-VL repo issue #1299 is an IndexError
 with batch size above 1 through LLaMA-Factory; I could not load the page
 to see if it is resolved.
@@ -240,10 +243,12 @@ for `qwen2` and `qwen3` but none for `qwen2_5_vl`, so `LoraConfig` without
 LLaMA-Factory: peft's helper walks every `nn.Linear` in the model and only
 excludes the output head, so it would put LoRA on the vision tower's
 attention and MLP and on the merger as well. To get LLM-only LoRA you pass
-an explicit list or a regex anchored on the language model's module path
-(print `model.named_modules()` first; the path moved between transformers
-versions when Qwen2.5-VL was refactored into `model.language_model` and
-`model.visual`).
+an explicit list or a regex anchored on the language model's module path.
+Print `model.named_modules()` first: the LLM lives under `language_model`
+and the ViT under `visual` in current transformers (that is what
+LLaMA-Factory's registration for `qwen2_5_vl` keys on), but the prefix has
+changed across transformers versions, so a regex copied from an old blog
+post may silently match nothing.
 
 Launch. The minimum from the TRL docs, copied verbatim:
 
@@ -353,7 +358,7 @@ Qwen2.5-VL-3B-Instruct on one 24 GB card:
 | epochs | 2 | examples use 1 to 3; our set is small, so start at 2 and look at the eval curve |
 | batch | 1 per device, grad accumulation 16 | effective batch 16, same as the examples |
 | `MAX_PIXELS` | 1003520 (1280 x 28 x 28) | the ms-swift example value; drop to 802816 (1024 x 28 x 28) if the 7B OOMs |
-| `max_length` | 2048, raise to 4096 for the compatibility task | two images at 1280 tokens each plus text already approaches 2048, and over-long rows are silently deleted |
+| `max_length` | 2048 for single-image tasks, 4096 when the compatibility rows are in the mix | at `MAX_PIXELS` 1003520 one image is up to 1280 visual tokens, so two images can exceed 2048 before any text, and over-long rows are silently deleted |
 | dtype | bf16 | every example in all three routes uses it |
 
 The 7B run reuses the config with `--quant_method bnb --quant_bits 4` on

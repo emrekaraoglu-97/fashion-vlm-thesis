@@ -13,8 +13,8 @@ import sys
 ROLES = {"system", "user", "assistant"}
 
 # Task names must match what the conversion scripts write into the "task" key.
-# Keep this in sync with the five tasks in the top-level README.
-TASKS = {"vqa", "compatibility", "style", "styling_advice", "size_fit"}
+# The set is fixed in task_specs.md ("Common rules"); change it there first.
+TASKS = {"vqa", "compat", "style", "advice", "sizefit"}
 
 
 def check(record, root, want_task):

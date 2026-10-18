@@ -429,8 +429,13 @@ making the numbers worse.
 The reasons are in section 4: a judge from the teacher's family prefers the
 teacher's style (Panickssery et al.; G-Eval; the self-enhancement bias in Zheng
 et al.), and a student trained on teacher text gets good at the style before
-it gets good at the task (Gudibande et al.). The fix is structural rather than
-clever. For the closed tasks (VQA attributes, compatibility, classification,
+it gets good at the task (Gudibande et al.). LLaVA-Bench (Liu et al., NeurIPS
+2023) is the pattern to avoid: text-only GPT-4 writes the reference answer
+from captions and boxes, the student answers from the image, and text-only
+GPT-4 scores the student against its own reference on a 1 to 10 scale. It was
+fine as a first measure in 2023 and it is the default in most fashion papers
+above, but it cannot tell style from substance. The fix is structural rather
+than clever. For the closed tasks (VQA attributes, compatibility, classification,
 size) the test labels come from existing human annotations (Fashionpedia,
 DeepFashion-MultiModal, Polyvore) or from a deterministic rule (size charts),
 and the teacher is used only to write training targets. For the open-ended

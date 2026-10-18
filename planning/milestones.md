@@ -21,6 +21,20 @@ the first email with the plan and the open questions.
 Done when: reading notes exist, inventory exists, one LoRA run has completed end
 to end on whatever GPU I have, and the plan has been sent.
 
+Status on 18 Oct: reading notes, bibliography, dataset inventory, tooling notes
+and the evaluation protocol draft are done. ms-swift is the fine-tuning route
+(mixed text and image rows are its standard format; LoRA goes on the LLM only
+by default). Still open: the smoke test run, which needs a GPU, and the email.
+
+Two findings from the reading change the framing slightly. OmniFashion (Yang
+et al. 2026) already does Qwen2.5-VL-3B plus LoRA on GPT-labelled fashion
+dialogue data across 13 subtasks, and FashionM3 (Pang et al. 2025) builds 331k
+LLM-written fashion dialogues from Polyvore and iFashion. Both score their
+models against the teacher's own labels or with embedding similarity. So the
+thesis is not the first to LoRA-tune a VLM on fashion; what it can add is
+honest data construction and evaluation that does not grade the student on
+the teacher's style. That should be in the introduction from the start.
+
 ## Milestone 1. Task definitions and taxonomies (2 Nov to 8 Nov)
 
 Before any data is generated, write down exactly what each task asks and what a
@@ -64,7 +78,11 @@ written down, and the combined training file passes the validator.
 ## Milestone 4. Evaluation sets and metrics (4 Jan to 17 Jan)
 
 Build a held-out test set per task that the teacher model did not write, so the
-student is not graded on imitating the teacher's style. Implement the metrics:
+student is not graded on imitating the teacher's style. The rule from the
+protocol notes: teacher, judge and student come from three different model
+families, closed-task labels come from human annotations or a deterministic
+rule, and open-ended prompts are written by hand (about 300 for styling advice,
+200 to 300 for open VQA, 200 paraphrased size questions). Implement the metrics:
 compatibility AUC and fill-in-the-blank accuracy on the standard Polyvore test
 split, VQA accuracy on closed questions plus a judged score on open ones,
 macro-F1 for style and occasion, size recommendation accuracy against the chart

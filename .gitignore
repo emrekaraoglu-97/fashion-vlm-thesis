@@ -1,0 +1,8 @@
+datasets/raw/
+datasets/processed/
+*.pyc
+__pycache__/
+.venv/
+*.pt
+*.safetensors
+wandb/

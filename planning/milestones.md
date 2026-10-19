@@ -21,8 +21,11 @@ the first email with the plan and the open questions.
 Done when: reading notes exist, inventory exists, one LoRA run has completed end
 to end on whatever GPU I have, and the plan has been sent.
 
-Status on 18 Oct: reading notes, bibliography, dataset inventory, tooling notes
-and the evaluation protocol draft are done. ms-swift is the fine-tuning route
+Status on 19 Oct: reading notes, bibliography, dataset inventory, tooling notes
+and the evaluation protocol draft are done. The converters for milestones 2
+and 3 that do not need the real data are also done early (size and fit data
+generated in full; Polyvore, Fashionpedia and advice-scenario scripts written
+and tested on fixtures). See `worklog.md`. ms-swift is the fine-tuning route
 (mixed text and image rows are its standard format; LoRA goes on the LLM only
 by default). Still open: the smoke test run, which needs a GPU, and the email.
 

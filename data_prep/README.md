@@ -4,9 +4,17 @@ Scripts that turn the raw datasets in `datasets/raw/` into training and
 evaluation JSONL under `datasets/processed/`. One script per source
 dataset, plus `validate_jsonl.py`, which every output has to pass before it
 goes anywhere near a GPU. Each converter sits in its own folder with a
-README, a note on the input formats and a small fixture it is tested on:
-`polyvore/` builds the compatibility and fill-in-the-blank rows from
-Polyvore Outfits.
+README, a note on the input formats and a small fixture it is tested on.
+
+`polyvore/` builds the compatibility and fill-in-the-blank rows from Polyvore
+Outfits. `fashionpedia/` builds the closed-form VQA rows (attribute, yes/no
+with hard negatives, comparative) from Fashionpedia's human labels.
+`sizefit/` generates the size and fit rows from hand-written charts and a
+lookup rule; it needs no download. `advice/` samples the styling-advice
+scenarios the teacher will turn into dialogues. `teacher/` holds the prompts
+for every step that needs a model to write text. The style and occasion task
+has no converter yet; its labels come from the teacher against the taxonomy
+in `task_specs.md`, with Street Fashion Style tags as a check.
 
 ## The record format
 

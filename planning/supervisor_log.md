@@ -45,3 +45,12 @@ Reading notes for each are in `references/notes/`.
 - Whether one multi-task adapter or one adapter per task is preferred. The
   guideline leans toward one multi-task adapter on a mixed dataset; I plan
   to start there and compare against per-task adapters if time allows.
+
+## 19 October 2026, note to self
+
+Checked the machine situation. My laptop is an Apple Silicon Mac, so there is
+no CUDA card locally. ms-swift and the LoRA recipe in `training/` assume an
+NVIDIA GPU, which means training needs the university cluster or a rented
+card. This is question 2 for Meysam and it is more urgent than I thought; the
+3B model could run on the Mac through MLX for a smoke test, but the real runs
+cannot.

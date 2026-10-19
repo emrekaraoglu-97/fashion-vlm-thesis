@@ -109,9 +109,11 @@ Text only. Input: a size chart in a fixed text format, fit notes (runs small /
 true / large), and a customer statement (usual size, or measurements). Output:
 the recommended size and a one-sentence reason that cites the chart.
 
-Charts are hand-written (ten to twenty fictional brands with varied size
-systems: US numeric, UK, EU, S/M/L, inches, centimetres). The correct answer is
-computed by a rule, not by a model, and the teacher only paraphrases. Every row
+Charts are hand-written (twenty fictional brands, twenty-five charts, with
+varied size systems: US numeric, UK, EU, S/M/L, waist inches, chest
+centimetres, shoe sizes). The chart text format and the eight reason codes
+are defined in `data_prep/sizefit/README.md`. The correct answer is computed
+by a rule, not by a model, and the teacher only paraphrases. Every row
 can therefore be checked exactly. Fit outcome patterns (how often people size
 up or down) are informed by the ModCloth and RentTheRunway data but no rows are
 copied from them.

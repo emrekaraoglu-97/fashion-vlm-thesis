@@ -1,0 +1,19 @@
+[
+  {"set_id": "100", "items": [
+    {"item_id": "9000001", "index": 1},
+    {"item_id": "9000002", "index": 2},
+    {"item_id": "9000003", "index": 3},
+    {"item_id": "9000004", "index": 4},
+    {"item_id": "9000011", "index": 5}
+  ]},
+  {"set_id": "101", "items": [
+    {"item_id": "9000005", "index": 1},
+    {"item_id": "9000006", "index": 2},
+    {"item_id": "9000007", "index": 3}
+  ]},
+  {"set_id": "102", "items": [
+    {"item_id": "9000008", "index": 1},
+    {"item_id": "9000009", "index": 2},
+    {"item_id": "9000010", "index": 3}
+  ]}
+]

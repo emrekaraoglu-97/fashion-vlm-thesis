@@ -1,0 +1,12 @@
+{
+  "9000001": {"title": "Striped cotton t-shirt", "url_name": "striped-cotton-t-shirt", "semantic_category": "tops"},
+  "9000002": {"title": "High-rise straight jeans", "url_name": "high-rise-straight-jeans", "semantic_category": "bottoms"},
+  "9000003": {"title": "White leather sneakers", "url_name": "white-leather-sneakers", "semantic_category": "shoes"},
+  "9000004": {"title": "Gold hoop earrings", "url_name": "gold-hoop-earrings", "semantic_category": "jewellery"},
+  "9000005": {"title": "Black silk blouse", "url_name": "black-silk-blouse", "semantic_category": "tops"},
+  "9000006": {"title": "Pleated midi skirt", "url_name": "pleated-midi-skirt", "semantic_category": "bottoms"},
+  "9000007": {"title": "", "url_name": "pearl-drop-necklace", "semantic_category": "jewellery"},
+  "9000008": {"title": "Oversized grey hoodie", "url_name": "oversized-grey-hoodie", "semantic_category": "tops"},
+  "9000009": {"title": "Chunky black boots", "url_name": "chunky-black-boots", "semantic_category": "shoes"},
+  "9000010": {"title": "Silver chain bracelet", "url_name": "silver-chain-bracelet", "semantic_category": "jewellery"}
+}

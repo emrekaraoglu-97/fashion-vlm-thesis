@@ -1,0 +1,13 @@
+[
+  {"set_id": "200", "items": [
+    {"item_id": "9000002", "index": 1},
+    {"item_id": "9000005", "index": 2},
+    {"item_id": "9000009", "index": 3}
+  ]},
+  {"set_id": "201", "items": [
+    {"item_id": "9000001", "index": 1},
+    {"item_id": "9000006", "index": 2},
+    {"item_id": "9000003", "index": 3},
+    {"item_id": "9000007", "index": 4}
+  ]}
+]

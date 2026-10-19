@@ -3,7 +3,10 @@
 Scripts that turn the raw datasets in `datasets/raw/` into training and
 evaluation JSONL under `datasets/processed/`. One script per source
 dataset, plus `validate_jsonl.py`, which every output has to pass before it
-goes anywhere near a GPU.
+goes anywhere near a GPU. Each converter sits in its own folder with a
+README, a note on the input formats and a small fixture it is tested on:
+`polyvore/` builds the compatibility and fill-in-the-blank rows from
+Polyvore Outfits.
 
 ## The record format
 

@@ -70,13 +70,24 @@ published baseline.
 Input: one full-outfit image. Output: one style label and one occasion label
 from fixed lists, followed by a one-sentence justification.
 
-Style labels (first draft, to be discussed): minimalist, classic, streetwear,
+Style labels (revised 26 Oct after checking real user tags in Street Fashion
+Style, see `datasets/analysis/sfs_tags.md`): minimalist, classic, streetwear,
 bohemian, sporty/athleisure, romantic/feminine, edgy/grunge, preppy,
-glamorous/evening, workwear/utility.
+glamorous/evening, vintage/retro. Vintage was added because 9 percent of real
+posts carry a vintage or decade tag and nothing else absorbed them; workwear/
+utility was dropped because no dataset has a single example of it and it
+overlaps with streetwear.
 
-Occasion labels (first draft): office/business, smart casual, everyday casual,
-evening/party, formal event/wedding guest, sport/active, beach/holiday,
-outdoor/cold weather.
+Occasion labels (revised the same day): office/business, smart casual,
+everyday casual, evening/party, formal event/wedding guest, outdoor/active,
+beach/holiday. Sport and cold-weather outdoor were merged since together they
+are under half a percent of real tags. Because users tag events rather than
+dress codes, the teacher prompt defines the three middle labels by example:
+brunch, dates, casual parties and gallery openings are smart casual; nights
+out, cocktails, clubs, concerts and birthdays are evening/party; weddings,
+proms, black tie and graduations are formal event. An optional season field
+(spring, summer, autumn, winter) is recorded when the teacher is confident,
+since SFS can check it on every post.
 
 An image may fit more than one; the target is the single best fit and the
 justification is allowed to mention a second. Labels are assigned by a teacher

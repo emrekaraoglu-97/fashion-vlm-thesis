@@ -25,9 +25,13 @@ The script needs Python 3.8 or newer and, for the Hugging Face repos,
 `huggingface_hub`:
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install huggingface_hub
 python3 datasets/download.py --help
 ```
+
+Homebrew's Python on the Mac refuses global pip installs, hence the venv.
+Activate it again in every new terminal before running anything here.
 
 Run it from the repo root. It takes dataset names, or `--all-small` for the
 quick ones, and puts everything under `datasets/raw/` (override with `--root`).

@@ -4,7 +4,11 @@ Working title: Adapting a vision-language model to fashion recommendation tasks
 with LoRA: data construction, fine-tuning and evaluation of Qwen2.5-VL
 
 This will change. The outline exists so that every note written from now on
-has a place to go.
+has a place to go. The order follows the structure the FIB regulations
+recommend (introduction and objectives, state of the art, design, development,
+experiments and evaluation, sustainability and ethics, conclusions,
+references, annexes), with the standard Racó cover and an abstract in front.
+Everything in English.
 
 ## 1. Introduction
 
@@ -56,8 +60,21 @@ real examples, including failures.
 
 ## 8. Discussion and limitations
 
-What the data construction choices did to the results. Bias and representation
-in style and occasion labels. The size and fit task and why retrieval might beat
-memorisation in practice. Licensing limits on reuse.
+What the data construction choices did to the results. The size and fit task
+and why retrieval might beat memorisation in practice. Licensing limits on
+reuse.
 
-## 9. Conclusion
+## 9. Sustainability and ethical implications
+
+Required by the regulations. Compute used (GPU hours, rough energy and cost),
+and why LoRA on a 3B model rather than full fine-tuning of a larger one. Bias
+and representation in the style and occasion labels, and in the teacher's
+styling advice: what was audited, what was found, what was not checked.
+Licensing of each dataset and what that allows. Synthetic data provenance.
+
+## 10. Conclusions
+
+## References, then annexes
+
+Annexes: the full attribute to question-group mapping, the size chart format,
+the teacher prompts, the label lists, and a link to the repository.

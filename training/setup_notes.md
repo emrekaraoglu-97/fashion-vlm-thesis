@@ -371,3 +371,17 @@ run, while the per-sample `chat_template_kwargs` field in the dataset can
 override `max_pixels` row by row (needs ms-swift 4.3 or newer). That would
 let the two-image compatibility rows use a smaller resolution than the
 single-image VQA rows. Worth trying once the first run is stable.
+
+
+## Image budget for the multi-image rows (added 26 Oct)
+
+Polyvore rows carry up to 8 item images (compatibility) or 11 (fill in the
+blank with four candidates). Qwen2.5-VL spends roughly one token per 28x28
+patch after merging, so an image capped at 448x448 costs about 256 tokens and
+the worst FITB prompt about 2,800 visual tokens plus text. The product photos
+are small items on white backgrounds, so 448 pixels loses nothing that
+matters. Set MAX_PIXELS to 448*448 (200704) for the compat and fitb rows and
+keep max_length at 4096; the single-image VQA rows can use the default
+higher resolution if they are trained in a separate pass, otherwise the same
+cap applies to everything in the mixed file, which is acceptable for a first
+run.

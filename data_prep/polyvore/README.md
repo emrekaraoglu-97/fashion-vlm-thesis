@@ -21,18 +21,23 @@ The input formats, and what I could and could not confirm about them, are in
 
 ## Running it
 
-After the download in `datasets/inventory/download_notes.md`, the folder
-`datasets/raw/polyvore_outfits/` should contain `polyvore_item_metadata.json`,
-`disjoint/`, `nondisjoint/` and, once `parquet_to_images.py` has run,
-`images/<item_id>.jpg`. Then:
+`to_jsonl.py` reads the original layout: `datasets/raw/polyvore_outfits/`
+with `disjoint/`, `nondisjoint/`, and when they exist
+`polyvore_item_metadata.json` and `images/<item_id>.jpg`. The split files
+we have right now come from the ungated mirror in the refactored layout
+(next section), so the first step is to rewrite them:
 
 ```bash
+python data_prep/polyvore/refactored_to_original.py \
+    --src datasets/raw/polyvore_splits --out datasets/raw/polyvore_outfits
 python data_prep/polyvore/to_jsonl.py \
     --data-root datasets/raw/polyvore_outfits --split-type disjoint \
-    --out datasets/processed/polyvore_disjoint --check-images
+    --out datasets/processed/compat/disjoint --seed 0
 python data_prep/polyvore/to_jsonl.py \
     --data-root datasets/raw/polyvore_outfits --split-type nondisjoint \
-    --out datasets/processed/polyvore_nondisjoint --check-images
+    --out datasets/processed/compat/nondisjoint --seed 0
+python data_prep/validate_jsonl.py --root datasets/processed --task-field \
+    --no-image-check datasets/processed/compat/*/*.jsonl
 ```
 
 The evaluation notes say the disjoint test split gives the headline numbers
@@ -40,18 +45,19 @@ and the nondisjoint one is the secondary table, with the nondisjoint train
 split as training data, so both get built.
 
 Image paths in the rows are `polyvore_outfits/images/<item_id>.jpg`, relative
-to the parent of the data root, never absolute. That means the validator and
-the trainer get `datasets/raw` as their root:
-
-```bash
-python data_prep/validate_jsonl.py --root datasets/raw --task-field \
-    datasets/processed/polyvore_disjoint/*.jsonl
-```
-
-If one root for all processed data is wanted later, a symlink
+to `datasets/processed` like every other converter's output, never absolute.
+So the images have to end up at `datasets/processed/polyvore_outfits/images/`;
+once `parquet_to_images.py` has written them under `datasets/raw`, a symlink
 `datasets/processed/polyvore_outfits -> ../raw/polyvore_outfits` does it
-without rewriting anything. `--image-root-name` changes the prefix if the
-folder is called something else.
+without rewriting anything, and the validator can then run without
+`--no-image-check`. `--image-root-name` changes the prefix if the folder is
+called something else.
+
+When `polyvore_item_metadata.json` is missing the script says so and runs
+without titles: the prompt is the images and the question only, and every
+row gets `meta.titles_available: false` with `titles` and `categories` set
+to null. Nothing is skipped for lack of metadata in that mode. With the
+file present the behaviour is as before, and the fixture output is unchanged.
 
 The script never opens an image. With `--check-images` it checks that each
 jpg exists and skips the question otherwise; without the flag it trusts the
@@ -64,10 +70,109 @@ Other options: `--max-items-per-outfit` (default 4) drops compatibility
 questions with more items than that and fill-in-the-blank questions whose
 shown items plus the blank exceed it, so by default a FITB prompt has at most
 three shown items and four candidates, seven images. The real outfits go up
-to 19 items; the printed skip count says how much the limit costs. `--seed`
-(default 0) fixes the rating draw and the candidate shuffle. `--no-titles`
-leaves the titles out of the prompt for an images-only run, which is the
-cheap way to check whether the model is reading or looking.
+to 19 items and most have more than four, so the default drops most of the
+data; the numbers are in the counts section below. `--seed` (default 0)
+fixes the rating draw and the candidate shuffle. `--no-titles` leaves the
+titles out of the prompt for an images-only run, which is the cheap way to
+check whether the model is reading or looking.
+
+## The refactored mirror as input
+
+The ungated Hugging Face copy `owj0421/polyvore-outfits` has the same
+outfits, questions and labels as the official release, but in one folder per
+split type and task: `{disjoint,nondisjoint}_{default,compatibility,fill_in_the_blank}/{train,valid,test}.json`.
+`default` is the outfit list in the original shape (`set_id`, `items` with
+`item_id` and `index`, 1-based and contiguous). A compatibility row is
+`{"example_id", "items": [refs], "label": "1"}` with the label as a string,
+and a fill-in-the-blank row is `{"example_id", "items", "blank_index",
+"candidates", "label"}` where `label` is the integer position of the correct
+candidate. No metadata and no images. `refactored_to_original.py` rewrites
+all of it into the original layout so `to_jsonl.py` keeps one input format.
+
+Two things I found while doing that. Every negative compatibility row in the
+mirror starts with an empty string (`["", "219667463_4", ...]`), on all
+103,446 negatives and never on a positive; it looks like the original text
+file has two spaces after a `0` label and the mirror split on one space. The
+converter drops empty tokens and prints how many, and after that every
+reference in every file resolves against its split's outfit list. And the
+FITB `label` agrees with the rule the authors' loader uses (the correct
+answer is the one whose set id is the question's set id) on all 103,446
+questions, with exactly one such candidate each time; the converter checks
+this on every row and prints the ones that fail. `blank_index` is 0-based
+and `blank_index + 1` is the outfit index of the correct candidate on every
+row, so the converter writes it as `blank_position` in that 1-based form,
+which is also what the fixture uses. I could not compare against an original
+`fill_in_blank_*.json`, so whether the official file's `blank_position` has
+the same base is still unconfirmed; nothing reads it.
+
+The mirror's `example_id` numbers map onto the output: compatibility
+`..._000123` is `meta.line` 124 and FITB `..._000123` is `meta.index` 123.
+In the nondisjoint FITB files the correct candidate is always first in the
+file (`label` 0 on all 68,306 rows) while in the disjoint files it is spread
+evenly over the four positions. `to_jsonl.py` shuffles with the seed either
+way and the answer letters come out balanced.
+
+One row is odd in the data itself: line 20,112 of
+`disjoint/compatibility_test.txt` is `0 223229260_1 223229260_2`, a negative
+that is the complete outfit 223229260, which also appears as a positive on
+line 4,967. The random replacement must have drawn the same two items. It
+goes through unchanged with `meta.set_id` set and label 0.
+
+## Counts on the real data
+
+Run on 26 October 2026 with the commands above (seed 0, no image check, no
+metadata). Outfit counts match the paper and the inventory exactly: disjoint
+16,995 / 3,000 / 15,145 and nondisjoint 53,306 / 5,000 / 10,000. Each outfit
+gives one positive compatibility line, one negative and one FITB question.
+Unique item ids are 152,785 for disjoint and 251,008 for nondisjoint, again
+the paper's numbers, and every disjoint item is also a nondisjoint item, so
+251,008 images cover both. The "disjoint" split is not quite disjoint in
+items: 3,781 items are shared between its train and valid outfits, 84
+between train and test, 34 between valid and test.
+
+With the default cap of four items:
+
+| file | questions | written | skipped (too many items) |
+|---|---|---|---|
+| disjoint compat_train | 33,990 | 12,732 | 21,258 |
+| disjoint compat_valid | 6,000 | 2,180 | 3,820 |
+| disjoint compat_test | 30,290 | 13,112 | 17,178 |
+| disjoint fitb_train | 16,995 | 6,366 | 10,629 |
+| disjoint fitb_valid | 3,000 | 1,090 | 1,910 |
+| disjoint fitb_test | 15,145 | 6,556 | 8,589 |
+| nondisjoint compat_train | 106,612 | 32,906 | 73,706 |
+| nondisjoint compat_valid | 10,000 | 3,100 | 6,900 |
+| nondisjoint compat_test | 20,000 | 6,254 | 13,746 |
+| nondisjoint fitb_train | 53,306 | 16,453 | 36,853 |
+| nondisjoint fitb_valid | 5,000 | 1,550 | 3,450 |
+| nondisjoint fitb_test | 10,000 | 3,127 | 6,873 |
+
+All 105,426 rows pass the validator. The written compat rows stay balanced
+(the negatives have the same size distribution as the positives, so the cap
+removes equal numbers of each) and the ratings and answer letters are
+spread evenly.
+
+The cap is the problem. The median outfit has five items; 57 to 69 percent
+of outfits have more than four, so the default keeps 31 to 43 percent of the
+questions, and the ones it keeps are the small outfits, which is a biased
+sample of the benchmark. Raising it buys a lot quickly:
+
+| cap | outfits over the cap (disjoint / nondisjoint train) | compat and FITB kept | images per prompt at most (compat / FITB) | distinct items used, all splits (disjoint / nondisjoint) |
+|---|---|---|---|---|
+| 4 | 62.5% / 69.1% | 37.5% / 30.9% | 4 / 7 | 90,584 / 130,369 |
+| 5 | 34.0% / 42.4% | 66.0% / 57.6% | 5 / 8 | 130,497 / 202,104 |
+| 6 | 15.1% / 21.2% | 84.9% / 78.8% | 6 / 9 | 146,677 / 236,661 |
+| 7 | 5.8% / 9.0% | 94.2% / 91.0% | 7 / 10 | 151,459 / 247,587 |
+| 8 | 2.1% / 3.4% | 97.9% / 96.6% | 8 / 11 | 152,547 / 250,329 |
+| none | 0 | 100% | 16 / 22 | 152,785 / 251,008 |
+
+I think the cap should go to at least 6, probably 8, once we know how many
+image tokens a prompt can afford: at 8 a FITB prompt has up to 11 images,
+which at a few hundred tokens each is still well under the context length,
+and it keeps 97 percent of the test set so the headline numbers are
+comparable to the published ones. I have left the default at 4 for now so
+the fixture and the files in `datasets/processed/compat/` match this README;
+the decision belongs with the training setup.
 
 ## Label to rating
 

@@ -50,7 +50,11 @@ def title_of(entry):
 
 
 class Split:
-    """Everything needed to resolve references for one split."""
+    """Everything needed to resolve references for one split.
+
+    meta is None when polyvore_item_metadata.json is not there (the split
+    mirror ships without it); then nothing is checked against it and the
+    rows carry no titles or categories."""
 
     def __init__(self, folder, name, meta, image_dir, check_images):
         self.name = name
@@ -68,7 +72,7 @@ class Split:
             if item_id is None:
                 skipped["item not in outfit json"] += 1
                 return None
-            if item_id not in self.meta:
+            if self.meta is not None and item_id not in self.meta:
                 skipped["missing metadata"] += 1
                 return None
             if self.check_images and not os.path.isfile(os.path.join(self.image_dir, item_id + ".jpg")):
@@ -78,6 +82,8 @@ class Split:
         return items
 
     def describe(self, item_ids):
+        if self.meta is None:
+            return None, None
         titles = [title_of(self.meta[i]) for i in item_ids]
         categories = [self.meta[i].get("semantic_category") for i in item_ids]
         return titles, categories
@@ -85,12 +91,17 @@ class Split:
 
 def item_lines(names, titles, with_titles):
     lines = []
-    for name, title in zip(names, titles):
+    for i, name in enumerate(names):
+        title = titles[i] if titles else ""
         if with_titles and title:
             lines.append(f"{name}: <image> {title}")
         else:
             lines.append(f"{name}: <image>")
     return lines
+
+
+def count_untitled(*title_lists):
+    return sum(titles.count("") for titles in title_lists if titles)
 
 
 def write_compat(split, path, out_path, args, source):
@@ -118,7 +129,7 @@ def write_compat(split, path, out_path, args, source):
                 continue
 
             titles, categories = split.describe(items)
-            untitled += titles.count("")
+            untitled += count_untitled(titles)
             rating = rng.choice(RATINGS[label])
 
             names = [f"Item {i + 1}" for i in range(len(items))]
@@ -130,6 +141,21 @@ def write_compat(split, path, out_path, args, source):
             # Negatives mix items from several outfits, so there is no single
             # outfit id for them; the raw references keep the full trace.
             set_ids = {t.split("_")[0] for t in tokens}
+            meta = {
+                "variant": "rating",
+                "needs_explanation": True,
+                "label": label,
+                "rating": rating,
+                "set_id": set_ids.pop() if len(set_ids) == 1 else None,
+                "item_refs": tokens,
+                "item_ids": items,
+                "titles": titles,
+                "categories": categories,
+                "split": split.name,
+                "line": n,
+            }
+            if split.meta is None:
+                meta["titles_available"] = False
             record = {
                 "messages": [
                     {"role": "user", "content": text},
@@ -138,19 +164,7 @@ def write_compat(split, path, out_path, args, source):
                 "images": [f"{args.image_root_name}/{i}.jpg" for i in items],
                 "task": "compat",
                 "source": source,
-                "meta": {
-                    "variant": "rating",
-                    "needs_explanation": True,
-                    "label": label,
-                    "rating": rating,
-                    "set_id": set_ids.pop() if len(set_ids) == 1 else None,
-                    "item_refs": tokens,
-                    "item_ids": items,
-                    "titles": titles,
-                    "categories": categories,
-                    "split": split.name,
-                    "line": n,
-                },
+                "meta": meta,
             }
             out.write(json.dumps(record, ensure_ascii=False) + "\n")
             written += 1
@@ -208,15 +222,15 @@ def write_fitb(split, path, out_path, args, source):
                     "letter": LETTERS[i],
                     "ref": answers[pos],
                     "item_id": ordered_items[i],
-                    "title": candidate_titles[i],
-                    "category": candidate_categories[i],
+                    "title": candidate_titles[i] if candidate_titles else None,
+                    "category": candidate_categories[i] if candidate_categories else None,
                     "file_position": pos,
                 })
             answer_letter = LETTERS[order.index(answers.index(correct[0]))]
             answer_item_id = answer_items[answers.index(correct[0])]
 
             shown_titles, shown_categories = split.describe(shown_items)
-            untitled += shown_titles.count("") + candidate_titles.count("")
+            untitled += count_untitled(shown_titles, candidate_titles)
 
             names = [f"Item {i + 1}" for i in range(len(shown_items))]
             text = "\n".join(
@@ -243,6 +257,8 @@ def write_fitb(split, path, out_path, args, source):
             }
             if "blank_position" in q:
                 meta["blank_position"] = q["blank_position"]
+            if split.meta is None:
+                meta["titles_available"] = False
             record = {
                 "messages": [
                     {"role": "user", "content": text},
@@ -281,9 +297,18 @@ def main():
     ap.add_argument("--no-titles", action="store_true", help="leave item titles out of the prompt")
     args = ap.parse_args()
 
-    with open(os.path.join(args.data_root, "polyvore_item_metadata.json"), encoding="utf-8") as f:
-        meta = json.load(f)
-    print(f"{len(meta):,} items in metadata")
+    meta_path = os.path.join(args.data_root, "polyvore_item_metadata.json")
+    if os.path.isfile(meta_path):
+        with open(meta_path, encoding="utf-8") as f:
+            meta = json.load(f)
+        print(f"{len(meta):,} items in metadata")
+    else:
+        # The ungated split mirror has no metadata. Rows are still worth
+        # building (the images and labels are the task), so run without
+        # titles and say so in every row's meta.
+        meta = None
+        args.no_titles = True
+        print("polyvore_item_metadata.json not found, prompts get no titles and meta.titles_available is false")
     if not args.check_images:
         print("not checking that image files exist (pass --check-images)")
 

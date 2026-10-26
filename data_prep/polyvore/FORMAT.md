@@ -152,6 +152,12 @@ present and does not need it. The code does not assert four answers, but the
 paper and every later use of the benchmark have four, and the A to D prompt
 assumes it, so the script skips and counts questions with a different number.
 
+Added 26 October: the ungated mirror (see the README) carries a 0-based
+`blank_index` that on every one of its 103,446 questions equals the correct
+candidate's outfit index minus one, and the prefix rule above picks exactly
+one candidate on every question, so the reconstruction holds on real data.
+Every question there has four answers.
+
 ## Files the script does not use
 
 `typespaces.p` is a pickle of `(category, category)` pairs used to pick an

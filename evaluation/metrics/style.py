@@ -19,10 +19,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import common
 
+# The lists in task_specs.md section 3 as revised on 26 October 2026. They
+# have to match that file; a label the teacher wrote under an older list
+# (workwear/utility, sport/active, outdoor/cold weather) is off-list here
+# and comes out as unparsed rather than being quietly mapped.
 STYLES = ["minimalist", "classic", "streetwear", "bohemian", "sporty/athleisure", "romantic/feminine",
-          "edgy/grunge", "preppy", "glamorous/evening", "workwear/utility"]
+          "edgy/grunge", "preppy", "glamorous/evening", "vintage/retro"]
 OCCASIONS = ["office/business", "smart casual", "everyday casual", "evening/party",
-             "formal event/wedding guest", "sport/active", "beach/holiday", "outdoor/cold weather"]
+             "formal event/wedding guest", "outdoor/active", "beach/holiday"]
 FIELDS = {"style": STYLES, "occasion": OCCASIONS}
 
 # A few spellings a model is likely to use for a list entry.
@@ -31,7 +35,7 @@ ALIASES = {
     "romantic": "romantic/feminine", "feminine": "romantic/feminine",
     "edgy": "edgy/grunge", "grunge": "edgy/grunge",
     "glamorous": "glamorous/evening", "glam": "glamorous/evening", "evening wear": "glamorous/evening",
-    "workwear": "workwear/utility", "utility": "workwear/utility", "utilitarian": "workwear/utility",
+    "vintage": "vintage/retro", "retro": "vintage/retro",
     "boho": "bohemian", "minimal": "minimalist", "street": "streetwear", "street style": "streetwear",
     "office": "office/business", "business": "office/business", "work": "office/business",
     "business casual": "smart casual",
@@ -39,9 +43,9 @@ ALIASES = {
     "party": "evening/party", "evening": "evening/party", "night out": "evening/party",
     "formal": "formal event/wedding guest", "formal event": "formal event/wedding guest",
     "wedding": "formal event/wedding guest", "wedding guest": "formal event/wedding guest",
-    "sport": "sport/active", "sports": "sport/active", "active": "sport/active", "gym": "sport/active",
+    "outdoor": "outdoor/active", "active": "outdoor/active", "sport": "outdoor/active", "sports": "outdoor/active",
+    "gym": "outdoor/active", "hiking": "outdoor/active",
     "beach": "beach/holiday", "holiday": "beach/holiday", "vacation": "beach/holiday", "resort": "beach/holiday",
-    "outdoor": "outdoor/cold weather", "cold weather": "outdoor/cold weather", "winter": "outdoor/cold weather",
 }
 
 
@@ -57,11 +61,14 @@ def match_label(value, labels):
     value = clean(value)
     if value in labels:
         return value
-    for label in labels:
-        if value in label.split("/"):
-            return label
-    if value in ALIASES and ALIASES[value] in labels:
-        return ALIASES[value]
+    # "athleisure", "retro/vintage": each slash part of the value against
+    # each slash part of a label, then the alias table.
+    for part in value.split("/"):
+        for label in labels:
+            if part in label.split("/"):
+                return label
+        if part in ALIASES and ALIASES[part] in labels:
+            return ALIASES[part]
     # "sporty / athleisure look" or "a classic style": the label inside a longer value.
     candidates = []
     for label in labels:

@@ -19,13 +19,12 @@ the full CSV, see datasets/analysis/sfs_tags.md.
 STYLE_LABELS = [
     "minimalist", "classic", "streetwear", "bohemian", "sporty/athleisure",
     "romantic/feminine", "edgy/grunge", "preppy", "glamorous/evening",
-    "workwear/utility",
+    "vintage/retro",
 ]
 
 OCCASION_LABELS = [
     "office/business", "smart casual", "everyday casual", "evening/party",
-    "formal event/wedding guest", "sport/active", "beach/holiday",
-    "outdoor/cold weather",
+    "formal event/wedding guest", "outdoor/active", "beach/holiday",
 ]
 
 STYLE_TAGS = {
@@ -50,18 +49,19 @@ STYLE_TAGS = {
     "Comfortable": None,                    # 14,729
     "Eclectic": None,                       # 8,147, by definition no single style
     "Modest": None,                         # 559
-    # Vintage and decade tags: no label in the list absorbs them. Together
+    # Vintage and decade tags, 9 percent of posts; the vintage/retro label was
+    # added on 26 Oct for them. Together
     # about 38,000 posts, see the note.
-    "Vintage": None,                        # 10,820
-    "Retro": None,                          # 3,148
-    "70s": None,                            # 3,383
-    "80s": None,                            # 2,589
-    "60s": None,                            # 2,312
-    "50s": None,                            # 1,862
-    "90s": None,                            # 1,672
-    "Vintage Inspiration": None,            # 156
-    "ModCloth Vintage Inspiration": None,   # 101
-    "I Love 80s": None,                     # 84
+    "Vintage": "vintage/retro",   # 10,820
+    "Retro": "vintage/retro",   # 3,148
+    "70s": "vintage/retro",   # 3,383
+    "80s": "vintage/retro",   # 2,589
+    "60s": "vintage/retro",   # 2,312
+    "50s": "vintage/retro",   # 1,862
+    "90s": "vintage/retro",   # 1,672
+    "Vintage Inspiration": "vintage/retro",   # 156
+    "ModCloth Vintage Inspiration": "vintage/retro",   # 101
+    "I Love 80s": "vintage/retro",   # 84
     "Grandma": None,                        # 381
     # Occasions mis-filed as styles; handled by OCCASION_HINTS_FROM_STYLE.
     "Business Casual": None,                # 5,616
@@ -160,8 +160,8 @@ OCCASION_TAGS = {
     "Prom": "formal event/wedding guest",           # 508
     "Beach": "beach/holiday",                       # 4,255
     "Vacation": "beach/holiday",                    # 2,297
-    "Gym": "sport/active",                          # 169
-    "Yoga": "sport/active",                         # 90
+    "Gym": "outdoor/active",                          # 169
+    "Yoga": "outdoor/active",                         # 90
     "Photo Shoot": None,                            # 4,759
     "Other": None,                                  # 4,630
     "Fashion Show": None,                           # 4,289
@@ -180,13 +180,13 @@ AMBIGUOUS_OCCASION = {
     "Company Event": ("office/business", "smart casual"),    # 2,023
     "Museum Outing": ("everyday casual", "smart casual"),    # 1,207
     "BBQ Party": ("everyday casual", "evening/party"),       # 2,667
-    "Game Day": ("everyday casual", "sport/active"),         # 512
+    "Game Day": ("everyday casual", "outdoor/active"),         # 512
     "Theatre/Opera/Symphony": ("formal event/wedding guest", "evening/party"),  # 740
     "Graduation": ("formal event/wedding guest", "smart casual"),               # 345
     "Pool Party": ("beach/holiday", "evening/party"),        # 634
     "Traveling": ("beach/holiday", "everyday casual"),       # 2,760
-    # The one tag that exposes "outdoor/cold weather" as two ideas in one label.
-    "Hiking": ("outdoor/cold weather", "sport/active"),      # 1,025
+    # The one tag that exposes "outdoor/active" as two ideas in one label.
+    "Hiking": "outdoor/active",      # 1,025
 }
 
 # Style tags that actually name an occasion. Used only when the post's own
@@ -196,9 +196,9 @@ OCCASION_HINTS_FROM_STYLE = {
     "Business Casual": "office/business",
     "Business": "office/business",
     "Formal": "formal event/wedding guest",
-    "Sports": "sport/active",
-    "Sporty": "sport/active",
-    "Outdoor": "outdoor/cold weather",
+    "Sports": "outdoor/active",
+    "Sporty": "outdoor/active",
+    "Outdoor": "outdoor/active",
     "Back to School": "everyday casual",
 }
 

@@ -167,9 +167,14 @@ letter.
 
 The answer is shaped `Style: X. Occasion: Y. <sentence>`. Each field is
 read from its tag and matched against the fixed lists in `task_specs.md`
-section 3: an exact match, either half of a slashed label (`athleisure`
-for `sporty/athleisure`), a short alias table (`boho`, `office`, `gym`,
-`wedding guest`), or the label inside a longer value. If the tag is
+section 3 (the 26 October revision with vintage/retro and outdoor/active;
+the lists are copied at the top of `style.py` and have to be kept in step
+with the spec, and at the time of writing `data_prep/teacher/jobs.py`
+still has the older lists): an exact match, either half of a slashed label
+(`athleisure` for `sporty/athleisure`), a short alias table (`boho`,
+`office`, `gym`, `wedding guest`), or the label inside a longer value. A
+label from an older version of the list is unparsed, not mapped. The
+optional season field the spec mentions is not scored. If the tag is
 missing, the first list entry named anywhere in the answer is taken and
 the row is counted under "no field tag". Gold labels come from
 `meta.style` and `meta.occasion`; a gold file without them has its

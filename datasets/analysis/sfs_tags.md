@@ -167,3 +167,15 @@ occasion labels (smart casual has 1,463 posts, sport/active 259, outdoor
 none), and is skewed (everyday casual 66 percent of mapped occasions, bohemian, classic
 and romantic/feminine 64 percent of mapped styles). The teacher-labelled
 distribution should be compared against it per label, not in aggregate.
+
+
+## Update after the taxonomy change (26 Oct, later the same day)
+
+The label lists in task_specs were revised along the lines proposed above:
+vintage/retro added, workwear/utility dropped, sport/active and outdoor/cold
+weather merged into outdoor/active. With the map updated to match, strict
+style coverage goes from 21.0 to 30.0 percent of posts (87,819) and posts
+with both a strict style and a strict occasion from 15.2 to 21.8 percent
+(63,875). Occasion coverage is unchanged at 73.8 percent. Minimalist,
+glamorous/evening and sporty remain almost uncheckable with SFS tags; the
+teacher labels for those will be checked by hand instead.

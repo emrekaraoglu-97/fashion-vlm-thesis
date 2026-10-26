@@ -31,10 +31,12 @@ class Bad(ValueError):
 
 # Fixed lists from task_specs.md section 3. The teacher may only pick from
 # these, and the parser rejects anything else.
+# Lists revised on 26 Oct from the SFS tag analysis; task_specs.md section 3
+# is the source of truth and evaluation/metrics/style.py carries the same lists.
 STYLES = ["minimalist", "classic", "streetwear", "bohemian", "sporty/athleisure",
-          "romantic/feminine", "edgy/grunge", "preppy", "glamorous/evening", "workwear/utility"]
+          "romantic/feminine", "edgy/grunge", "preppy", "glamorous/evening", "vintage/retro"]
 OCCASIONS = ["office/business", "smart casual", "everyday casual", "evening/party",
-             "formal event/wedding guest", "sport/active", "beach/holiday", "outdoor/cold weather"]
+             "formal event/wedding guest", "outdoor/active", "beach/holiday"]
 
 # Sampling temperature per job unless --temperature overrides it. Labels want
 # the model's best guess; explanations and dialogues want some variety.

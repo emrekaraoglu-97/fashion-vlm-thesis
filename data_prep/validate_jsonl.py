@@ -17,7 +17,7 @@ ROLES = {"system", "user", "assistant"}
 TASKS = {"vqa", "compat", "style", "advice", "sizefit"}
 
 
-def check(record, root, want_task):
+def check(record, root, want_task, check_files=True):
     problems = []
     messages = record.get("messages")
     if not isinstance(messages, list) or not messages:
@@ -66,7 +66,7 @@ def check(record, root, want_task):
         # the dataset is copied to another machine.
         if os.path.commonpath([root, full]) != root:
             problems.append(f"image path escapes the dataset root: {path}")
-        elif not os.path.isfile(full):
+        elif check_files and not os.path.isfile(full):
             problems.append(f"image not found under root: {path}")
 
     if want_task and "task" in record and record["task"] not in TASKS:
@@ -81,6 +81,9 @@ def main():
     ap.add_argument("--root", required=True, help="dataset root that image paths are relative to")
     ap.add_argument("--task-field", action="store_true", help="also check the optional top-level task key")
     ap.add_argument("--show", type=int, default=10, help="how many errors to print")
+    # Image zips arrive later than the annotation files, so the rows often
+    # exist before the pixels do. This checks everything except file presence.
+    ap.add_argument("--no-image-check", action="store_true", help="do not check that image files exist")
     args = ap.parse_args()
 
     root = os.path.realpath(args.root)
@@ -99,7 +102,7 @@ def main():
                     except json.JSONDecodeError as e:
                         problems = [f"invalid json: {e.msg} at column {e.colno}"]
                     else:
-                        problems = check(record, root, args.task_field) if isinstance(record, dict) else ["record is not an object"]
+                        problems = check(record, root, args.task_field, not args.no_image_check) if isinstance(record, dict) else ["record is not an object"]
                 if problems:
                     file_bad += 1
                     errors.extend(f"{path}:{n}: {p}" for p in problems)

@@ -132,3 +132,33 @@ rule recomputed on all 4,300 rows with no disagreement, no number in any
 answer that is not in the user turn, `fake_predictions.py` still passes on
 the new test file. 67 rule tests. Read 25 random rows plus the new types;
 fixed "between a 14 or a 16" and one clumsy straddle sentence on the way.
+
+Ran the Fashionpedia converter on the real 2020 annotation files (train
+45,623 images and 333,401 annotations, val 1,158 and 8,781; 46 categories,
+294 attributes). Only one warning fired, `above-the-hip (length)` missing
+from the hem table, but the ontology had moved more than that: no textile
+material family at all (ids 235 to 280 unused), an explicit absence label
+in four groups (`no non-textile material` is 92 percent of material
+labels), `(a)` suffixes on four finishing names, `letters, numbers` as one
+label, and `silhouette` mixing symmetry, fit and shape. First output
+answered "What material is the dress made of?" with "No non-textile
+material" 8,758 times. Fixed all of it in `to_vqa.py`: absence labels are
+never asked but back the negatives, material asks what non-fabric material
+is on the garment, silhouette is three groups, symmetry is yes/no only,
+`lining` dropped as not visible, co-occurrence for hard negatives counted
+per category, length negatives keep two steps' distance, and comparatives
+are only asked for category pairs where either garment wins at least 10
+percent of the time (pants beat the top in 4,096 of 4,096 pairs). Read 60
+rows, then every distinct yes/no form, then 60 more; the grammar and
+ambiguity fixes are in the README's run section with five example records.
+FORMAT.md rewritten from the real files with the category and attribute
+lists and counts.
+
+Output in `datasets/processed/vqa/`, seed 0, four per image: train 145,417
+rows on 36,380 images, val 18,383 on 4,600, test 18,364 on 4,592,
+test_official 4,632 on 1,158. Types: closed 58 percent, yes/no 21 and 21,
+comparative 573 rows in train (0.4 percent, far under the 15 share in the
+spec; the honest number given how few pairs are real questions). No image
+shared between train and the other three. Validator clean on all 186,796
+rows with `--no-image-check`; the image zips are still to be unpacked. The
+run takes 75 seconds and peaks at 1.8 GB.

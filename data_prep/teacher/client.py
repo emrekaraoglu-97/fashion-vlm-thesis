@@ -16,6 +16,7 @@ import base64
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -62,9 +63,17 @@ class HttpClient:
         self.max_tokens = max_tokens
         self.max_retries = max_retries
         self.timeout = timeout
-        # Token counts from the last call, when the API reports them. The
-        # runner adds them up so the real cost of a run is known, not guessed.
-        self.last_usage = None
+        # Running token totals from the API's usage field, so the real cost
+        # of a run is known rather than guessed. The runner calls complete()
+        # from a few threads, hence the lock.
+        self.tokens_in = 0
+        self.tokens_out = 0
+        self.lock = threading.Lock()
+
+    def count(self, usage, in_key, out_key):
+        with self.lock:
+            self.tokens_in += usage.get(in_key) or 0
+            self.tokens_out += usage.get(out_key) or 0
 
     def post(self, url, headers, body):
         data = json.dumps(body).encode("utf-8")
@@ -128,8 +137,7 @@ class OpenAICompatible(HttpClient):
             body["response_format"] = {"type": "json_object"}
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
         reply = self.post(self.base_url + "/chat/completions", headers, body)
-        usage = reply.get("usage") or {}
-        self.last_usage = {"in": usage.get("prompt_tokens"), "out": usage.get("completion_tokens")}
+        self.count(reply.get("usage") or {}, "prompt_tokens", "completion_tokens")
         return reply["choices"][0]["message"]["content"]
 
 
@@ -169,8 +177,7 @@ class Anthropic(HttpClient):
             body["system"] = "\n\n".join(system)
         headers = {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"}
         reply = self.post("https://api.anthropic.com/v1/messages", headers, body)
-        usage = reply.get("usage") or {}
-        self.last_usage = {"in": usage.get("input_tokens"), "out": usage.get("output_tokens")}
+        self.count(reply.get("usage") or {}, "input_tokens", "output_tokens")
         return "".join(block["text"] for block in reply["content"] if block.get("type") == "text")
 
 
@@ -180,25 +187,29 @@ class Fake:
     which is what makes an end-to-end run possible in the sandbox. fail_every
     makes every n-th reply malformed to see the failure counting work."""
 
-    def __init__(self, model, job, fail_every=0, **kw):
+    def __init__(self, model, job, fail_every=0):
         self.model = model
         self.job = job
         self.fail_every = fail_every
         self.calls = 0
-        self.last_usage = None
+        self.tokens_in = 0
+        self.tokens_out = 0
+        self.lock = threading.Lock()
 
     def complete(self, messages, images=None, json_mode=False):
         check_marker_count(messages, images or [])
-        self.calls += 1
+        with self.lock:
+            self.calls += 1
+            calls = self.calls
         user = next(m["content"] for m in reversed(messages) if m["role"] == "user")
-        if self.fail_every and self.calls % self.fail_every == 0:
+        if self.fail_every and calls % self.fail_every == 0:
             return "Sorry, I cannot help with that."
         reply = getattr(self, "reply_" + self.job)(user)
         return reply if isinstance(reply, str) else json.dumps(reply)
 
     def reply_compat_explanation(self, user):
-        titles = re.search(r"Titles: (.*?)\. Judgment", user, re.S)
-        first = titles.group(1).split(", ")[0] if titles else "the first item"
+        titles = re.search(r"Titles: (.*?)\.\nJudgment", user, re.S)
+        first = titles.group(1).split(", ")[0].lower() if titles else "first item"
         if "Judgment: not compatible" in user:
             return f"The {first} sits oddly against the rest: its colour and formality pull in a different direction from the other pieces."
         return f"The {first} shares a colour family and level of formality with the other pieces, so the set reads as one outfit."

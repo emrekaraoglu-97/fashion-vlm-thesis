@@ -120,7 +120,7 @@ Text only. Input: a size chart in a fixed text format, fit notes (runs small /
 true / large), and a customer statement (usual size, or measurements). Output:
 the recommended size and a one-sentence reason that cites the chart.
 
-Charts are hand-written (twenty fictional brands, twenty-five charts, with
+Charts are hand-written (twenty-three fictional brands, twenty-eight charts, with
 varied size systems: US numeric, UK, EU, S/M/L, waist inches, chest
 centimetres, shoe sizes). The chart text format and the eight reason codes
 are defined in `data_prep/sizefit/README.md`. The correct answer is computed

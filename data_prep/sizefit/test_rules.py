@@ -26,6 +26,9 @@ RELAXED = chart("Ondra Studio", "boxy tee")                # XS-XXL, chest and w
 JEANS = chart("Birchmoor Denim", "straight-leg jeans")     # waist 24-34, inches
 BOOTS = chart("Pellam & Voss", "leather ankle boots")      # EU 36-42, runs small, US aliases
 RUNNERS = chart("Dunmore Street", "trail runners")         # US 7-12 with halves, runs large
+PLUS_DRESS = chart("Hale & Marrow", "jersey wrap dress")   # US 14-24, stretch, UK aliases 18-28
+PLUS_TROUSERS = chart("Bramblecote", "wide-leg trousers")  # EU 42-54, runs large, UK aliases
+PLUS_SWEAT = chart("Oakhurst Supply", "crew sweatshirt")   # S-3XL, inches, runs small
 
 
 class ChartData(unittest.TestCase):
@@ -100,6 +103,143 @@ class BetweenSizes(unittest.TestCase):
         self.assertEqual((r.code, r.size, r.between), ("between_sizes_up", "39", ("38", "39")))
         r = recommend(RUNNERS, {"usual": ("shoe_eu", "43.5")})
         self.assertEqual((r.code, r.size), ("between_sizes_down", "9.5"))
+
+
+class UsualBetween(unittest.TestCase):
+    """Two usual sizes: "I'm a 10 or a 12". Treated like measurements landing in two sizes."""
+
+    def test_default_is_up(self):
+        r = recommend(TRUE, {"usual_between": ("uk", "10", "12")})
+        self.assertEqual((r.code, r.size, r.between, r.evidence), ("between_sizes_up", "12", ("10", "12"), "usual"))
+
+    def test_no_note_is_also_up(self):
+        r = recommend(NO_NOTE, {"usual_between": ("eu", "38", "40")})
+        self.assertEqual((r.code, r.size), ("between_sizes_up", "40"))
+
+    def test_runs_small_goes_up_without_a_second_step(self):
+        r = recommend(RUNS_SMALL, {"usual_between": ("us", "8", "10")})
+        self.assertEqual((r.code, r.size), ("between_sizes_up", "10"))
+
+    def test_stretch_relaxed_and_runs_large_go_down(self):
+        r = recommend(STRETCH, {"usual_between": ("letters", "M", "L")})
+        self.assertEqual((r.code, r.size), ("between_sizes_down", "M"))
+        r = recommend(RELAXED, {"usual_between": ("letters", "M", "L")})
+        self.assertEqual((r.code, r.size), ("between_sizes_down", "M"))
+        r = recommend(RUNS_LARGE, {"usual_between": ("eu", "40", "42")})
+        self.assertEqual((r.code, r.size), ("between_sizes_down", "40"))
+
+    def test_order_of_the_two_labels_does_not_matter(self):
+        a = recommend(TRUE, {"usual_between": ("uk", "12", "10")})
+        b = recommend(TRUE, {"usual_between": ("uk", "10", "12")})
+        self.assertEqual((a.code, a.size, a.between), (b.code, b.size, b.between))
+
+    def test_alias_pair_in_two_cells(self):
+        r = recommend(TRUE, {"usual_between": ("eu", "38", "40")})
+        self.assertEqual((r.code, r.size, r.evidence), ("between_sizes_up", "12", "alias"))
+
+    def test_alias_pair_in_one_cell_is_one_size(self):
+        # "4/6" under S: both labels are the same chart size, so not between.
+        r = recommend(STRETCH, {"usual_between": ("us", "4", "6")})
+        self.assertEqual((r.code, r.size, r.evidence), ("in_range", "S", "alias"))
+
+    def test_pairs_on_a_runs_small_chart_go_up_once(self):
+        r = recommend(BOOTS, {"usual_between": ("shoe_eu", "38", "39")})
+        self.assertEqual((r.code, r.size), ("between_sizes_up", "39"))
+        r = recommend(RUNS_SMALL, {"usual_between": ("uk", "12", "14")})
+        self.assertEqual((r.code, r.size), ("between_sizes_up", "10"))
+
+    def test_straddling_the_top_goes_off_the_chart_when_the_direction_is_up(self):
+        r = recommend(TRUE, {"usual_between": ("uk", "18", "20")})
+        self.assertEqual((r.code, r.size, r.between), ("out_of_range_too_large", None, ("18", None)))
+        r = recommend(RUNS_SMALL, {"usual_between": ("us", "16", "18")})
+        self.assertEqual(r.code, "out_of_range_too_large")
+
+    def test_straddling_the_top_stays_on_the_chart_when_the_direction_is_down(self):
+        r = recommend(STRETCH, {"usual_between": ("letters", "XL", "XXL")})
+        self.assertEqual((r.code, r.size, r.between), ("between_sizes_down", "XL", ("XL", None)))
+        r = recommend(RUNS_LARGE, {"usual_between": ("eu", "46", "48")})
+        self.assertEqual((r.code, r.size), ("between_sizes_down", "46"))
+
+    def test_straddling_the_bottom(self):
+        r = recommend(TRUE, {"usual_between": ("uk", "4", "6")})
+        self.assertEqual((r.code, r.size, r.between), ("between_sizes_up", "6", (None, "6")))
+        r = recommend(RUNS_LARGE, {"usual_between": ("eu", "32", "34")})
+        self.assertEqual((r.code, r.size, r.between), ("out_of_range_too_small", None, (None, "34")))
+
+    def test_both_labels_past_the_chart(self):
+        r = recommend(TRUE, {"usual_between": ("uk", "20", "22")})
+        self.assertEqual((r.code, r.between), ("out_of_range_too_large", None))
+        r = recommend(TRUE, {"usual_between": ("uk", "2", "4")})
+        self.assertEqual(r.code, "out_of_range_too_small")
+        r = recommend(RUNS_SMALL, {"usual_between": ("uk", "22", "24")})
+        self.assertEqual((r.code, r.evidence), ("out_of_range_too_large", "alias"))
+
+    def test_pair_in_a_system_the_chart_cannot_read(self):
+        r = recommend(RUNS_LARGE, {"usual_between": ("uk", "12", "14")})
+        self.assertEqual((r.code, r.ask_for), ("need_more_info", ["bust", "waist", "hips"]))
+
+    def test_pair_with_a_half_size_the_chart_skips(self):
+        r = recommend(BOOTS, {"usual_between": ("shoe_eu", "38", "38.5")})
+        self.assertEqual(r.code, "need_more_info")
+
+    def test_measurements_still_win_over_a_pair(self):
+        r = recommend(TRUE, {"usual_between": ("uk", "10", "12"), "measurements": {"hips": 98}})
+        self.assertEqual((r.code, r.size, r.conflict), ("in_range", "12", False))
+        r = recommend(TRUE, {"usual_between": ("uk", "6", "8"), "measurements": {"hips": 98}})
+        self.assertEqual((r.code, r.size, r.conflict), ("in_range", "12", True))
+
+
+class RideAlongs(unittest.TestCase):
+    """Height, weight and a bra size are not chart measurements and must not change the answer."""
+
+    def test_height_and_weight_ride_along_with_a_usual_size(self):
+        plain = recommend(TRUE, {"usual": ("uk", "12")})
+        r = recommend(TRUE, {"usual": ("uk", "12"), "extra": {"height_ft_in": (5, 5), "weight_lb": 140}})
+        self.assertEqual((r.code, r.size), (plain.code, plain.size))
+        r = recommend(TRUE, {"usual": ("uk", "12"), "extra": {"height_cm": 165, "weight_kg": 62}})
+        self.assertEqual((r.code, r.size), (plain.code, plain.size))
+
+    def test_height_rides_along_with_measurements(self):
+        r = recommend(JEANS, {"measurements": {"waist": 28}, "extra": {"height_ft_in": (5, 9)}})
+        self.assertEqual((r.code, r.size), ("in_range", "28"))
+
+    def test_bra_size_alone_on_a_bust_chart_asks_for_bust(self):
+        r = recommend(TRUE, {"extra": {"bra_size": "34D"}})
+        self.assertEqual((r.code, r.size), ("need_more_info", None))
+        self.assertIn("bust", r.ask_for)
+
+    def test_bra_size_with_height_is_still_not_enough(self):
+        r = recommend(TRUE, {"extra": {"bra_size": "34D", "height_ft_in": (5, 5)}})
+        self.assertEqual(r.code, "need_more_info")
+
+    def test_bra_size_next_to_a_usual_size_is_ignored(self):
+        r = recommend(TRUE, {"usual": ("uk", "12"), "extra": {"bra_size": "34D"}})
+        self.assertEqual((r.code, r.size), ("in_range", "12"))
+
+    def test_height_alone_is_not_enough(self):
+        self.assertEqual(recommend(TRUE, {"extra": {"height_cm": 170}}).code, "need_more_info")
+
+
+class PlusSizeCharts(unittest.TestCase):
+    def test_top_of_the_plus_charts(self):
+        r = recommend(PLUS_DRESS, {"usual": ("uk", "28")})
+        self.assertEqual((r.code, r.size, r.evidence), ("in_range", "24", "alias"))
+        r = recommend(PLUS_TROUSERS, {"measurements": {"waist": 114, "hips": 138}})
+        self.assertEqual((r.code, r.size, r.base), ("size_down_runs_large", "52", "54"))
+        r = recommend(PLUS_SWEAT, {"usual": ("letters", "XXL")})
+        self.assertEqual((r.code, r.size), ("size_up_runs_small", "3XL"))
+        r = recommend(PLUS_SWEAT, {"usual": ("letters", "3XL")})
+        self.assertEqual(r.code, "out_of_range_too_large")
+
+    def test_a_straight_size_customer_is_below_a_plus_chart(self):
+        r = recommend(PLUS_DRESS, {"usual": ("us", "8")})
+        self.assertEqual(r.code, "out_of_range_too_small")
+        r = recommend(PLUS_DRESS, {"measurements": {"hips": 100}})
+        self.assertEqual(r.code, "out_of_range_too_small")
+
+    def test_plus_pair(self):
+        r = recommend(PLUS_DRESS, {"usual_between": ("us", "18", "20")})
+        self.assertEqual((r.code, r.size), ("between_sizes_down", "18"))
 
 
 class FitNotes(unittest.TestCase):

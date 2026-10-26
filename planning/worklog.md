@@ -112,3 +112,23 @@ listicles, 58 percent use flatter/elongate/slimming language, 48 percent
 mention the event at all, 15 percent of rows have the event lost to a
 column-split bug. Not for training. Worth taking: a body-talk blocklist for
 the advice prompt and the hallucination check, four events for `seeds.py`.
+
+Recalibrated the sizefit generator on the fit_data.md findings. New
+`usual_between` scenario ("I'm a UK 10 or a UK 12"): the rule looks both
+sizes up and treats them like measurements in two sizes, note decides the
+direction, default up, and a pair straddling the end of the chart goes out
+of range when the direction points off it. No new reason code; the
+`usual_between` key in `meta.statement` is the flag. Height (feet and inches
+or cm, 150 to 183 cm), weight and bra size now ride along on ordinary rows
+and the rule ignores them; a bra size alone is need_more_info asking for
+bust in the chart's unit. Three plus-size charts (US 14-24, EU 42-54,
+S-3XL), out-of-range draws 75 percent above the chart, partial measurements
+now the majority form. Found why the README's "about 40 percent edge cases"
+was really 49: the sampler drew the chart first and redrew unsupported
+scenarios into anything, which fed the edge side. Scenario is now drawn
+first; weights set so train lands at 43 percent, which is what I want.
+Regenerated 3000/300/600 plus 400 edge rows with seed 0: validator clean,
+rule recomputed on all 4,300 rows with no disagreement, no number in any
+answer that is not in the user turn, `fake_predictions.py` still passes on
+the new test file. 67 rule tests. Read 25 random rows plus the new types;
+fixed "between a 14 or a 16" and one clumsy straddle sentence on the way.

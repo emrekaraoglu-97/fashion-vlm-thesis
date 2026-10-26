@@ -62,24 +62,48 @@ QUESTIONS = [
 ]
 
 # Scenario weights for the train, val and test files. The edge file ignores
-# them and balances by reason code instead. Roughly 40 percent of rows come
-# out as edge cases (between sizes, out of range, missing information,
-# conflicting information); the rest are plain lookups, some of which the
-# fit note moves by one size.
+# them and balances by reason code instead. The scenario is drawn first and
+# then a chart that can produce it, so the realised shares track these
+# weights; drawing the chart first and redrawing on a miss inflated the edge
+# share to 49 percent because the scenarios that miss most often (alias,
+# fitted, half_size) are mostly the plain ones. With these weights about 42
+# percent of rows come out as edge cases (between sizes, out of range,
+# missing information, conflicting information); the rest are plain lookups,
+# some of which the fit note moves by one size.
 SCENARIO_WEIGHTS = {
-    "usual": 20,
-    "measurements": 20,
-    "alias": 8,
-    "both_agree": 3,
-    "fitted": 4,
-    "between": 13,
+    "usual": 22,
+    "measurements": 22,
+    "alias": 7,
+    "both_agree": 4,
+    "fitted": 3,
+    "between": 10,
+    "usual_between": 6,
     "half_size": 2,
     "out_of_range_measurements": 6,
     "out_of_range_usual": 5,
-    "wrong_system": 6,
+    "wrong_system": 5,
     "no_info": 5,
-    "conflict": 8,
+    "conflict": 5,
 }
+EDGE_SCENARIOS = {
+    "between", "usual_between", "half_size", "out_of_range_measurements",
+    "out_of_range_usual", "wrong_system", "no_info", "conflict",
+}
+
+# How often height, weight and a bra size ride along on an ordinary
+# statement. Real reviews mention height on 17 percent of rows (and nearly
+# every review form collects it), weight far less often, and a bra size is
+# the body fact customers volunteer most. None of them is a chart
+# measurement, so the rule ignores them; the point is that the model sees
+# them next to usable input and learns not to ask for more because of them.
+HEIGHT_RATE = 0.2
+WEIGHT_GIVEN_HEIGHT = 0.35
+BRA_RATE = 0.1
+HEIGHT_CM = (150, 183)   # real p10 to p90 is 157 to 175 cm
+WEIGHT_KG = (45, 110)
+WEIGHT_LB = (100, 240)
+BRA_BANDS = [30, 32, 32, 34, 34, 34, 36, 36, 38, 40]
+BRA_CUPS = ["A", "B", "B", "C", "C", "D", "D", "DD"]
 
 # Systems a customer might quote that a chart cannot convert, by garment kind.
 WRONG_SYSTEMS = {
@@ -225,10 +249,100 @@ def measurements_text(chart, measurements, rng):
     ])
 
 
+def pair_names(chart, system, first, second, word="or"):
+    """'a US 10 or a US 12', 'a medium and a large', 'a 38 or a 39' for prose."""
+    if system == "letters" and chart["system"] == "letters":
+        # The words only on letter charts: the number check reads "medium"
+        # as M there and nowhere else, and the answer writes the label.
+        words = {"XXS": "an XXS", "XS": "an XS", "S": "a small", "M": "a medium", "L": "a large",
+                 "XL": "an XL", "XXL": "an XXL", "3XL": "a 3XL"}
+        return f"{words[first]} {word} {words[second]}"
+    if system in ("waist_in", "chest_cm"):
+        return f"{a(first)} {word} {a(second)}"
+    return f"{a(size_name(system, first))} {word} {a(size_name(system, second))}"
+
+
+def between_text(chart, system, first, second, rng):
+    """The customer is between two usual sizes, which real reviews say by naming both."""
+    pair = pair_names(chart, system, first, second)
+    both = pair_names(chart, system, first, second, "and")
+    wear = chart["wear"]
+    # Real reviewers often say why they are unsure.
+    why = rng.choice(["", "", "", " depending on the brand", " these days", " since I lost some weight",
+                      " depending on the cut", " in most brands"])
+    if system == "waist_in":
+        options = [
+            f"I'm usually {pair} waist in {wear}{why}.",
+            f"I'm between {both} in {wear}{why}.",
+            f"My {wear} are {pair} waist{why}.",
+        ]
+    elif system == "chest_cm":
+        options = [
+            f"I usually take {pair} in {wear}{why}.",
+            f"I'm between {both}{why}.",
+        ]
+    elif system.startswith("shoe_"):
+        options = [
+            f"I'm usually {pair}{why}.",
+            f"I'm between {both} in most {wear}{why}.",
+            f"Hard to say, I'm {pair}{why}.",
+        ]
+    else:
+        options = [
+            f"I'm usually {pair} in {wear}{why}.",
+            f"I'm between {both}{why}.",
+            f"I wear {pair} in most {wear}{why}.",
+            f"Hard to say whether I'm {pair}{why}.",
+            f"I normally wear {pair}{why}.",
+        ]
+    return rng.choice(options)
+
+
+def height_text(extra, rng):
+    if "height_cm" in extra:
+        return f"{extra['height_cm']} cm"
+    feet, inches = extra["height_ft_in"]
+    # Loose punctuation on purpose: real reviews write 5'5", 5'5 and 5 ft 5 in.
+    if inches == 0:
+        return rng.choice([f"{feet}'0\"", f"{feet} ft", f"{feet}'0", f"{feet} foot"])
+    return rng.choice([f"{feet}'{inches}\"", f"{feet}'{inches}", f"{feet} ft {inches} in", f"{feet}'{inches}''"])
+
+
+def extra_text(extra, rng):
+    """Height, weight and bra size as a customer would mention them. The rule ignores all three."""
+    parts = []
+    if "height_cm" in extra or "height_ft_in" in extra:
+        height = height_text(extra, rng)
+        if "weight_kg" in extra:
+            parts.append(rng.choice([
+                f"I'm {height} and weigh about {extra['weight_kg']} kg",
+                f"for reference I'm {height} and {extra['weight_kg']} kg",
+                f"I'm {height}, {extra['weight_kg']} kg",
+            ]))
+        elif "weight_lb" in extra:
+            parts.append(rng.choice([
+                f"I'm {height} and about {extra['weight_lb']} lbs",
+                f"for reference I'm {height}, {extra['weight_lb']} lbs",
+                f"I'm {height} and weigh {extra['weight_lb']} pounds",
+            ]))
+        else:
+            parts.append(rng.choice([f"I'm {height}", f"I'm {height} tall", f"for reference I'm {height}"]))
+    if "bra_size" in extra:
+        bra = extra["bra_size"]
+        parts.append(rng.choice([f"I'm {a(bra)}", f"I wear {a(bra)} bra", f"bra size {bra}", f"I'm {a(bra)} up top"]))
+    if not parts:
+        return ""
+    text = " and ".join(parts) if len(parts) == 2 and not parts[1].startswith("bra") else ", ".join(parts)
+    return cap(text) + "."
+
+
 def statement_text(chart, statement, rng):
     sentences = []
     usual = statement.get("usual")
+    pair = statement.get("usual_between")
     measurements = statement.get("measurements")
+    if pair:
+        sentences.append(between_text(chart, *pair, rng))
     if usual and measurements:
         first = usual_text(chart, *usual, rng)
         second = measurements_text(chart, measurements, rng)
@@ -246,14 +360,13 @@ def statement_text(chart, statement, rng):
         sentences.append(usual_text(chart, *usual, rng))
     elif measurements:
         sentences.append(measurements_text(chart, measurements, rng))
-    extra = statement.get("extra", {})
-    if "height_cm" in extra and "weight_kg" in extra:
-        sentences.append(rng.choice([
-            f"I'm {extra['height_cm']} cm tall and weigh about {extra['weight_kg']} kg.",
-            f"For reference I'm {extra['height_cm']} cm and {extra['weight_kg']} kg.",
-        ]))
-    elif "height_cm" in extra:
-        sentences.append(f"I'm {extra['height_cm']} cm tall.")
+    extra = extra_text(statement.get("extra", {}), rng)
+    if extra:
+        # Height usually comes first in a real review ("I'm 5'4 and normally a 6").
+        if sentences and rng.random() < 0.4:
+            sentences.insert(0, extra)
+        else:
+            sentences.append(extra)
     if statement.get("wants_fitted"):
         sentences.append(rng.choice([
             "I'd like it to fit close to the body rather than loose.",
@@ -296,7 +409,7 @@ def cite_match(chart, measurements, label, rng):
     if names[0] != "hips":
         of_form = "a " + of_form
     if len(names) == 1:
-        verb, noun, all_ = "falls", "range", ""
+        verb, noun, all_ = ("fall" if names[0] == "hips" else "falls"), "range", ""
     else:
         verb, noun, all_ = "fall", "ranges", ("both " if len(names) == 2 else "all ")
     return rng.choice([
@@ -328,12 +441,25 @@ def cite_split(chart, measurements, matched, rng):
     return rng.choice([" while ", " but "]).join(parts)
 
 
+def stated_pair(statement):
+    system, first, second = statement["usual_between"]
+    return f"{size_name(system, first)} or {size_name(system, second)}"
+
+
 def evidence_clause(chart, statement, result, label, rng):
     """Why the lookup lands on `label`, before any fit note is applied."""
     usual = statement.get("usual")
     size = size_name(chart["system"], label)
     if result.evidence == "measurements":
         return cite_match(chart, statement["measurements"], label, rng)
+    if not usual:
+        # Two usual sizes that the chart lists in one cell ("4/6" under S).
+        system, first, second = statement["usual_between"]
+        both = f"{size_name(system, first)} and {size_name(system, second)}"
+        return rng.choice([
+            f"the chart lists both {both} under {size}",
+            f"{both} are the same size on this chart, {size}",
+        ])
     stated = size_name(*usual)
     if result.evidence == "alias":
         column = chart["aliases"][usual[0]][labels(chart).index(label)]
@@ -383,16 +509,18 @@ def note_clause(chart, statement, size, rng):
 def agreement_sentence(chart, statement, result, rng):
     """A second sentence when a usual size was given alongside measurements."""
     usual = statement.get("usual")
-    if not usual or result.evidence != "measurements":
+    pair = statement.get("usual_between")
+    if not (usual or pair) or result.evidence != "measurements":
         return ""
-    stated = size_name(*usual)
+    stated = size_name(*usual) if usual else stated_pair(statement)
     if result.conflict:
         return " " + rng.choice([
             f"I'd go by the measurements rather than your usual {stated}, since sizes vary between brands.",
             f"Your usual {stated} does not match the chart here; the measurements are the better guide.",
             f"That differs from your usual {stated}, but the chart's ranges are what count for this brand.",
         ])
-    if result.base and labels(chart).index(result.base) == usual_index(chart, usual):
+    claimed = {usual_index(chart, usual)} if usual else {usual_index(chart, (pair[0], x)) for x in pair[1:]}
+    if result.base and labels(chart).index(result.base) in claimed:
         if result.code == "in_range":
             return " " + rng.choice([
                 f"That also matches your usual {stated}.",
@@ -412,13 +540,54 @@ def usual_index(chart, usual):
     return None
 
 
+def straddle_reason(chart, statement, result, rng):
+    """One of the two usual sizes is past the end of the chart and the direction rule picked the listed one."""
+    size = size_name(chart["system"], result.size)
+    stated = stated_pair(statement)
+    top = result.between[1] is None
+    edge = f"only goes up to {size}" if top else f"starts at {size}"
+    note = chart["note"]
+    if note == "stretch":
+        why = "the fabric has stretch, so the chart says to take the smaller size anyway"
+    elif note == "relaxed":
+        why = "the cut is relaxed, so the smaller size is the better pick anyway"
+    elif note == "large":
+        why = "the style runs large, so the smaller size is the one to take anyway"
+    elif note == "small":
+        why = "the style runs small, so the larger size is the one to take anyway"
+    else:
+        why = "with nothing on the chart pointing the other way the larger size is the safer choice"
+    return rng.choice([
+        f"You're {stated}, and this chart {edge}, so only one of the two is listed; {why}, and that is the {size}.",
+        f"Of your usual {stated} only {size} is on the chart, which {edge}, and {why}.",
+    ])
+
+
 def between_reason(chart, statement, result, rng):
+    if statement.get("usual_between") and None in result.between:
+        return straddle_reason(chart, statement, result, rng)
     size = size_name(chart["system"], result.size)
     low, high = result.between
     adjacent = labels(chart).index(high) - labels(chart).index(low) == 1
     low_name, high_name = size_name(chart["system"], low), size_name(chart["system"], high)
     if result.evidence == "measurements":
         evidence = cite_split(chart, statement["measurements"], result.matched, rng)
+    elif statement.get("usual_between"):
+        system, first, second = statement["usual_between"]
+        if usual_index(chart, (system, first)) > usual_index(chart, (system, second)):
+            first, second = second, first
+        both = f"{size_name(system, first)} and {size_name(system, second)}"
+        if result.evidence == "alias":
+            evidence = rng.choice([
+                f"the chart lists {size_name(system, first)} under {low_name} and {size_name(system, second)} under {high_name}",
+                f"your {both} correspond to {low_name} and {high_name} on this chart",
+            ])
+        else:
+            evidence = rng.choice([
+                f"both {both} are on the chart, next to each other",
+                f"the chart has your {both} as neighbouring sizes",
+                f"{both} are both listed here",
+            ])
     elif result.evidence == "alias":
         system, label = statement["usual"]
         stated = size_name(system, label)
@@ -528,6 +697,8 @@ def out_of_range_reason(chart, statement, result, rng):
             f"The {which} size on the chart is {edge}, with {limits} {unit}, and your {yours} {verb} {side} that.",
             f"Your {yours} {verb} {side} the {edge} range ({limits} {unit}), and {edge} is the {which} size the chart has.",
         ])
+    if statement.get("usual_between"):
+        return pair_out_of_range_reason(chart, statement, result, rng)
     usual = statement["usual"]
     stated = size_name(*usual)
     if result.evidence == "alias":
@@ -547,17 +718,66 @@ def out_of_range_reason(chart, statement, result, rng):
     ])
 
 
+def pair_out_of_range_reason(chart, statement, result, rng):
+    """Two usual sizes and neither works: both past the chart, or the one the fit note points to is."""
+    names = labels(chart)
+    too_large = result.code == "out_of_range_too_large"
+    system, first, second = statement["usual_between"]
+    stated = stated_pair(statement)
+    if result.between is None:
+        # Both labels are past the same end of the chart.
+        if result.evidence == "alias":
+            cells = chart["aliases"][system]
+            limit = size_name(system, cells[-1].split("/")[-1] if too_large else cells[0].split("/")[0])
+            verb = "stop at" if too_large else "start at"
+            return f"The chart's {system[-2:].upper()} equivalents {verb} {limit}, and {stated} are both {'above' if too_large else 'below'} that."
+        edge = size_name(chart["system"], names[-1] if too_large else names[0])
+        verb = "stops at" if too_large else "starts at"
+        return f"The chart {verb} {edge}, and {stated} are both {'above' if too_large else 'below'} that."
+    # One label is listed and the direction rule points at the other.
+    listed = size_name(chart["system"], names[-1] if too_large else names[0])
+    note = chart["note"]
+    if too_large:
+        why = "it runs small, so the larger of the two is the one you'd need" if note == "small" else \
+            "nothing on the chart points to the smaller size, so the larger of the two is the one you'd need"
+        return rng.choice([
+            f"You're {stated}, but the chart stops at {listed}, and {why}, which this chart does not have.",
+            f"Only {listed} of your usual {stated} is on this chart; {why}, and there is nothing to size up to.",
+        ])
+    why = {"stretch": "the fabric has stretch, so the chart says to take the smaller of the two",
+           "relaxed": "the cut is relaxed, so the smaller of the two is the one you'd want",
+           "large": "it runs large, so the smaller of the two is the one you'd need"}[note]
+    return rng.choice([
+        f"You're {stated}, but the chart starts at {listed}, and {why}, which this chart does not have.",
+        f"Only {listed} of your usual {stated} is on this chart; {why}, and there is nothing to size down to.",
+    ])
+
+
+def given_extras(extra):
+    """'height', 'height and weight', 'bra size', 'height and bra size' for the abstention text."""
+    parts = []
+    if "height_cm" in extra or "height_ft_in" in extra:
+        parts.append("height")
+    if "weight_kg" in extra or "weight_lb" in extra:
+        parts.append("weight")
+    if "bra_size" in extra:
+        parts.append("bra size")
+    return join(parts)
+
+
 def need_more_info_text(chart, statement, rng):
     ask = ask_text(chart)
     system = SYSTEM_PROSE[chart["system"]]
     usual = statement.get("usual")
+    pair = statement.get("usual_between")
     measurements = statement.get("measurements") or {}
     extra = statement.get("extra", {})
-    if usual:
-        stated = size_name(*usual)
+    if usual or pair:
+        stated = size_name(*usual) if usual else stated_pair(statement)
+        theirs = SYSTEM_PROSE[usual[0] if usual else pair[0]]
         return rng.choice([
-            f"I can't place {a(stated)} on this chart: it uses {system} and lists no {SYSTEM_PROSE[usual[0]]}, and sizes vary too much between brands to guess. Could you give me {ask}?",
-            f"This chart is in {system} and does not give {SYSTEM_PROSE[usual[0]]}, so {a(stated)} is not enough to go on. If you send {ask} I can match you to a size.",
+            f"I can't place {a(stated)} on this chart: it uses {system} and lists no {theirs}, and sizes vary too much between brands to guess. Could you give me {ask}?",
+            f"This chart is in {system} and does not give {theirs}, so {a(stated)} is not enough to go on. If you send {ask} I can match you to a size.",
             f"I'd rather not guess: {a(stated)} elsewhere does not translate to this chart, which is in {system}. Could you measure {ask}?",
         ])
     if measurements:
@@ -566,10 +786,23 @@ def need_more_info_text(chart, statement, rng):
             f"This chart goes by {join([MEASUREMENT_NAMES[m] for m in chart['measurements']])}, so your {given} alone does not tell me the size. Could you give me {ask}?",
             f"The chart has no {given} column, so I can't place you from that. Please send {ask} and I'll check it against the chart.",
         ])
-    if extra:
+    columns = join([MEASUREMENT_NAMES[m] for m in chart["measurements"]])
+    if "bra_size" in extra:
+        # Band plus cup does not convert to a bust circumference the same way
+        # in every brand, so the answer asks for the tape measure instead.
+        given = given_extras(extra)
+        bust = MEASUREMENT_NAMES["bust"] if "bust" in chart["measurements"] else columns
         return rng.choice([
-            f"Height and weight don't map onto this chart, which goes by {join([MEASUREMENT_NAMES[m] for m in chart['measurements']])}. Could you give me {ask}, or your usual size in {system}?",
-            f"I can't pick a size from height and weight. The chart needs {ask}, or failing that your usual size in {system}.",
+            f"A bra size doesn't give me a {bust} measurement I can put against the chart, and cup sizes don't convert the same way in every brand. Could you measure {ask}, or tell me your usual size in {system}?",
+            f"I can't place you from {given} alone, since the chart goes by {columns} rather than bra size. If you send {ask} I can match you to a size, or your usual size in {system} would do.",
+            f"The chart is in {columns}, and a bra size is not the same as a {bust} measurement. Could you give me {ask}, or your usual size in {system}?",
+        ])
+    if extra:
+        given = cap(given_extras(extra))
+        verb = "don't" if " and " in given else "doesn't"
+        return rng.choice([
+            f"{given} {verb} map onto this chart, which goes by {columns}. Could you give me {ask}, or your usual size in {system}?",
+            f"I can't pick a size from {given.lower()}. The chart needs {ask}, or failing that your usual size in {system}.",
         ])
     return rng.choice([
         f"I need a bit more to go on: either your usual size in {system}, or {ask}.",
@@ -606,8 +839,10 @@ def sample_in(span, shoe, rng):
 
 
 def some_measurements(chart, rng):
+    """Usually a subset of the chart's columns: two thirds of ModCloth customers give hips alone and
+    under one percent give bust, waist and hips together."""
     names = list(chart["measurements"])
-    if len(names) > 1 and rng.random() < 0.35:
+    if len(names) > 1 and rng.random() < 0.65:
         rng.shuffle(names)
         names = sorted(names[: rng.randint(1, len(names) - 1)], key=chart["measurements"].index)
     return names
@@ -657,10 +892,39 @@ def scenario_between(chart, rng):
     rng.shuffle(names)
     where = {names[0]: i, names[1]: i + 1}
     for m in names[2:]:
+        # The third measurement is often left out, like any other partial set.
+        if rng.random() < 0.4:
+            continue
         where[m] = rng.choice([i, i + 1])
     shoe = is_shoe(chart)
     return {"measurements": {m: sample_in(ranges(chart, where[m])[m], shoe, rng)
-                             for m in chart["measurements"]}}
+                             for m in chart["measurements"] if m in where}}
+
+
+def adjacent_pair(system, cells, rng):
+    """Two neighbouring labels from one column, read across "4/6" cells."""
+    flat = [x for cell in cells for x in cell.split("/")]
+    i = rng.randrange(len(flat) - 1)
+    return (system, flat[i], flat[i + 1])
+
+
+def scenario_usual_between(chart, rng):
+    """The customer names two adjacent usual sizes, which is how real reviews say "between sizes"."""
+    columns = {chart["system"]: labels(chart)}
+    columns.update(chart.get("aliases", {}))
+    system, cells = rng.choice(list(columns.items()))
+    flat = [x for cell in cells for x in cell.split("/")]
+    if rng.random() < 0.15 and system != "letters":
+        # A pair that straddles the end of the chart: "a 16 or an 18" on a
+        # chart that stops at 16. That is the plus-size customer the real
+        # data is full of, and whether it is out of range depends on the note.
+        values = [float(x) for x in flat]
+        step = values[-1] - values[-2]
+        if rng.random() < 0.75:
+            return {"usual_between": (system, flat[-1], f"{values[-1] + step:g}")}
+        if values[0] - step > 0:
+            return {"usual_between": (system, f"{values[0] - step:g}", flat[0])}
+    return {"usual_between": adjacent_pair(system, cells, rng)}
 
 
 def scenario_half_size(chart, rng):
@@ -677,9 +941,16 @@ def scenario_half_size(chart, rng):
     return {"usual": rng.choice(options)} if options else None
 
 
+# Out-of-range draws fall above the chart three times in four. A fifth of
+# real customers are size 18 and up and 12.5 percent of ModCloth hips are
+# past the ceiling of most charts here, while both real files bottom out at
+# size 0.
+ABOVE_RATE = 0.75
+
+
 def scenario_out_of_range_measurements(chart, rng):
     shoe = is_shoe(chart)
-    above = rng.random() < 0.5
+    above = rng.random() < ABOVE_RATE
     edge = ranges(chart, len(chart["sizes"]) - 1 if above else 0)
     values = {}
     for m in some_measurements(chart, rng):
@@ -699,17 +970,21 @@ def scenario_out_of_range_usual(chart, rng):
     columns = {chart["system"]: labels(chart)}
     columns.update({s: [x for c in cells for x in c.split("/")] for s, cells in chart.get("aliases", {}).items()})
     system, names = rng.choice(list(columns.items()))
-    options = []
+    above, below = [], []
     if system == "letters":
         first, last = LETTER_ORDER.index(names[0]), LETTER_ORDER.index(names[-1])
-        options += LETTER_ORDER[:first] + LETTER_ORDER[last + 1:]
+        below, above = LETTER_ORDER[:first], LETTER_ORDER[last + 1:]
     else:
         values = [float(x) for x in names]
         step = values[-1] - values[-2]
         for k in (1, 2):
-            options.append(f"{values[-1] + k * step:g}")
+            above.append(f"{values[-1] + k * step:g}")
             if values[0] - k * step > 0:
-                options.append(f"{values[0] - k * step:g}")
+                below.append(f"{values[0] - k * step:g}")
+    if above and (not below or rng.random() < ABOVE_RATE):
+        options = above
+    else:
+        options = below
     return {"usual": (system, rng.choice(options))} if options else None
 
 
@@ -720,7 +995,40 @@ def scenario_wrong_system(chart, rng):
     if not systems:
         return None
     system = rng.choice(systems)
-    return {"usual": (system, rng.choice(PLAUSIBLE_LABELS[system]))}
+    plausible = PLAUSIBLE_LABELS[system]
+    if rng.random() < 0.2:
+        # Two usual sizes in a system the chart cannot read are no better than one.
+        return {"usual_between": adjacent_pair(system, plausible, rng)}
+    return {"usual": (system, rng.choice(plausible))}
+
+
+def height(rng, imperial):
+    """Height in the customer's own words: feet and inches for a US customer, cm otherwise."""
+    cm = rng.randint(*HEIGHT_CM)
+    if not imperial:
+        return {"height_cm": cm}
+    inches = round(cm / 2.54)
+    return {"height_ft_in": (inches // 12, inches % 12)}
+
+
+def body_extras(chart, rng, with_bra):
+    """Height, maybe weight, maybe a bra size, in the forms real reviews use."""
+    # Someone reading an inch chart is in the US and writes 5'5"; on a metric
+    # chart either form turns up.
+    imperial = chart["unit"] == "in" or rng.random() < 0.5
+    extra = height(rng, imperial)
+    if rng.random() < WEIGHT_GIVEN_HEIGHT:
+        if imperial:
+            extra["weight_lb"] = rng.randint(*WEIGHT_LB)
+        else:
+            extra["weight_kg"] = rng.randint(*WEIGHT_KG)
+    if with_bra:
+        extra["bra_size"] = bra_size(rng)
+    return extra
+
+
+def bra_size(rng):
+    return f"{rng.choice(BRA_BANDS)}{rng.choice(BRA_CUPS)}"
 
 
 def scenario_no_info(chart, rng):
@@ -732,18 +1040,35 @@ def scenario_no_info(chart, rng):
                   and not (m == "bust" and "chest" in chart["measurements"])]
     if irrelevant:
         options.append("irrelevant")
+    if "bust" in chart["measurements"]:
+        # A bra size as a stand-in for bust, which nine in ten real reviews give.
+        options += ["bra", "bra"]
     choice = rng.choice(options)
     if choice == "nothing":
         return {}
     if choice == "height_weight":
-        extra = {"height_cm": rng.randint(155, 190)}
-        if rng.random() < 0.7:
-            extra["weight_kg"] = rng.randint(50, 95)
-        return {"extra": extra}
+        return {"extra": body_extras(chart, rng, with_bra=False)}
+    if choice == "bra":
+        if rng.random() < 0.5:
+            return {"extra": {"bra_size": bra_size(rng)}}
+        return {"extra": body_extras(chart, rng, with_bra=True)}
     m = rng.choice(irrelevant)
     unit = chart["unit"]
     value = rng.randint(84, 110) if unit == "cm" else rng.randint(33, 44)
     return {"measurements": {m: value}}
+
+
+def add_ride_alongs(chart, statement, rng):
+    """Height, weight or a bra size next to an ordinary statement. The rule ignores them."""
+    extra = {}
+    if rng.random() < HEIGHT_RATE:
+        extra.update(body_extras(chart, rng, with_bra=False))
+    measurements = statement.get("measurements") or {}
+    if "bust" in chart["measurements"] and "bust" not in measurements and rng.random() < BRA_RATE:
+        extra["bra_size"] = bra_size(rng)
+    if extra:
+        statement["extra"] = extra
+    return statement
 
 
 def scenario_conflict(chart, rng):
@@ -764,6 +1089,7 @@ SCENARIOS = {
     "both_agree": scenario_both_agree,
     "fitted": scenario_fitted,
     "between": scenario_between,
+    "usual_between": scenario_usual_between,
     "half_size": scenario_half_size,
     "out_of_range_measurements": scenario_out_of_range_measurements,
     "out_of_range_usual": scenario_out_of_range_usual,
@@ -778,6 +1104,9 @@ def make_row(brand, chart, scenario, rng):
     statement = SCENARIOS[scenario](chart, rng)
     if statement is None:
         return None
+    if scenario != "no_info":
+        # no_info builds its own extras, since there they are the whole statement.
+        add_ride_alongs(chart, statement, rng)
     result = recommend(chart, statement)
     user = chart_text(brand, chart) + "\n\nCustomer: " + statement_text(chart, statement, rng)
     assistant = answer_text(chart, statement, result, rng)
@@ -807,10 +1136,22 @@ def make_row(brand, chart, scenario, rng):
 
 
 def draw(pairs, rng):
+    """Draw a scenario by weight, then a chart that can produce it.
+
+    Charts are tried in random order until one works, so a scenario that
+    only some charts support (half sizes on shoes, a fitted look on relaxed
+    cuts) still gets its weight instead of being redrawn into something
+    else. None comes back only when no chart in the split supports it.
+    """
     names = list(SCENARIO_WEIGHTS)
     scenario = rng.choices(names, weights=[SCENARIO_WEIGHTS[s] for s in names])[0]
-    brand, chart = rng.choice(pairs)
-    return make_row(brand, chart, scenario, rng)
+    order = list(pairs)
+    rng.shuffle(order)
+    for brand, chart in order:
+        row = make_row(brand, chart, scenario, rng)
+        if row is not None:
+            return row
+    return None
 
 
 def sample_rows(pairs, n, rng):
@@ -920,6 +1261,10 @@ def main():
         write(os.path.join(args.out, name), rows)
         counts = Counter(r["meta"]["reason_code"] for r in rows)
         print("  " + ", ".join(f"{code} {counts[code]}" for code in CODES))
+        scenarios = Counter(r["meta"]["scenario"] for r in rows)
+        print("  " + ", ".join(f"{s} {scenarios[s]}" for s in SCENARIO_WEIGHTS if scenarios[s]))
+        edge = sum(scenarios[s] for s in EDGE_SCENARIOS)
+        print(f"  edge scenarios: {edge} of {len(rows)} ({100 * edge / len(rows):.0f}%)")
 
 
 if __name__ == "__main__":

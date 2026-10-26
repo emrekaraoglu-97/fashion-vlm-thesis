@@ -1,10 +1,16 @@
 """The lookup rule that decides the correct answer for every size and fit row.
 
-A customer statement is a dict with up to three keys:
-  usual         (system, label) or None, the size the customer usually wears
-  measurements  {name: value} or None, body measurements in the chart's unit
-  wants_fitted  True when the customer said they want a fitted look; it only
-                matters on charts with the relaxed-fit note
+A customer statement is a dict with up to five keys:
+  usual          (system, label) or None, the size the customer usually wears
+  usual_between  (system, label, label) or None, when the customer says they
+                 are between two usual sizes ("a 10 or a 12"); never given
+                 together with usual
+  measurements   {name: value} or None, body measurements in the chart's unit
+  wants_fitted   True when the customer said they want a fitted look; it only
+                 matters on charts with the relaxed-fit note
+  extra          things the rule ignores but the customer said anyway: height,
+                 weight, bra size. They are not chart measurements, so a row
+                 with nothing else is need_more_info.
 
 The rule in words. Measurements beat a usual size, because a usual size from
 another brand is a guess about this chart and measurements are not. If every
@@ -14,10 +20,13 @@ stretchy, relaxed or runs-large charts go down, everything else goes up. If a
 measurement is above the chart nothing will fit; below the chart, same. With
 no usable measurements the usual size is looked up directly when it is in the
 chart's own system or in a system the chart gives equivalents for, and
-otherwise the rule asks for measurements. A clean base size is then moved one
-step by the fit note: up for runs small, down for runs large, down for a
-relaxed fit when the customer wants it fitted. If that step falls off the
-chart the customer is effectively out of range.
+otherwise the rule asks for measurements. Two usual sizes are looked up the
+same way and treated like measurements that land in two sizes, so the fit
+note picks the direction and the default is up; if the direction points past
+the end of the chart the customer is out of range. A clean base size is then
+moved one step by the fit note: up for runs small, down for runs large, down
+for a relaxed fit when the customer wants it fitted. If that step falls off
+the chart the customer is effectively out of range.
 """
 from dataclasses import dataclass, field
 
@@ -45,7 +54,8 @@ class Result:
     base: str | None = None        # the size the lookup found before the fit note moved it
     evidence: str | None = None    # "usual", "alias" or "measurements"
     matched: dict = field(default_factory=dict)  # measurement -> label it fell in, or "below"/"above"
-    between: tuple | None = None   # (smaller label, larger label) when between sizes
+    between: tuple | None = None   # (smaller label, larger label) when between sizes; a label is
+                                   # None when that side of the pair is past the end of the chart
     conflict: bool = False         # the usual size disagreed with the measurements
     ask_for: list = field(default_factory=list)  # measurements to ask for on need_more_info
 
@@ -112,6 +122,40 @@ def locate_usual(chart, usual):
     return ("unknown",), None
 
 
+def locate_pair(chart, pair):
+    """Where two usual sizes sit, in the same vocabulary as locate_usual.
+
+    Each label becomes a row index, with "below" counted as -1 and "above" as
+    one past the last row, so a pair that straddles the end of the chart is
+    still a between case and the direction rule decides whether it falls off.
+    """
+    system, first, second = pair
+    n = len(chart["sizes"])
+    indices = []
+    evidence = None
+    for label in (first, second):
+        pos, evidence = locate_usual(chart, (system, label))
+        if pos[0] == "index":
+            indices.append(pos[1])
+        elif pos[0] == "below":
+            indices.append(-1)
+        elif pos[0] == "above":
+            indices.append(n)
+        else:
+            # A half size or a label the chart cannot read; the pair as a
+            # whole is then no better than a single unreadable size.
+            return ("unknown",), None
+    low, high = sorted(indices)
+    if high < 0:
+        return ("below",), evidence
+    if low >= n:
+        return ("above",), evidence
+    if low == high:
+        # Two labels in one alias cell ("4/6" under S) are one chart size.
+        return ("index", low), evidence
+    return ("between", low, high), evidence
+
+
 def locate_measurements(chart, measurements):
     """Map each usable measurement to the chart size it falls in, or below/above."""
     hits = {}
@@ -149,11 +193,17 @@ def resolve_between(chart, low, high):
 def recommend(chart, statement):
     names = labels(chart)
     usual = statement.get("usual")
+    pair = statement.get("usual_between")
     measurements = statement.get("measurements") or {}
     hits = locate_measurements(chart, measurements)
     matched = {k: (names[v] if isinstance(v, int) else v) for k, v in hits.items()}
 
-    usual_pos, usual_evidence = locate_usual(chart, usual) if usual else (("unknown",), None)
+    if usual:
+        usual_pos, usual_evidence = locate_usual(chart, usual)
+    elif pair:
+        usual_pos, usual_evidence = locate_pair(chart, pair)
+    else:
+        usual_pos, usual_evidence = ("unknown",), None
 
     between = None
     base = None
@@ -172,7 +222,15 @@ def recommend(chart, statement):
         else:
             base = found[0]
         if usual_pos[0] != "unknown":
-            conflict = not (usual_pos[0] == "index" and usual_pos[1] in found)
+            # A single usual size has to be one of the sizes the measurements
+            # hit; a pair only has to overlap them. A half size the chart
+            # skips claims no row at all, so it always conflicts.
+            claimed = set()
+            if usual_pos[0] == "index":
+                claimed = {usual_pos[1]}
+            elif usual_pos[0] == "between" and pair:
+                claimed = {usual_pos[1], usual_pos[2]}
+            conflict = not (claimed & set(found))
     elif usual_pos[0] == "index":
         base = usual_pos[1]
         evidence = usual_evidence
@@ -188,8 +246,15 @@ def recommend(chart, statement):
 
     if between is not None:
         pick, code = resolve_between(chart, *between)
-        return Result(code, size=names[pick], evidence=evidence, matched=matched,
-                      between=(names[between[0]], names[between[1]]), conflict=conflict)
+        # A pair of usual sizes can straddle the end of the chart, in which
+        # case one side has no label and the pick may fall off.
+        pair_names = tuple(names[i] if 0 <= i < len(names) else None for i in between)
+        common = dict(evidence=evidence, matched=matched, between=pair_names, conflict=conflict)
+        if pick < 0:
+            return Result("out_of_range_too_small", **common)
+        if pick >= len(names):
+            return Result("out_of_range_too_large", **common)
+        return Result(code, size=names[pick], **common)
 
     note = chart["note"]
     shift = 0

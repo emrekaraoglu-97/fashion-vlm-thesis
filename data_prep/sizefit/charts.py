@@ -1,10 +1,15 @@
-"""Hand-written size charts for twenty fictional brands.
+"""Hand-written size charts for twenty-three fictional brands.
 
 Every number here was typed by hand and is the ground truth for the size and
 fit task, so if a chart looks wrong, fix it here and regenerate. Ranges are
 inclusive and contiguous, so an integer measurement in cm or inches is either
 inside exactly one size or outside the whole chart. Shoe charts use foot
 length in cm with one decimal, in steps of 0.1, for the same reason.
+
+The last three brands are plus-size lines (US 14 to 24, EU 42 to 54, S to
+3XL). The ModCloth and RentTheRunway reviews have a fifth of customers at
+size 18 and up, and without these every out-of-range row above a chart
+looked the same.
 
 A chart is a dict with:
   garment       what the chart is for, e.g. "wrap dress"
@@ -573,6 +578,72 @@ BRANDS = [
                     ("120", (120, 124), (108, 112)),
                 ],
                 "note": "large",
+            },
+        ],
+    },
+    {
+        "brand": "Hale & Marrow",
+        "charts": [
+            {
+                "garment": "jersey wrap dress",
+                "wear": "dresses",
+                "system": "us",
+                "unit": "cm",
+                "measurements": ["bust", "waist", "hips"],
+                "sizes": [
+                    ("14", (105, 109), (87, 91), (111, 115)),
+                    ("16", (110, 114), (92, 96), (116, 120)),
+                    ("18", (115, 120), (97, 102), (121, 126)),
+                    ("20", (121, 126), (103, 108), (127, 132)),
+                    ("22", (127, 132), (109, 114), (133, 138)),
+                    ("24", (133, 139), (115, 121), (139, 145)),
+                ],
+                "aliases": {"uk": ["18", "20", "22", "24", "26", "28"]},
+                "note": "stretch",
+            },
+        ],
+    },
+    {
+        "brand": "Bramblecote",
+        "charts": [
+            {
+                "garment": "wide-leg trousers",
+                "wear": "trousers",
+                "system": "eu",
+                "unit": "cm",
+                "measurements": ["waist", "hips"],
+                "sizes": [
+                    ("42", (78, 82), (102, 106)),
+                    ("44", (83, 87), (107, 111)),
+                    ("46", (88, 92), (112, 116)),
+                    ("48", (93, 98), (117, 122)),
+                    ("50", (99, 104), (123, 128)),
+                    ("52", (105, 110), (129, 134)),
+                    ("54", (111, 116), (135, 140)),
+                ],
+                "aliases": {"uk": ["14", "16", "18", "20", "22", "24", "26"]},
+                "note": "large",
+            },
+        ],
+    },
+    {
+        "brand": "Oakhurst Supply",
+        "charts": [
+            {
+                "garment": "crew sweatshirt",
+                "wear": "sweatshirts",
+                "system": "letters",
+                "unit": "in",
+                "measurements": ["chest", "waist"],
+                "sizes": [
+                    ("S", (34, 36), (28, 30)),
+                    ("M", (37, 39), (31, 33)),
+                    ("L", (40, 42), (34, 36)),
+                    ("XL", (43, 46), (37, 40)),
+                    ("XXL", (47, 50), (41, 44)),
+                    ("3XL", (51, 54), (45, 48)),
+                ],
+                "note": "small",
             },
         ],
     },

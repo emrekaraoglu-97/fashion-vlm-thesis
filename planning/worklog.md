@@ -162,3 +162,16 @@ spec; the honest number given how few pairs are real questions). No image
 shared between train and the other three. Validator clean on all 186,796
 rows with `--no-image-check`; the image zips are still to be unpacked. The
 run takes 75 seconds and peaks at 1.8 GB.
+
+Also today: label lists revised (vintage/retro in, workwear/utility out,
+sport and cold-weather outdoor merged) and carried through the teacher jobs,
+the SFS map and the metric scripts; the teacher pipeline written and tested
+offline with a fake backend; metric scripts for all closed tasks written and
+checked against gold copies and deliberately broken copies; sent Meysam the
+update asking about GPU, teacher model and the January turn. Rewrote the
+conventions file to be shorter.
+
+State at the end of the day: every task has real or generated rows except
+style (waiting on the teacher model) and the open-ended parts of VQA,
+compatibility and advice (same). Images for Polyvore and Fashionpedia still
+to download. No GPU yet.

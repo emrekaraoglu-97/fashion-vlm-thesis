@@ -28,6 +28,13 @@ Send Meysam the update and get answers on GPU, teacher model and the January
 defence. Run the Polyvore and Fashionpedia converters on the real data and
 look at a few hundred rows. Smoke-test a LoRA run the day a GPU is available.
 
+Status 26 Oct: email sent. Converters run on the real data (Polyvore 300k
+rows, Fashionpedia 187k rows, size and fit 4,300 rows regenerated after
+calibration against real fit data). Metric scripts and the teacher pipeline
+are written and tested offline. Remaining this week: the gated Polyvore
+images and titles, the Fashionpedia image zips, Meysam's answers, the smoke
+test.
+
 ## Weeks 2 and 3, 2 Nov to 15 Nov. All training data
 
 Teacher-generated text for every task: compatibility explanations, open VQA

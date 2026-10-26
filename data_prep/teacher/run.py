@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--job", required=True, choices=sorted(JOBS))
     ap.add_argument("--in", dest="inp", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--backend", required=True, choices=["openai_compatible", "anthropic", "fake"])
+    ap.add_argument("--backend", required=True, choices=["openai_compatible", "fake"])
     ap.add_argument("--model", required=True)
     ap.add_argument("--limit", type=int, default=0, help="read only the first N input rows")
     ap.add_argument("--dry-run", action="store_true", help="show three prompts and the call count, send nothing")

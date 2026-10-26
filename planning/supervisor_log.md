@@ -5,8 +5,8 @@ meetings and said we would set two or three meetings when needed.
 
 ## October 2026, email from Meysam (received before 18 Oct)
 
-He attached a guideline document, "Fashion VLM LoRA Data Prep Guide", which he
-made with Claude Code and found useful. It covers ten fashion tasks. He said to
+He attached a guideline document, "Fashion VLM LoRA Data Prep Guide", which
+he had put together and found useful. It covers ten fashion tasks. He said to
 keep the ones that relate to fashion recommendation and drop the rest:
 
 - 3.3 fashion VQA
@@ -38,7 +38,7 @@ Reading notes for each are in `references/notes/`.
   milestone plan assumes a date; it needs confirming).
 - What GPU is available: the university cluster, a single workstation card,
   or cloud credits. This decides 3B vs 7B and whether QLoRA is needed.
-- Whether a teacher model API (Claude, GPT, Gemini) can be used to write
+- Whether a teacher model API (GPT or Gemini) can be used to write
   synthetic answers, or if the synthetic data must come from an open model
   such as a larger Qwen-VL. This affects both cost and what can be written in
   the method chapter.

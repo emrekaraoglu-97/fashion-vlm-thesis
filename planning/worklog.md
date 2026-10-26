@@ -15,7 +15,7 @@ outfit id; the five task names are vqa, compat, style, advice, sizefit.
 
 ## 19 Oct 2026
 
-Found that the sandbox I work in cannot reach Hugging Face, S3, UCSD or
+Found that the network I was working from blocks Hugging Face, S3, UCSD or
 Zenodo, only package registries and GitHub, so downloads have to run on my
 Mac. The Mac is Apple Silicon, so training has to happen elsewhere.
 
@@ -80,3 +80,35 @@ worst FITB prompt and fits a 4096 context). Recorded in training notes.
 Still waiting on the gated repo for titles and the 251,008 images, which go
 to `datasets/processed/polyvore_outfits/images/` (symlink) so the paths in
 the rows resolve.
+
+Looked at the three small raw sets that arrived with `--all-small`:
+ModCloth and RentTheRunway fit data, the Street Fashion Style metadata CSV
+and fashion-style-instruct. Scripts and notes in `datasets/analysis/`, the
+tag mapping in `data_prep/style/sfs_tag_map.py`.
+
+Fit data: 82,790 ModCloth and 192,544 RTR reviews, fit/small/large roughly
+69/16/16 and 74/13/13. Real customers give height (99 percent), bra size
+(90 percent), hips (68 percent on ModCloth), weight and body type (RTR);
+only 704 ModCloth rows have bust, waist and hips together, while 47 percent
+of my generated rows are measurements-only. A fifth of both files is size 18
+or 20 and up and 12.5 percent of ModCloth hips are past the ceiling of most
+of my charts. Proposed generator changes in `fit_data.md`: a usual-between
+scenario ("between a 10 and a 12"), height and bra size as ride-along facts,
+out-of-range skewed to the top, height range 150 to 183 cm.
+
+SFS: 293,105 posts; `styles` column is really style, occasion, season. Chic
+(20 percent) and Casual (16) top the style tags and fit no aesthetic;
+Everyday is 40 percent of occasions. Strict mapping gives a style label to
+21 percent of posts and an occasion label to 74 percent, both to 15 percent
+(44,508 posts); minimalist, glamorous/evening and workwear/utility get
+nothing, sport/active 259 posts. Proposals in `sfs_tags.md`: add
+vintage/retro (9 percent of posts, nothing absorbs it), define smart casual
+and evening/party by example in the teacher prompt (the date and brunch
+cluster is 18 percent of posts and could go either way), rename
+outdoor/cold weather to outdoor/active and treat cold weather as a season.
+
+fashion-style-instruct: 202 body-shape personas times 31 events, five-outfit
+listicles, 58 percent use flatter/elongate/slimming language, 48 percent
+mention the event at all, 15 percent of rows have the event lost to a
+column-split bug. Not for training. Worth taking: a body-talk blocklist for
+the advice prompt and the hallucination check, four events for `seeds.py`.

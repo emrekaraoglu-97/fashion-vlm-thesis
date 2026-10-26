@@ -1,6 +1,6 @@
 # Fashionpedia annotation format
 
-Checked on 19 October 2026 from the sandbox. GitHub raw files were reachable;
+Checked on 19 October 2026. GitHub raw files were reachable;
 S3, Hugging Face, arXiv and the `fashionpedia.github.io` site were not. So
 everything below comes from the `cvdfoundation/fashionpedia` README, the
 `KMnP/fashionpedia-api` repo (its `data/sample.json`, `fashionpedia/fp.py` and

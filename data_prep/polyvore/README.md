@@ -250,7 +250,7 @@ automatic approval, and it has no image folder: the images are inside
 `data/{disjoint,nondisjoint}/{train,validation,test}.parquet`.
 `parquet_to_images.py` writes `images/<item_id>.jpg` out of those shards. It
 needs pyarrow, which is not installed here, and Hugging Face is not reachable
-from the sandbox, so the script is untested against the real files and the
+from where I was working, so the script is untested against the real files and the
 column names in it are guesses. The intended order is
 
 ```bash

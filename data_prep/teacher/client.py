@@ -8,9 +8,9 @@ and the cache only ever see paths.
 
 Which model will be the teacher is not decided, so there is one backend for
 anything that speaks the OpenAI chat format (OpenAI itself, a local vLLM or
-Ollama server, most hosted providers), one for the Anthropic API, and a fake
-one that answers from the prompt without a network so the pipeline can be
-run end to end here.
+Ollama server, OpenRouter and most hosted providers) and a fake one that
+answers from the prompt without a network so the pipeline can be run end to
+end before any money is spent.
 """
 import base64
 import json
@@ -141,50 +141,10 @@ class OpenAICompatible(HttpClient):
         return reply["choices"][0]["message"]["content"]
 
 
-class Anthropic(HttpClient):
-    def __init__(self, model, api_key=None, **kw):
-        super().__init__(model, **kw)
-        self.api_key = api_key or os.environ.get("ANTHROPIC_API_KEY")
-        if not self.api_key:
-            raise SystemExit("ANTHROPIC_API_KEY is not set")
-
-    def complete(self, messages, images=None, json_mode=False):
-        images = images or []
-        check_marker_count(messages, images)
-        queue = list(images)
-        system = []
-        rendered = []
-        for m in messages:
-            if m["role"] == "system":
-                system.append(m["content"])
-                continue
-            parts = []
-            for piece in split_on_markers(m["content"]) if m["role"] == "user" else [m["content"]]:
-                if piece is None:
-                    media, data = read_image(queue.pop(0))
-                    parts.append({"type": "image", "source": {"type": "base64", "media_type": media, "data": data}})
-                else:
-                    parts.append({"type": "text", "text": piece})
-            rendered.append({"role": m["role"], "content": parts})
-        # The Messages API has no plain json_object switch, so the instruction
-        # goes in the system prompt and the parsers strip code fences.
-        if json_mode:
-            system.append("Respond with JSON only, no prose before or after it and no code fences.")
-
-        body = {"model": self.model, "messages": rendered,
-                "temperature": self.temperature, "max_tokens": self.max_tokens}
-        if system:
-            body["system"] = "\n\n".join(system)
-        headers = {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"}
-        reply = self.post("https://api.anthropic.com/v1/messages", headers, body)
-        self.count(reply.get("usage") or {}, "input_tokens", "output_tokens")
-        return "".join(block["text"] for block in reply["content"] if block.get("type") == "text")
-
-
 class Fake:
     """Answers from the prompt text alone, no network. The replies are shaped
     so the parsers accept them and the number check in the sizefit job passes,
-    which is what makes an end-to-end run possible in the sandbox. fail_every
+    which is what makes an end-to-end run possible offline. fail_every
     makes every n-th reply malformed to see the failure counting work."""
 
     def __init__(self, model, job, fail_every=0):
@@ -248,8 +208,6 @@ def make_client(backend, model, job=None, fail_every=0, send_response_format=Tru
     """kw is temperature, max_tokens, max_retries; the other two only matter to one backend each."""
     if backend == "openai_compatible":
         return OpenAICompatible(model, send_response_format=send_response_format, **kw)
-    if backend == "anthropic":
-        return Anthropic(model, **kw)
     if backend == "fake":
         return Fake(model, job, fail_every=fail_every)
-    raise SystemExit(f"unknown backend {backend!r}; use openai_compatible, anthropic or fake")
+    raise SystemExit(f"unknown backend {backend!r}; use openai_compatible or fake")

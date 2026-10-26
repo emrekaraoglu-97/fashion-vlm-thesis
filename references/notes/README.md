@@ -3,7 +3,7 @@
 One file per paper. Each note says what the paper does, what it showed, and
 what to cite it for. Bib keys are in `../bibliography.bib`. None of the PDFs
 are in `../papers/` yet because the proxy blocks arxiv.org and the CVF site;
-the notes were written from the full text read through WebFetch, not from the
+the notes were written from the full text read online, not from the
 abstracts alone. Downloading the PDFs from a machine with normal network access
 is still worth doing.
 

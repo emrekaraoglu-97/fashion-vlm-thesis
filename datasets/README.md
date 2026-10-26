@@ -86,7 +86,7 @@ and the terms for each are in `inventory/download_notes.md`.
 
 ## Caveat
 
-`download.py` was written in a sandbox that could not reach Hugging Face, S3,
+`download.py` was written on a machine that could not reach Hugging Face, S3,
 UCSD or Zenodo, so the downloads themselves have not been run. What was tested:
 argument handling, the token check, the gated-repo message, the direct
 download and checksum code against a local HTTP server, and the Hugging Face

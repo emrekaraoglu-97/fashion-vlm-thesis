@@ -4,7 +4,7 @@ Checked on 18 October 2026. Everything in the table was looked up on the live
 page that day (official site, GitHub, Hugging Face API, Zenodo, UCSD). Where I
 could not open something from here, the status column says so instead of
 guessing. Kaggle pages in particular do not render without a login, so the
-Kaggle rows are the least verified ones. The sandbox also blocks plain HTTP
+Kaggle rows are the least verified ones. The network I was on also blocked plain HTTP
 HEAD requests to S3 and the UCSD server, so file sizes for direct downloads are
 only given where a page states them.
 

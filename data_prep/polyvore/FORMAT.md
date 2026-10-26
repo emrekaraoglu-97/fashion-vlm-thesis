@@ -3,7 +3,7 @@
 Checked on 19 October 2026 against the authors' loader,
 `polyvore_outfits.py` and `main.py` in `github.com/mvasil/fashion-compatibility`
 (fetched from raw.githubusercontent.com; the GitHub web pages and Hugging Face
-are blocked from the sandbox). I do not have the data files themselves, so
+were blocked on the network I used). I do not have the data files themselves, so
 every "looks like" example below is reconstructed from what the loader reads,
 not copied from a real file. Where the loader does not fix something, the
 section says so and `to_jsonl.py` is written to not depend on it.

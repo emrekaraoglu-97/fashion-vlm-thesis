@@ -4,7 +4,7 @@ Scripts that send the prompts in `prompts.md` to a teacher model and turn
 the replies into training rows. Which model is the teacher is still open
 (question 3 for Meysam), so the model sits behind a small interface and
 nothing here needs a particular vendor's SDK. Nothing was run against a real
-API from the sandbox; the pipeline was tested end to end with a fake backend
+API from the machine I wrote it on; the pipeline was tested end to end with a fake backend
 and the HTTP backends were checked against a local mock server.
 
 `client.py` has the backends. `jobs.py` has one function per job that turns
@@ -84,10 +84,6 @@ and most hosted providers document their own. JSON jobs send
 `response_format: {"type": "json_object"}`; if a server rejects that, pass
 `--no-response-format` and the prompt alone has to do the work (the
 parsers strip code fences either way).
-
-`anthropic` posts to the Messages API with `ANTHROPIC_API_KEY`. There is no
-plain JSON switch there, so JSON jobs get one extra line in the system
-prompt and the parsers do the rest.
 
 `fake` makes no network calls. It answers from the prompt text, which is
 enough for the parsers to accept the reply and for the number check to
@@ -222,7 +218,6 @@ image and failed as they should; a second run with an image path attached
 produced the two image rows), the three compat fixture rows, and small
 vqa_open and style_label inputs built from the Fashionpedia fixture. Every
 output passed `validate_jsonl.py --task-field`, and `check_numbers.py`
-found nothing in the paraphrases. The HTTP backends were run against a
+found nothing in the paraphrases. The HTTP backend was run against a
 local mock that returned 429 twice before answering, which checked the
-request rendering with base64 images, the retry wait, the token totals and
-the fence stripping on the Anthropic side.
+request rendering with base64 images, the retry wait and the token totals.

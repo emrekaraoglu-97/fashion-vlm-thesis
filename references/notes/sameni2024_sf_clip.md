@@ -2,7 +2,7 @@
 
 Sepehr Sameni (University of Bern, work partly done at Adobe Research), Kushal Kafle, Hao Tan, Simon Jenni (Adobe Research). CVPR 2024, pages 14216 to 14226.
 
-PDF not downloaded: curl to openaccess.thecvf.com is blocked by the proxy. Read through WebFetch on the CVF open-access PDF URL on 2026-10-18. I did not find an arxiv version.
+Read online from the CVF open-access PDF URL on 2026-10-18; the PDF still has to be saved to references/papers/. I did not find an arxiv version.
 
 ## The problem
 

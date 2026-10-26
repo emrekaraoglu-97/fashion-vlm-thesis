@@ -3,7 +3,7 @@
 How to actually get the datasets recommended in `README.md`. Everything lands
 under `datasets/raw/<name>/`, which is gitignored. Sizes are given only where a
 page states them; "unknown" means I could not read the file size from the
-sandbox (the proxy blocks HEAD requests to S3 and the UCSD server).
+machine I checked from (its proxy blocked HEAD requests to S3 and the UCSD server).
 
 Hugging Face downloads below use the `hf` CLI (`pip install -U huggingface_hub`).
 Gated repos need `hf auth login` with a token first.

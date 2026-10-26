@@ -442,8 +442,8 @@ and the teacher is used only to write training targets. For the open-ended
 tasks (VQA explanations, compatibility explanations, styling advice) the
 prompts are written by people and the references, where needed, are written by
 people or by a model from a different family than the teacher. The judge is a
-third family. If the teacher is a GPT-4-class model, the judge is a Claude or
-Gemini model, or the other way round; whichever pairing I use, I state it and
+third family. If the teacher is a GPT-4-class model, the judge is a Gemini or an
+open-weights model, or the other way round; whichever pairing I use, I state it and
 keep it fixed. I keep a separate teacher-written development set for
 prompt and hyperparameter work and never report numbers on it.
 

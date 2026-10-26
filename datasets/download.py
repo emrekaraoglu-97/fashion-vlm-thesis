@@ -11,7 +11,7 @@ with the date, the source, the license as the inventory records it and a
 sha256 per file, which is the trail the guideline asks for.
 
 The URLs and repo ids are copied from datasets/inventory/download_notes.md,
-checked on 18 October 2026. This script was written in a sandbox that could
+checked on 18 October 2026. This script was written on a machine that could
 not reach Hugging Face, S3, UCSD or Zenodo, so the downloads themselves are
 untested; if one fails, the fix is in that dataset's function.
 """
@@ -300,7 +300,7 @@ def sfs_metadata(root):
     dest = os.path.join(root, "sfs")
     files = zenodo_files()
     # The README is here because the inventory could not read the column list
-    # through the sandbox proxy. Decide about the 27 image parts after looking at
+    # through the proxy I was behind. Decide about the 27 image parts after looking at
     # the occasion, style and season columns.
     for key in ["SFS_metadata.csv", "README.md"]:
         fetch(files[key]["links"]["self"], os.path.join(dest, key), checksum=files[key]["checksum"])

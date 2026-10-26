@@ -54,3 +54,12 @@ NVIDIA GPU, which means training needs the university cluster or a rented
 card. This is question 2 for Meysam and it is more urgent than I thought; the
 3B model could run on the Mac through MLX for a smoke test, but the real runs
 cannot.
+
+## 26 October 2026
+
+Got the FIB thesis regulations. I want to graduate this term, which means
+the January defence turn: follow-up report mid-December, final report a week
+before the defence in the last week of January. Rewrote the milestone plan
+for that; cut the 7B runs, the per-task adapter comparison and the vision
+ablation. Sending Meysam a short update asking for the GPU, the teacher model
+decision and his agreement on the January turn.

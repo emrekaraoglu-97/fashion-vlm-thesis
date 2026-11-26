@@ -35,43 +35,50 @@ are written and tested offline. Remaining this week: the gated Polyvore
 images and titles, the Fashionpedia image zips, Meysam's answers, the smoke
 test.
 
-## Weeks 2 and 3, 2 Nov to 15 Nov. All training data
+## Replanned on 26 November
 
-Teacher-generated text for every task: compatibility explanations, open VQA
-questions, style and occasion labels, advice dialogues, size and fit
-paraphrases. Gold set of about a hundred hand-checked rows per task.
-Hallucination check with a second model. Combined training file validated.
+The first three weeks of November produced no runs: the compute and teacher
+decisions waited on answers that did not come, and the Kaggle-first setup
+written on 10 November never made it onto the laptop, so it is being
+rebuilt today. From here the calendar is fixed by Racó (see
+`fib_deadlines.md`): progress document to Meysam by 8 December, milestone
+closed 17 December 13:00, full draft 8 January, report uploaded about 19
+January, defence 26 to 29 January.
 
-## Weeks 4 and 5, 16 Nov to 29 Nov. Evaluation sets and baseline
+Everything that needs a GPU or the open internet now runs on Kaggle through
+three notebooks in `training/kaggle/`: data and teacher generation,
+baseline, training. Each is resumable because sessions are capped at twelve
+hours.
 
-Held-out test sets that the teacher did not write. Metric scripts per task.
-Base model numbers. First real LoRA run on the full data to see that it
-learns anything.
+26 Nov to 1 Dec. Notebook 1 running: image downloads, teacher generation
+(sizefit paraphrases, advice dialogues, style labels, compatibility
+explanations, open VQA), packaging of the first training file. Read the
+twenty-row samples of every job before the full runs.
 
-## Weeks 6 and 7, 30 Nov to 13 Dec. Main runs and follow-up report
+2 to 7 Dec. Notebook 2: baseline numbers for the untuned 3B model on every
+closed test set. Notebook 3: smoke test, then the first full run (one seed,
+4-bit on a T4). Write the progress document with whatever numbers exist by
+the 7th.
 
-Multi-task LoRA, three seeds, one rank sweep if there is time. Results table.
-Write the follow-up report from the notes already in the repo and send it to
-Meysam before 15 December. The regulations say it should show roughly half
-the work done; by then it will be more than that.
+8 Dec. Progress document to Meysam, deadline stated. 17 Dec 13:00 it must be
+accepted on Racó.
 
-## Weeks 8 to 10, 14 Dec to 3 Jan. Writing, with runs in the background
+8 to 20 Dec. Remaining seeds as Kaggle quota allows (one 10-hour session
+each), predictions and metrics for every run, the judge pass on the
+held-out advice and open VQA prompts, the human agreement check on 100
+items.
 
-Chapters in this order: data, method, evaluation, results, state of the art,
-introduction, sustainability and ethics, conclusions. Any remaining ablation
-runs happen while writing.
+21 Dec to 8 Jan. Writing, in this order: data, method, evaluation, results,
+state of the art, introduction, sustainability and ethics, conclusions.
+Full draft to Meysam on 8 January.
 
-## Weeks 11 and 12, 4 Jan to 17 Jan. Full draft and corrections
+9 to 19 Jan. Corrections, figures, error analysis examples, report uploaded
+and accepted a week before the defence. Slides.
 
-Full draft to Meysam by 8 January. His corrections in the following week.
-Error analysis examples and figures finalised.
+26 to 29 Jan. Defence.
 
-## Week 13, 18 Jan to 20 Jan. Deliver
+What is cut for good: the 7B model, per-task adapters, the vision-tower
+ablation, the second split type of Polyvore. If the teacher generation runs
+late, the styling advice task is the first to go; the thesis stands on the
+other four.
 
-Report accepted by Meysam and uploaded a week before the defence. Slides.
-
-## Meetings
-
-Three: this week or next (agree on scope and task definitions), around 10
-December (follow-up milestone, required by the regulations), and after the
-full draft in January.

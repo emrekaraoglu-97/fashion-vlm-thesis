@@ -204,6 +204,60 @@ can be weighted or held out separately. The test sets stay as this script
 writes them, plus a hand-paraphrased subset, so template and paraphrased
 accuracy can be reported side by side.
 
+## Inputs for the teacher
+
+`make_teacher_inputs.py` writes the rows the two image jobs in
+`teacher/jobs.py` read, from the same annotation files and with the same
+flags as `to_vqa.py`:
+
+```bash
+python data_prep/fashionpedia/make_teacher_inputs.py \
+    --annotations datasets/raw/fashionpedia/instances_attributes_train2020.json \
+    --held-out datasets/raw/fashionpedia/instances_attributes_val2020.json \
+    --out datasets/processed/teacher_inputs --seed 0 \
+    --per-split 6000 1000 1000 --style-per-split 6000 1000 1000 --audit 300
+```
+
+It imports the garment building, the label cleaning and the split hash from
+`to_vqa.py`, so a garment is the same thing here (parts attached by box
+containment), a label reads the same way ("crew neck", "above-the-hip
+length"), and an image is in the same split as its closed questions.
+
+`vqa_open_{train,val,test,test_official}.jsonl` has one row per garment
+with real labels in at least two groups, as `{"id", "image_id",
+"annotation_id", "images", "category", "category_id", "attributes":
+{group: [labels]}, "source", "split"}`. Absence labels are handled as in
+`to_vqa.py`: a real label wins over one next to it, plain gives way to a
+real pattern, a length group with two labels is dropped. An absence label
+on its own stays in, as "made of fabric only" or "no special finishing",
+because it tells the teacher what not to invent; it just does not count
+towards the two groups. Merged same-category garments are skipped, since
+"describe the sleeves of the dress" has no single referent when there are
+two. The per-split cap is filled round robin over categories, one row per
+category in turn, so a rare category is taken whole and the frequent ones
+share the rest; on the held-out file that gives 124 dresses out of 1,000
+instead of 25 percent. The split names and caps are the same as for the
+style rows; `test_official` gets the test cap.
+
+`style_label_{train,val,test,test_official}.jsonl` has one row per image
+that shows a full outfit, meaning an upper-body garment (a coat or cape
+counts) with a lower-body garment, or a dress or jumpsuit. The rows are
+`{"id", "image_id", "images", "source": "fashionpedia_teacher", "split",
+"audit", "meta": {"image_id", "split", "garments", "audit"}}`; 300 random
+train rows carry `audit: true`, at the top level and in `meta`, which the
+job keeps, so the hand check in `task_specs.md` section 3 has a fixed
+sample to go through. Ids are built from the file name, not the image id,
+because image ids repeat between the train and val files (`FORMAT.md`).
+
+On the val file alone, used as both `--annotations` and `--held-out`: 1,980
+garments qualify (22 have fewer than two labelled groups and 46 are merged),
+giving 1,585 / 195 / 200 vqa_open rows in train, val and test and 1,000 of
+1,980 in test_official; 1,077 of the 1,158 images show a full outfit,
+giving 864 / 106 / 107 style rows and 1,000 in test_official. Twenty rows
+of each went through `teacher/run.py` with the fake backend against
+placeholder JPEGs and the 40 vqa and 20 style rows that came out passed
+the validator with `--task-field`.
+
 ## Running it
 
 On the fixture, which is a five-image annotation file in the real format

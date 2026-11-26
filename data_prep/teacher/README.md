@@ -43,20 +43,33 @@ python data_prep/teacher/run.py --job compat_explanation \
     --image-root datasets/raw --backend openai_compatible --model <name>
 ```
 
-`vqa_open` reads one row per Fashionpedia garment, which is not a file any
-converter writes yet. The format is `{"id", "image_id", "images": [path],
-"category", "attributes": {supercategory: [attribute names]}, "source"}`;
-grouping the annotation file by image and category gives it in a few lines
-(the test for this folder did exactly that on the fixture). Each call
-returns one open and one why question, so one input row becomes two vqa
-rows with `source: "fashionpedia_teacher"` and `meta.question_type` open or
-why.
+`vqa_open` reads one row per Fashionpedia garment, written by
+`fashionpedia/make_teacher_inputs.py` to
+`datasets/processed/teacher_inputs/vqa_open_<split>.jsonl`. The format is
+`{"id", "image_id", "images": [path], "category", "attributes": {group:
+[attribute names]}, "source", "split"}`. Each call returns one open and one
+why question, so one input row becomes two vqa rows with `source:
+"fashionpedia_teacher"` and `meta.question_type` open or why. The job does
+not copy the input's `split`, so run it once per input file and write to
+`datasets/processed/vqa_open/<split>.jsonl`, which is where `package.py`
+looks. Image root is `datasets/processed`.
+
+```bash
+python data_prep/teacher/run.py --job vqa_open \
+    --in datasets/processed/teacher_inputs/vqa_open_train.jsonl \
+    --out datasets/processed/vqa_open/train.jsonl \
+    --image-root datasets/processed --backend openai_compatible --model <name>
+```
 
 `style_label` reads `{"id", "images": [path], "source", "meta": {...}}`, one
-per full-outfit photo, and writes a style row whose assistant turn is
-`Style: x. Occasion: y. <justification>`. `meta.confidence` is kept; the
-packaging step is meant to hold the low ones out of training, as
-`prompts.md` says, so nothing is dropped here.
+per full-outfit photo, from the same script's
+`style_label_<split>.jsonl`, and writes a style row whose assistant turn is
+`Style: x. Occasion: y. <justification>`. `meta` is carried through, so the
+split and the `audit` flag on the 300 hand-check rows survive.
+`meta.confidence` is kept; the packaging step holds the low ones out of
+training, as `prompts.md` says, so nothing is dropped here. Output goes to
+`datasets/processed/style/<split>.jsonl`, the same command with the job and
+paths changed.
 
 `advice_dialogue` reads the scenarios from `advice/make_scenarios.py`. A
 scenario's `turns` is read as the number of exchanges, customer then

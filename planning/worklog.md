@@ -175,3 +175,41 @@ State at the end of the day: every task has real or generated rows except
 style (waiting on the teacher model) and the open-ended parts of VQA,
 compatibility and advice (same). Images for Polyvore and Fashionpedia still
 to download. No GPU yet.
+
+## 26 Nov 2026
+
+Wrote the two pieces between the converters and the trainer.
+
+`data_prep/fashionpedia/make_teacher_inputs.py` builds the input rows for
+the `vqa_open` and `style_label` teacher jobs from the Fashionpedia
+annotation files, reusing `to_vqa.py` for the garments, the label cleaning
+and the split hash so nothing crosses into test. One vqa row per garment
+with real labels in at least two groups, caps filled round robin over
+categories so dresses and tops do not take the whole budget; one style row
+per full-outfit image, 300 train rows flagged `audit: true` for the hand
+check. Only the official val file is on this machine, so it was run on that
+as both `--annotations` and `--held-out`: 1,585 / 195 / 200 vqa rows and
+1,000 held out, 864 / 106 / 107 style rows and 1,000 held out. Twenty rows
+of each went through `teacher/run.py` with the fake backend and the output
+passed the validator. The real run on the train file waits for the Mac.
+
+`data_prep/package.py` assembles `datasets/processed/final/{train,val}.jsonl`
+from a config at the top of the script: per entry the sources (with
+alternatives, first existing wins, so compat and sizefit switch to the
+teacher files by themselves), test files, caps, repeat weight and an
+exclude on meta. Data files carry messages and images only; a `.meta.jsonl`
+sidecar in the same order carries task, source, origin file and line, and
+meta. Dedupe on (images, user turns), val rows also in train dropped. It
+refuses if a train or val image is in any test file unless `--drop-leaks`,
+and writes `stats.json` and `test_manifest.json` with sha256 per test file.
+First mix: compat 12,000, FITB 6,000, closed VQA 20,000, sizefit 3,000,
+teacher tasks 0; val caps 500 / 300 / 1,000 / 300. Tested with a temporary
+config on the valid and test files here (the train files are on the other
+machine): 316 leaked rows found, which are the items Polyvore's disjoint
+split shares between its own splits, 10,000 train and 1,794 val rows
+written with `--drop-leaks`, validator clean.
+
+Decisions to confirm: round-robin stratification flattens the category
+mix to near uniform, and a coat over trousers counts as a full outfit for
+the style rows. Leaked rows from the standard Polyvore split get dropped
+rather than kept; the published test set stays as it is.

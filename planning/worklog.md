@@ -239,3 +239,9 @@ step. `check_prompts.py` validates fields, turns against followup, ids,
 duplicates, near-duplicates by content-word Jaccard at 0.5 and body-talk
 words; both files pass. These are drafts until read, edited and frozen with
 a checksum, and nothing in that folder goes to the teacher.
+
+Fixed the implausible height and weight pairs in the size and fit
+generator: weight now comes from the height and a body mass index that
+slides with where the customer's stated girth sits on the chart, instead of
+an independent draw. Regenerated with the same seed; 4,300 rows, validator
+clean, no row outside a BMI of 18 to 36, metric checks still pass.

@@ -100,8 +100,6 @@ HEIGHT_RATE = 0.2
 WEIGHT_GIVEN_HEIGHT = 0.35
 BRA_RATE = 0.1
 HEIGHT_CM = (150, 183)   # real p10 to p90 is 157 to 175 cm
-WEIGHT_KG = (45, 110)
-WEIGHT_LB = (100, 240)
 BRA_BANDS = [30, 32, 32, 34, 34, 34, 36, 36, 38, 40]
 BRA_CUPS = ["A", "B", "B", "C", "C", "D", "D", "DD"]
 
@@ -1011,20 +1009,45 @@ def height(rng, imperial):
     return {"height_ft_in": (inches // 12, inches % 12)}
 
 
-def body_extras(chart, rng, with_bra):
+def body_extras(chart, rng, with_bra, measurements=None):
     """Height, maybe weight, maybe a bra size, in the forms real reviews use."""
     # Someone reading an inch chart is in the US and writes 5'5"; on a metric
     # chart either form turns up.
     imperial = chart["unit"] == "in" or rng.random() < 0.5
     extra = height(rng, imperial)
     if rng.random() < WEIGHT_GIVEN_HEIGHT:
+        kg = plausible_weight_kg(extra, chart, measurements or {}, rng)
         if imperial:
-            extra["weight_lb"] = rng.randint(*WEIGHT_LB)
+            extra["weight_lb"] = round(kg / 0.4536)
         else:
-            extra["weight_kg"] = rng.randint(*WEIGHT_KG)
+            extra["weight_kg"] = kg
     if with_bra:
         extra["bra_size"] = bra_size(rng)
     return extra
+
+
+def plausible_weight_kg(extra, chart, measurements, rng):
+    """A weight that fits the height and, when the customer gave girths, the girths.
+
+    An earlier version drew weight on its own and produced a 155 cm customer
+    at 88 kg with a 79 cm bust. Now the body mass index is drawn from a
+    range that slides up with where the stated girth sits on the chart, so a
+    customer near the top of the chart is heavier than one near the bottom.
+    """
+    if "height_cm" in extra:
+        cm = extra["height_cm"]
+    else:
+        feet, inches = extra["height_ft_in"]
+        cm = round((feet * 12 + inches) * 2.54)
+    position = 0.5
+    for name in ("hips", "bust", "chest", "waist"):
+        if name in measurements:
+            spans = [ranges(chart, i)[name] for i in range(len(chart["sizes"]))]
+            low, high = spans[0][0], spans[-1][1]
+            position = min(1.0, max(0.0, (measurements[name] - low) / max(1, high - low)))
+            break
+    bmi = rng.uniform(19 + 6 * position, 24 + 9 * position)
+    return round(bmi * (cm / 100) ** 2)
 
 
 def bra_size(rng):
@@ -1061,9 +1084,9 @@ def scenario_no_info(chart, rng):
 def add_ride_alongs(chart, statement, rng):
     """Height, weight or a bra size next to an ordinary statement. The rule ignores them."""
     extra = {}
-    if rng.random() < HEIGHT_RATE:
-        extra.update(body_extras(chart, rng, with_bra=False))
     measurements = statement.get("measurements") or {}
+    if rng.random() < HEIGHT_RATE:
+        extra.update(body_extras(chart, rng, with_bra=False, measurements=measurements))
     if "bust" in chart["measurements"] and "bust" not in measurements and rng.random() < BRA_RATE:
         extra["bra_size"] = bra_size(rng)
     if extra:

@@ -213,3 +213,29 @@ Decisions to confirm: round-robin stratification flattens the category
 mix to near uniform, and a coat over trousers counts as a full outfit for
 the style rows. Leaked rows from the standard Polyvore split get dropped
 rather than kept; the published test set stays as it is.
+
+Also today: the review tooling and the held-out prompt drafts.
+
+`evaluation/review/`: `sample_for_review.py` draws rows from a processed
+JSONL into a CSV for a spreadsheet (id follows the metric scripts, top-level
+id or 0-based line), `apply_review.py` reads the filled CSV back, takes
+ok / fix / drop, replaces the last assistant turn on a fix, drops with the
+reason from the note column and writes `meta.review` on every kept row. It
+refuses blank verdicts, a fix with no text, unknown or repeated ids and a
+CSV whose answers no longer match the JSONL. Dry run on 20 sizefit test
+rows and 20 vqa val rows: all 20 sizes right against their charts, one
+sentence reworded, one row dropped because the ride-along height and weight
+(5'1'', 195 lb) do not fit a 62 cm waist, which is worth a plausibility
+check in the sizefit generator. VQA verdicts were not real, no images on
+this machine. Both outputs pass the validator; the reworded row still scores
+in `metrics/sizefit.py`. Filled CSVs will live in `review/done/`; on the
+closed tasks a wrong label is a drop, since the scorer reads `meta`.
+
+`evaluation/heldout/`: 300 styling-advice prompts, 7 occasions by 6
+constraint types, 7 or 8 per cell, 60 with a follow-up turn, and 250 open
+VQA questions (65 open, 50 why, 55 describe, 40 compare-within-image, 40
+cannot-tell) with `needs` and a `category_hint` for the image-attaching
+step. `check_prompts.py` validates fields, turns against followup, ids,
+duplicates, near-duplicates by content-word Jaccard at 0.5 and body-talk
+words; both files pass. These are drafts until read, edited and frozen with
+a checksum, and nothing in that folder goes to the teacher.

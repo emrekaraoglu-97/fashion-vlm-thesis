@@ -1,0 +1,21 @@
+﻿id,user,images,answer,ok,fix,note
+1326,<image>What pattern does the dress have?,fashionpedia/train/471a6ad8e516809db28574ff0f63da89.jpg,Plain.,drop,,"dry run, image not checked"
+3107,<image>Are the pockets on the jacket patch pockets?,fashionpedia/train/be3d6b0499faefc9080403e496bb3ea5.jpg,"No, the jacket has slash pockets.",ok,,
+4563,<image>Is the top micro length?,fashionpedia/train/a1aa354a24c99c94c53b1c57e6b1c116.jpg,"No, the top is above-the-hip length.",ok,,
+4579,<image>Does the dress have a straight silhouette?,fashionpedia/train/0514625de960135c9b6c4b0a03748cc5.jpg,"No, the dress has a tent silhouette.",ok,,
+4815,<image>Where does the hem of the pants fall?,fashionpedia/train/ed33d6b8c49ebdd54029cd10b27b0a90.jpg,Maxi length.,fix,Full length (maxi).,"dry run, image not checked; wording only"
+7157,<image>What length are the sleeves on the dress?,fashionpedia/train/0489dbfb25fa8ee847447eb6a1cb7066.jpg,Short.,ok,,
+8208,<image>What pattern does the cape have?,fashionpedia/train/0fe4636d2d6a34e33394271fe0c962c8.jpg,Checks.,drop,,"dry run, image not checked"
+8484,<image>What is the silhouette of the dress?,fashionpedia/train/86490f11502dafef6ace6cd4acc6a17a.jpg,Tent.,ok,,
+9235,<image>Where does the waistline of the pants sit?,fashionpedia/train/e3ba01b8211f8912b535ca59c16334d6.jpg,Low waist.,ok,,
+9938,<image>Is the top mini length?,fashionpedia/train/d3257a965a786bb966b60503b960fd14.jpg,"No, the top is above-the-hip length.",ok,,
+10162,<image>How do the pants fasten?,fashionpedia/train/e78ca286e67b985b572363fd54871fbc.jpg,Fly opening.,ok,,
+11732,<image>How long is the jacket?,fashionpedia/train/556c3e8a504a290c31800eee72226612.jpg,Above-the-hip length.,ok,,
+12623,<image>Is the top cut asymmetrically?,fashionpedia/train/98ef76af45c09d75cd376fa52f90e41d.jpg,"No, the top is symmetrical.",ok,,
+13268,<image>Does the dress have a scoop neck?,fashionpedia/train/46651105a15184344f254837c83e01da.jpg,"Yes, the dress has a scoop neck.",ok,,
+13781,<image>Is the hem of the pants maxi length?,fashionpedia/train/5ce12a5e54996f84984dd50c66b3a266.jpg,"Yes, the pants are maxi length.",ok,,
+15617,<image>Is the cut of the dress pencil?,fashionpedia/train/bf20d9c6b13b47f7144b33c0a147f470.jpg,"No, the dress has a fit and flare silhouette.",ok,,
+15922,<image>Is the cut of the skirt straight?,fashionpedia/train/8d48c2cfb4298d92ac65919987859b41.jpg,"Yes, the skirt has a straight silhouette.",ok,,
+16537,<image>Would you describe the dress as a gown?,fashionpedia/train/c803e97e2ee405b841103325fcf68858.jpg,"Yes, the dress is a gown.",ok,,
+16753,<image>What finishing or construction detail does the skirt have?,fashionpedia/train/474d5ebdf71ddc4351b9559284f002fc.jpg,Appliques.,ok,,
+17451,<image>Does the dress have a high waist?,fashionpedia/train/f9e72010f11f48f3846b0a650ab66234.jpg,"No, the dress has a normal waist.",ok,,

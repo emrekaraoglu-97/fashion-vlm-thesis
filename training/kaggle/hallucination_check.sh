@@ -5,9 +5,6 @@
 # contradicting a label.
 #
 # usage: hallucination_check.sh [N]     default 300 rows across the three image jobs
-#
-# The check script itself is not in the repo yet; this is the call the
-# notebook makes once it is (see training/README.md).
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$REPO"

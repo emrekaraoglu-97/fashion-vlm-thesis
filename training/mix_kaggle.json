@@ -1,0 +1,129 @@
+{
+ "root": "datasets/processed",
+ "out": "datasets/processed/final",
+ "seed": 0,
+ "entries": {
+  "compat": {
+   "task": "compat",
+   "train": [
+    [
+     "compat/disjoint/compat_train_explained.jsonl",
+     "compat/disjoint/compat_train.jsonl"
+    ]
+   ],
+   "val": [
+    [
+     "compat/disjoint/compat_valid_explained.jsonl",
+     "compat/disjoint/compat_valid.jsonl"
+    ]
+   ],
+   "test": [
+    "compat/disjoint/compat_test.jsonl"
+   ],
+   "cap": 5000,
+   "val_cap": 300,
+   "weight": 1
+  },
+  "fitb": {
+   "task": "compat",
+   "train": [
+    "compat/disjoint/fitb_train.jsonl"
+   ],
+   "val": [
+    "compat/disjoint/fitb_valid.jsonl"
+   ],
+   "test": [
+    "compat/disjoint/fitb_test.jsonl"
+   ],
+   "cap": 3000,
+   "val_cap": 200,
+   "weight": 1
+  },
+  "vqa_closed": {
+   "task": "vqa",
+   "train": [
+    "vqa/train.jsonl"
+   ],
+   "val": [
+    "vqa/val.jsonl"
+   ],
+   "test": [
+    "vqa/test.jsonl",
+    "vqa/test_official.jsonl"
+   ],
+   "cap": 6000,
+   "val_cap": 500,
+   "weight": 1
+  },
+  "vqa_open": {
+   "task": "vqa",
+   "train": [
+    "vqa_open/train.jsonl"
+   ],
+   "val": [
+    "vqa_open/val.jsonl"
+   ],
+   "test": [
+    "vqa_open/test.jsonl",
+    "vqa_open/test_official.jsonl"
+   ],
+   "cap": 4000,
+   "val_cap": 300,
+   "weight": 1
+  },
+  "style": {
+   "task": "style",
+   "train": [
+    "style/train.jsonl"
+   ],
+   "val": [
+    "style/val.jsonl"
+   ],
+   "test": [
+    "style/test.jsonl",
+    "style/test_official.jsonl"
+   ],
+   "cap": 3000,
+   "val_cap": 300,
+   "weight": 1,
+   "exclude": {
+    "confidence": "low"
+   }
+  },
+  "advice": {
+   "task": "advice",
+   "train": [
+    "advice/dialogues_seed1.jsonl"
+   ],
+   "val": [
+    "advice/dialogues_seed2.jsonl"
+   ],
+   "test": [],
+   "cap": 1500,
+   "val_cap": 200,
+   "weight": 1
+  },
+  "sizefit": {
+   "task": "sizefit",
+   "train": [
+    [
+     "sizefit/train_paraphrased.jsonl",
+     "sizefit/train.jsonl"
+    ]
+   ],
+   "val": [
+    [
+     "sizefit/val_paraphrased.jsonl",
+     "sizefit/val.jsonl"
+    ]
+   ],
+   "test": [
+    "sizefit/test.jsonl",
+    "sizefit/eval_edge_cases.jsonl"
+   ],
+   "cap": 2500,
+   "val_cap": 300,
+   "weight": 1
+  }
+ }
+}

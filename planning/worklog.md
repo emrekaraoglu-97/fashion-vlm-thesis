@@ -245,3 +245,26 @@ generator: weight now comes from the height and a body mass index that
 slides with where the customer's stated girth sits on the chart, instead of
 an independent draw. Regenerated with the same seed; 4,300 rows, validator
 clean, no row outside a BMI of 18 to 36, metric checks still pass.
+
+Set up the Kaggle route, since there is no GPU and I will not pay for
+one: `training/run_lora.sh` (the ms-swift command with the first-run
+config, QLoRA switch for the T4, checkpoint every 100 steps, resume from
+the newest complete checkpoint, `DONE` marker), `training/predict.py`
+(base or adapter over a test file with plain transformers, resumable, one
+`max_pixels` per image), the scripts under `training/kaggle/` and three
+notebooks written by `make_notebooks.py`: data and teacher, baseline,
+training. State lives in four private Kaggle datasets (`thesis-data`,
+`thesis-images`, `thesis-runs`, `thesis-results`) and the small outputs of
+every session go to `results/<notebook>/<time>/` on GitHub, pushed from
+the notebook, because the workstation reaches GitHub and not Kaggle.
+Every long step runs under a deadline set eleven hours into the session
+and resumes on the next run. The teacher is Gemma 3 through Ollama inside
+the notebook (`gemma3:12b` for the image jobs, `gemma3:4b` for text), with
+a smaller training mix in `training/mix_kaggle.json`. Tested here with
+stand-ins for `swift`, the Ollama server and the `kaggle` command, and a
+local bare repository for the results push; nothing has touched a GPU.
+`training/README.md` lists what I verified online and what I could not,
+and the open items: the hallucination check script does not exist yet,
+the advice scenarios with an image have no image attached, the Polyvore
+parquet column names are guesses, and the teacher jobs look like 40 to 70
+GPU hours against a quota of 30 a week, so the targets may have to drop.

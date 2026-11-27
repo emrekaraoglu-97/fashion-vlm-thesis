@@ -84,3 +84,28 @@ ms-swift clone was at commit 77f26d5 (4.7.0.dev0); LLaMA-Factory clone at
 - https://www.f22labs.com/blogs/complete-guide-to-fine-tuning-qwen2-5-vl-model (the "below 18GB OOM" claim for the 3B)
 - https://rocm.docs.amd.com/projects/ai-developer-hub/en/latest/notebooks/fine_tune/fine_tuning_lora_qwen2vl.html (Qwen2-VL-7B LoRA config on MI300X; no memory numbers)
 - https://discuss.huggingface.co/t/valueerror-image-features-and-image-tokens-do-not-match/150302 (the token/feature mismatch error, LLaVA case)
+
+## Kaggle plan (26 November 2026)
+
+Read for training/README.md and the scripts under training/kaggle/. Kaggle's
+own documentation pages (https://www.kaggle.com/docs/notebooks,
+https://www.kaggle.com/docs/datasets) are rendered by script and returned
+nothing to a plain fetch, so the limits come from secondary pages.
+
+- https://academicweb.nd.edu/~dchiang/teaching/nlp/2023/kaggle.html (30 GPU hours a week, 9-hour interactive and 12-hour batch sessions, P100 and T4 x2)
+- https://huggingface.co/datasets/John6666/knowledge_base_md_for_rag_1/raw/main/kaggle_20251121.md (a November 2025 summary of the same limits: 12-hour sessions, 32 GB RAM, about 20 GB under /kaggle/working, phone verification)
+- https://llcuda.github.io/guides/kaggle-setup (T4 x2 as 2 x 15 GB, 12-hour sessions, internet toggle)
+- https://github.com/Kaggle/docker-python/issues/1506 (/kaggle/working about 20 GB, October 2025)
+- https://www.kaggle.com/product-announcements/512322 (private dataset quota doubled; the number was not readable)
+- https://dev.to/ifeanyi_idiaye_3f6d81ed8a/run-deepseek-r-1-thinking-model-in-kaggle-notebook-using-ollama-5195 (Ollama installed with the install script and started in the background in a T4 x2 notebook, February 2025)
+- https://dev.to/tahsine/free-35b-multimodal-llm-server-on-kaggle-gpu-accessible-from-any-openai-compatible-client-4m2h (llama.cpp on T4 x2; 12-hour sessions and 30 hours a week; a comment about an account ban for serving external clients)
+- https://docs.ollama.com/api/openai-compatibility (vision with base64 images, response_format, temperature, max_tokens)
+- https://docs.ollama.com/faq (OLLAMA_MODELS, OLLAMA_HOST, OLLAMA_NUM_PARALLEL, OLLAMA_MAX_LOADED_MODELS, OLLAMA_KEEP_ALIVE, one model on one GPU when it fits)
+- https://ollama.com/library/gemma3 (tags and sizes, image input, Gemma terms)
+- https://huggingface.co/api/models/google/gemma-3-12b-it (gated: manual)
+- https://huggingface.co/api/models/Qwen/Qwen2.5-VL-3B-Instruct (not gated, 3.75B parameters)
+- https://huggingface.co/api/datasets/mvasil/polyvore-outfits, .../tree/main, .../tree/main/disjoint, .../tree/main/data/disjoint (gated: auto, file layout and parquet sizes)
+- https://swift.readthedocs.io/en/latest/Instruction/Command-line-parameters.html (4.7.0.dev0: tuner_type, add_version, resume_from_checkpoint, save_only_model, dataset#N, quant flags, use_hf, MAX_PIXELS, ROOT_IMAGE_DIR)
+- https://huggingface.co/docs/transformers/main/en/model_doc/qwen2_5_vl (usage example)
+- https://pypi.org/project/qwen-vl-utils/ and https://raw.githubusercontent.com/QwenLM/Qwen2.5-VL/main/qwen-vl-utils/src/qwen_vl_utils/vision_process.py (0.0.14; per-element min_pixels and max_pixels in fetch_image)
+- https://raw.githubusercontent.com/Kaggle/kaggle-api/main/docs/datasets.md and .../docs/README.md (dataset create, version, download; authentication options including the legacy kaggle.json)

@@ -91,7 +91,11 @@ ADVICE_SYSTEM = (
     "hide, camouflage, minimise, show off, your curves, your figure or your proportions. It "
     "recommends kinds of garments, not products: it never quotes a price, a stock level or an "
     "exact length in centimetres or inches, and never says the shop has an item. It never "
-    "promises fit and never names real brands. Each message is at most four sentences."
+    "promises fit and never names real brands. Each message is at most four sentences. The "
+    "stylist knows only what the customer has written in the dialogue so far: it refers to an "
+    "item the customer owns, a constraint or a preference only after the customer has mentioned "
+    "it. The customer's first message always says what the occasion is and what they are "
+    "looking for, even when the customer is terse."
 )
 # The same persona as the student model's own system turn.
 STYLIST_SYSTEM = (
@@ -349,6 +353,18 @@ def advice_dialogue(row):
         # cannot hold that across turns, so the check is one per stylist reply.
         if any(t["content"].count("?") > 1 for t in turns if t["role"] == "assistant"):
             raise Bad("stylist asks more than one question in a reply")
+        # The teacher sees the whole scenario; the stylist in the dialogue must
+        # not. "Your brown loafers" before the customer has mentioned loafers
+        # would teach the student to invent what a customer owns.
+        said = ""
+        for t in turns:
+            if t["role"] == "user":
+                said += " " + t["content"].lower()
+                continue
+            for item in row.get("owned") or []:
+                noun = item.split(",")[0].split()[-1].lower()
+                if len(noun) > 3 and re.search(r"\byour\b[^.?!]{0,40}\b" + re.escape(noun), t["content"].lower()) and noun not in said:
+                    raise Bad("stylist refers to an owned item the customer has not mentioned", noun)
         for t in turns:
             if t["role"] == "assistant" and re.search(r"[\u00a3$\u20ac]\s?\d|\d+\s?(?:euros?|pounds?|dollars?|eur|gbp|usd)\b", t["content"], re.I):
                 raise Bad("stylist quotes a price")

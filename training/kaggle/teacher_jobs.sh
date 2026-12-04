@@ -100,8 +100,8 @@ for line in "${RUNS[@]}"; do
     [ -f "$inp" ] || die "missing $inp for $name (prepare_data.sh writes it)"
     override="TARGET_$name"
     target=${!override:-$target}
-    subset=$work/inputs/${name}_${target}.jsonl
-    [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0
+    subset=$work/inputs/${name}_${target}_shuffled.jsonl
+    [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
     image_root=(--image-root "$PROC")
     [ "$job" = sizefit_paraphrase ] && image_root=()
     # A four-exchange dialogue does not fit the default reply length.

@@ -82,8 +82,9 @@ NOTEBOOKS["01_data_and_teacher"] = [
     ("code", sh("bash training/kaggle/restore_data.sh\nbash training/kaggle/prepare_data.sh", "01_prepare")),
     ("markdown", '## 2. Teacher model and preview\n\nStarts Ollama with `gemma3:12b` (image jobs), `gemma3:4b` (text jobs) and `llama3.2-vision` (second-model check), then generates twenty rows per job for inspection. Replies are cached.'),
     ("code", sh("bash training/kaggle/ollama.sh\nbash training/kaggle/teacher_jobs.sh preview", "01_teacher_preview")),
-    ("markdown", '## 3. Full generation\n\nSize and fit paraphrases, advice dialogues, style labels, compatibility explanations, open VQA questions, then the validation subsets. Stops at the session deadline.'),
-    ("code", sh('bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/teacher_jobs.sh full', "01_teacher_full")),
+    ("markdown", '## 3. Full generation\n\nStyle labels, open VQA questions, size and fit paraphrases, advice dialogues, compatibility explanations. The cell first restores the data and restarts the model server if the session was reset, runs 60 rows of every job, then the full targets, saving every 30 minutes. Stops at the session deadline.'),
+    ("code", sh("bash training/kaggle/restore_data.sh\nbash training/kaggle/prepare_data.sh\nbash training/kaggle/ollama.sh\n"
+               'bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/teacher_jobs.sh full', "01_teacher_full")),
     ("markdown", '## 4. Second-model check and packaging\n\nChecks 300 generated rows with `llama3.2-vision`, then packages the training file (`training/mix_kaggle.json`), removes rows that share an image with a test file, and writes the fixed evaluation files.'),
     ("code", sh('bash training/kaggle/hallucination_check.sh 300 || echo "hallucination check did not run (exit $?)"\n'
                "bash training/kaggle/package_data.sh training/mix_kaggle.json", "01_package")),

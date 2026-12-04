@@ -19,6 +19,11 @@ models=("$@")
 if command -v ollama >/dev/null; then
     echo "ollama $(ollama --version 2>/dev/null | head -1) already installed"
 else
+    # The installer unpacks a .tar.zst and stops if zstd is missing, which it
+    # is on the Kaggle image.
+    if ! command -v zstd >/dev/null; then
+        apt-get update -qq && apt-get install -y -qq zstd
+    fi
     curl -fsSL https://ollama.com/install.sh | sh
 fi
 

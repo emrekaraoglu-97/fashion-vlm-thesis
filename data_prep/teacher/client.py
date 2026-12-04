@@ -57,12 +57,14 @@ def check_marker_count(messages, images):
 class HttpClient:
     """Shared retry loop. Subclasses build the request and pick the text out of the reply."""
 
-    def __init__(self, model, temperature=0.7, max_tokens=1024, max_retries=6, timeout=120):
+    def __init__(self, model, temperature=0.7, max_tokens=1024, max_retries=6, timeout=None):
         self.model = model
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_retries = max_retries
-        self.timeout = timeout
+        # The first call after a model is loaded, and prompts with many images,
+        # can take minutes on a T4, so the default is generous.
+        self.timeout = timeout or int(os.environ.get("TEACHER_TIMEOUT", "300"))
         # Running token totals from the API's usage field, so the real cost
         # of a run is known rather than guessed. The runner calls complete()
         # from a few threads, hence the lock.

@@ -1,15 +1,10 @@
 # Training on Kaggle
 
-Everything that needs a GPU or the open internet runs on Kaggle's free
+Everything that needs a GPU or unrestricted internet runs on Kaggle's free
 notebooks: the teacher generation, the baseline, the LoRA runs and their
-evaluation. My job on the Kaggle side is to upload three notebooks, set
-four secrets, and press Save and Run All, as many times as it takes. The
-notebooks are short on purpose; every step is a script under
-`training/kaggle/`, cloned from this repo at the start of each session, so
-the logic is versioned here and a fix is a commit, not a notebook edit.
-
-Written on 26 November 2026. The last section says which facts I checked
-online that day and which I could not.
+evaluation. There are three notebooks, kept short; each step is a script
+under `training/kaggle/` that the notebook clones from this repository at
+the start of a session, so the logic is versioned here.
 
 ## What Kaggle gives
 

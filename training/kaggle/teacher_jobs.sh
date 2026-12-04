@@ -7,7 +7,10 @@
 #        teacher_jobs.sh list
 #
 # A run is one job over one input file. Text jobs use gemma3:4b, image jobs
-# gemma3:12b. All runs share one reply cache, so the 20 preview replies are
+# gemma3:12b (the 4b could not keep an advice dialogue in shape, so advice
+# uses the 12b too). The order is by how much the thesis depends on the
+# output: style labels first, compatibility explanations last, since the
+# rating rows work without them. All runs share one reply cache, so the 20 preview replies are
 # not paid for again, and run.py appends and resumes by itself, so a run cut
 # off by the session cap continues from where it stopped. Input subsets are
 # drawn once with a fixed seed, so a rerun sends the same rows. Override a
@@ -30,16 +33,16 @@ mode=${1:-}; shift || true
 
 # name          job                 input                                   output                                        model       target
 RUNS=(
+"style_train    style_label         teacher_inputs/style_label_train.jsonl  style/train.jsonl                             gemma3:12b  3500"
+"style_val      style_label         teacher_inputs/style_label_val.jsonl    style/val.jsonl                               gemma3:12b  200"
+"vqa_open_train vqa_open            teacher_inputs/vqa_open_train.jsonl     vqa_open/train.jsonl                          gemma3:12b  2500"
+"vqa_open_val   vqa_open            teacher_inputs/vqa_open_val.jsonl       vqa_open/val.jsonl                            gemma3:12b  150"
 "sizefit_train  sizefit_paraphrase  sizefit/train.jsonl                     sizefit/train_paraphrased.jsonl               gemma3:4b   3000"
 "sizefit_val    sizefit_paraphrase  sizefit/val.jsonl                       sizefit/val_paraphrased.jsonl                 gemma3:4b   300"
-"advice_train   advice_dialogue     advice/scenarios_seed1.jsonl            advice/dialogues_seed1.jsonl                  gemma3:4b   2000"
-"advice_val     advice_dialogue     advice/scenarios_seed2.jsonl            advice/dialogues_seed2.jsonl                  gemma3:4b   300"
-"style_train    style_label         teacher_inputs/style_label_train.jsonl  style/train.jsonl                             gemma3:12b  6000"
-"style_val      style_label         teacher_inputs/style_label_val.jsonl    style/val.jsonl                               gemma3:12b  300"
-"compat_train   compat_explanation  compat/disjoint/compat_train.jsonl      compat/disjoint/compat_train_explained.jsonl  gemma3:12b  8000"
-"compat_val     compat_explanation  compat/disjoint/compat_valid.jsonl      compat/disjoint/compat_valid_explained.jsonl  gemma3:12b  500"
-"vqa_open_train vqa_open            teacher_inputs/vqa_open_train.jsonl     vqa_open/train.jsonl                          gemma3:12b  6000"
-"vqa_open_val   vqa_open            teacher_inputs/vqa_open_val.jsonl       vqa_open/val.jsonl                            gemma3:12b  300"
+"advice_train   advice_dialogue     advice/scenarios_seed1.jsonl            advice/dialogues_seed1.jsonl                  gemma3:12b  1800"
+"advice_val     advice_dialogue     advice/scenarios_seed2.jsonl            advice/dialogues_seed2.jsonl                  gemma3:12b  200"
+"compat_train   compat_explanation  compat/disjoint/compat_train.jsonl      compat/disjoint/compat_train_explained.jsonl  gemma3:12b  3500"
+"compat_val     compat_explanation  compat/disjoint/compat_valid.jsonl      compat/disjoint/compat_valid_explained.jsonl  gemma3:12b  250"
 )
 
 case "$mode" in
@@ -94,6 +97,8 @@ for line in "${RUNS[@]}"; do
     [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0
     image_root=(--image-root "$PROC")
     [ "$job" = sizefit_paraphrase ] && image_root=()
+    # A four-exchange dialogue does not fit the default reply length.
+    extra=(); [ "$job" = advice_dialogue ] && extra=(--max-tokens 1800)
 
     echo
     echo "==== $name: $job on $(count_rows "$subset") rows with $model ($(stamp))"
@@ -102,7 +107,7 @@ for line in "${RUNS[@]}"; do
         python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
             --backend openai_compatible --model "$model" "${image_root[@]}" --limit 20 --dry-run
         python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-            --backend openai_compatible --model "$model" "${image_root[@]}" --limit 20 --workers "$workers"
+            --backend openai_compatible --model "$model" "${image_root[@]}" "${extra[@]}" --limit 20 --workers "$workers"
         echo "---- first rows of $out"
         show_rows "$out"
     else
@@ -115,7 +120,7 @@ for line in "${RUNS[@]}"; do
             upto=$((upto + chunk)); [ "$upto" -gt "$total" ] && upto=$total
             # run.py skips rows already written, so each pass only does the new chunk
             python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-                --backend openai_compatible --model "$model" "${image_root[@]}" --workers "$workers" --limit "$upto"
+                --backend openai_compatible --model "$model" "${image_root[@]}" "${extra[@]}" --workers "$workers" --limit "$upto"
             checkpoint
         done
         echo "$name: $(count_rows "$out") rows in $output, $(count_rows "${out%.jsonl}.failures.jsonl") failures"

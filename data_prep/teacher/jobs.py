@@ -48,7 +48,8 @@ COMPAT_SYSTEM = (
     "items from an outfit and told whether a stylist judged them compatible. Explain that judgment "
     "in one or two sentences. Mention at least one concrete property you can see: colour, "
     "silhouette, formality, texture, proportion or pattern. Do not mention fabric composition, "
-    "brand, price or season unless it is in a title. Do not hedge; write it as the stylist's reason."
+    "brand, price or season unless it is in a title. Do not hedge; write it as the stylist's reason. Reply with the explanation only, in at most "
+    "two sentences and under 50 words, with no introduction."
 )
 COMPAT_CLASH = "Say what clashes. A bland answer such as 'these do not match' is not acceptable; name the clash."
 
@@ -87,8 +88,10 @@ ADVICE_SYSTEM = (
     "as a dress with shoes and accessories. It asks at most one clarifying question per "
     "conversation. It never comments on the customer's body beyond what the customer states, and "
     "it does not use the words flatter, flattering, slimming, elongate, lengthen, accentuate, "
-    "hide, camouflage, minimise, show off, your curves, your figure or your proportions. It never "
-    "promises fit and never names real brands."
+    "hide, camouflage, minimise, show off, your curves, your figure or your proportions. It "
+    "recommends kinds of garments, not products: it never quotes a price, a stock level or an "
+    "exact length in centimetres or inches, and never says the shop has an item. It never "
+    "promises fit and never names real brands. Each message is at most four sentences."
 )
 # The same persona as the student model's own system turn.
 STYLIST_SYSTEM = (
@@ -195,10 +198,16 @@ def compat_explanation(row):
         text = re.sub(r"^(explanation|reason)\s*:\s*", "", text, flags=re.I)
         # Some models repeat the rating; it is added back below, once.
         text = re.sub(r"^\d\s*/\s*5\s*[.:,-]?\s*", "", text)
-        text = expect_text(text, "explanation", max_sentences=3)
+        # Gemma likes to open with "Here's an explanation ...:"; drop that line.
+        text = re.sub(r"^(here(?:'s|\u2019s| is)|okay|sure|certainly)\b[^:\n]{0,120}:\s*", "", text, flags=re.I)
+        text = expect_text(text, "explanation")
+        # Two sentences is the spec; a longer reply is cut, not thrown away,
+        # because the first two sentences carry the reason.
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z\"'])", text)
+        text = " ".join(parts[:2])
         if len(text) < 20:
             raise Bad("explanation too short", text)
-        if len(text) > 600:
+        if len(text) > 450:
             raise Bad("explanation too long", f"{len(text)} characters")
         out = copy.deepcopy(row)
         out["messages"][-1]["content"] = f"{meta['rating']}/5. {text}"
@@ -239,7 +248,10 @@ def vqa_open(row):
         out = []
         for q in questions:
             question = expect_text(q["question"], "question", max_sentences=2)
-            if not question.endswith("?"):
+            instruction = re.match(r"(describe|explain|tell me|list|name)\b", question, re.I)
+            if instruction and question.endswith("?"):
+                question = question[:-1] + "."
+            if not question.endswith("?") and not (q["type"] == "open" and instruction):
                 raise Bad("question does not end with a question mark", question)
             answer = expect_text(q["answer"], "answer", max_sentences=3)
             out.append({
@@ -335,8 +347,13 @@ def advice_dialogue(row):
             if role != ("user" if i % 2 == 0 else "assistant"):
                 raise Bad("roles do not alternate starting with the customer")
             turns.append({"role": role, "content": expect_text(turn["content"], f"message {i + 1}")})
-        if sum(t["content"].count("?") for t in turns if t["role"] == "assistant") > 1:
-            raise Bad("stylist asks more than one question")
+        # The persona says one clarifying question per conversation. The teacher
+        # cannot hold that across turns, so the check is one per stylist reply.
+        if any(t["content"].count("?") > 1 for t in turns if t["role"] == "assistant"):
+            raise Bad("stylist asks more than one question in a reply")
+        for t in turns:
+            if t["role"] == "assistant" and re.search(r"[\u00a3$\u20ac]\s?\d|\d+\s?(?:euros?|pounds?|dollars?|eur|gbp|usd)\b", t["content"], re.I):
+                raise Bad("stylist quotes a price")
         for turn in turns:
             if turn["role"] == "assistant" and body_talk(turn["content"]):
                 raise Bad("body talk in the stylist's reply", body_talk(turn["content"]))

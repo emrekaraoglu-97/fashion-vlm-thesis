@@ -1,0 +1,278 @@
+emrekaraoglu00/thesis-data does not exist yet, nothing to restore
+datasets/processed now holds:
+== downloads (2026-12-04T12:12:04Z)
+== polyvore_splits
+owj0421/polyvore-outfits at 5aabda5174: 21 of 21 files, 152.2 MB
+  .gitattributes  387 B
+  LICENSE  0 B
+  README.md  3 KB
+  disjoint_compatibility/test.json  7.6 MB
+  disjoint_compatibility/train.json  8.7 MB
+  disjoint_compatibility/valid.json  1.5 MB
+  disjoint_default/test.json  8.0 MB
+  disjoint_default/train.json  9.2 MB
+  disjoint_default/valid.json  1.6 MB
+  disjoint_fill_in_the_blank/test.json  5.7 MB
+  disjoint_fill_in_the_blank/train.json  6.5 MB
+  disjoint_fill_in_the_blank/valid.json  1.2 MB
+  nondisjoint_compatibility/test.json  5.3 MB
+  nondisjoint_compatibility/train.json  28.4 MB
+  nondisjoint_compatibility/valid.json  2.7 MB
+  nondisjoint_default/test.json  5.7 MB
+  nondisjoint_default/train.json  30.3 MB
+  nondisjoint_default/valid.json  2.8 MB
+  nondisjoint_fill_in_the_blank/test.json  3.9 MB
+  nondisjoint_fill_in_the_blank/train.json  21.0 MB
+  nondisjoint_fill_in_the_blank/valid.json  2.0 MB
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:   5%|▍         | 1/21 [00:00<00:03,  6.39it/s]Fetching 21 files:  19%|█▉        | 4/21 [00:00<00:01, 10.17it/s]Fetching 21 files:  29%|██▊       | 6/21 [00:00<00:01,  8.46it/s]Fetching 21 files:  33%|███▎      | 7/21 [00:00<00:02,  6.56it/s]Fetching 21 files:  48%|████▊     | 10/21 [00:01<00:01, 10.18it/s]Fetching 21 files:  62%|██████▏   | 13/21 [00:01<00:00, 13.47it/s]Fetching 21 files:  76%|███████▌  | 16/21 [00:01<00:00, 16.86it/s]Fetching 21 files:  90%|█████████ | 19/21 [00:01<00:00, 17.46it/s]Fetching 21 files: 100%|██████████| 21/21 [00:01<00:00, 13.61it/s]Fetching 21 files: 100%|██████████| 21/21 [00:01<00:00, 12.15it/s]
+wrote polyvore_splits/PROVENANCE.md, 21 files
+== modcloth
+fetching https://mcauleylab.ucsd.edu/public_datasets/data/modcloth/modcloth_final_data.json.gz
+wrote modcloth_final_data.json.gz, 8.2 MB
+wrote modcloth/PROVENANCE.md, 1 files
+== renttherunway
+fetching https://mcauleylab.ucsd.edu/public_datasets/data/renttherunway/renttherunway_final_data.json.gz
+wrote renttherunway_final_data.json.gz, 29.3 MB
+wrote renttherunway/PROVENANCE.md, 1 files
+== fashion_style_instruct
+neuralwork/fashion-style-instruct at fecb652ca5: 3 of 3 files, 2.5 MB
+  .gitattributes  2 KB
+  README.md  882 B
+  data/train-00000-of-00001-9b0ae8e510f95a07.parquet  2.5 MB
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  9.63it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:00<00:00,  9.75it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00,  4.33it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00,  5.08it/s]
+wrote fashion_style_instruct/PROVENANCE.md, 3 files
+== fashionpedia_annotations
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_train2020.json
+  256.0 MB of 517.1 MB
+  512.0 MB of 517.1 MB
+wrote instances_attributes_train2020.json, 517.1 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_val2020.json
+wrote instances_attributes_val2020.json, 13.9 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/attributes_train2020.json
+wrote attributes_train2020.json, 26.2 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/attributes_val2020.json
+wrote attributes_val2020.json, 735 KB
+wrote fashionpedia/PROVENANCE.md, 4 files
+== sfs_metadata
+zenodo record 833051 has 30 files, 25.52 GB:
+  README.md  3 KB
+  SFS_metadata.csv  45.3 MB
+  images-00  976.6 MB
+  images-01  976.6 MB
+  images-02  976.6 MB
+  images-03  976.6 MB
+  images-04  976.6 MB
+  images-05  976.6 MB
+  images-06  976.6 MB
+  images-07  976.6 MB
+  images-08  976.6 MB
+  images-09  976.6 MB
+  images-10  976.6 MB
+  images-11  976.6 MB
+  images-12  976.6 MB
+  images-13  976.6 MB
+  images-14  976.6 MB
+  images-15  976.6 MB
+  images-16  976.6 MB
+  images-17  976.6 MB
+  images-18  976.6 MB
+  images-19  976.6 MB
+  images-20  976.6 MB
+  images-21  976.6 MB
+  images-22  976.6 MB
+  images-23  976.6 MB
+  images-24  976.6 MB
+  images-25  976.6 MB
+  images-26  699.4 MB
+  qual_data.zip  910 KB
+fetching https://zenodo.org/api/records/833051/files/SFS_metadata.csv/content
+wrote SFS_metadata.csv, 45.3 MB
+fetching https://zenodo.org/api/records/833051/files/README.md/content
+wrote README.md, 3 KB
+wrote sfs/PROVENANCE.md, 2 files
+== polyvore_official
+mvasil/polyvore-outfits at 22cc0c748c: 38 of 38 files, 4.00 GB
+  .gitattributes  316 B
+  .gitignore  18 B
+  README.md  7 KB
+  categories.csv  5 KB
+  data/disjoint/test.parquet  628.6 MB
+  data/disjoint/train.parquet  649.1 MB
+  data/disjoint/validation.parquet  132.4 MB
+  data/nondisjoint/test.parquet  426.8 MB
+  data/nondisjoint/train.parquet  1.79 GB
+  data/nondisjoint/validation.parquet  223.5 MB
+  disjoint/compatibility_test.txt  1.8 MB
+  disjoint/compatibility_train.txt  2.0 MB
+  disjoint/compatibility_valid.txt  372 KB
+  disjoint/fill_in_blank_test.json  2.4 MB
+  disjoint/fill_in_blank_train.json  2.8 MB
+  disjoint/fill_in_blank_valid.json  501 KB
+  disjoint/test.json  8.0 MB
+  disjoint/train.json  9.2 MB
+  disjoint/typespaces.p  1 KB
+  disjoint/valid.json  1.6 MB
+  maryland_polyvore_hardneg/compatibility_test.txt  432 KB
+  maryland_polyvore_hardneg/compatibility_train.txt  2.6 MB
+  maryland_polyvore_hardneg/compatibility_valid.txt  211 KB
+  maryland_polyvore_hardneg/fill_in_blank_test.json  1.1 MB
+  maryland_polyvore_hardneg/fill_in_blank_train.json  6.2 MB
+  maryland_polyvore_hardneg/fill_in_blank_valid.json  524 KB
+  nondisjoint/compatibility_test.txt  1.3 MB
+  nondisjoint/compatibility_train.txt  6.7 MB
+  nondisjoint/compatibility_valid.txt  650 KB
+  nondisjoint/fill_in_blank_test.json  1.7 MB
+  nondisjoint/fill_in_blank_train.json  8.9 MB
+  nondisjoint/fill_in_blank_valid.json  854 KB
+  nondisjoint/test.json  5.7 MB
+  nondisjoint/train.json  30.3 MB
+  nondisjoint/typespaces.p  1 KB
+  nondisjoint/valid.json  2.8 MB
+  polyvore_item_metadata.json  100.3 MB
+  polyvore_outfit_titles.json  6.6 MB
+Fetching 38 files:   0%|          | 0/38 [00:00<?, ?it/s]Fetching 38 files:   3%|▎         | 1/38 [00:00<00:05,  6.34it/s]Fetching 38 files:   8%|▊         | 3/38 [00:00<00:07,  4.85it/s]Fetching 38 files:  13%|█▎        | 5/38 [00:00<00:04,  7.09it/s]Fetching 38 files:  21%|██        | 8/38 [00:00<00:03,  9.35it/s]Fetching 38 files:  26%|██▋       | 10/38 [00:01<00:02, 11.17it/s]Fetching 38 files:  32%|███▏      | 12/38 [00:01<00:04,  6.44it/s]Fetching 38 files:  37%|███▋      | 14/38 [00:01<00:03,  7.59it/s]Fetching 38 files:  42%|████▏     | 16/38 [00:01<00:02,  9.13it/s]Fetching 38 files:  47%|████▋     | 18/38 [00:02<00:01, 10.37it/s]Fetching 38 files:  53%|█████▎    | 20/38 [00:02<00:01,  9.07it/s]Fetching 38 files:  58%|█████▊    | 22/38 [00:02<00:01, 10.66it/s]Fetching 38 files:  63%|██████▎   | 24/38 [00:02<00:01,  8.63it/s]Fetching 38 files:  68%|██████▊   | 26/38 [00:02<00:01,  9.76it/s]Fetching 38 files:  74%|███████▎  | 28/38 [00:03<00:01,  7.84it/s]Fetching 38 files:  76%|███████▋  | 29/38 [00:03<00:01,  7.34it/s]Fetching 38 files:  79%|███████▉  | 30/38 [00:04<00:02,  3.70it/s]Fetching 38 files:  82%|████████▏ | 31/38 [00:04<00:02,  3.38it/s]Fetching 38 files:  84%|████████▍ | 32/38 [00:05<00:02,  2.10it/s]Fetching 38 files:  89%|████████▉ | 34/38 [00:06<00:01,  2.19it/s]Fetching 38 files:  92%|█████████▏| 35/38 [00:12<00:04,  1.67s/it]Fetching 38 files:  97%|█████████▋| 37/38 [00:13<00:01,  1.13s/it]Fetching 38 files: 100%|██████████| 38/38 [00:13<00:00,  2.90it/s]
+wrote polyvore_official/PROVENANCE.md, 38 files
+== fashionpedia images (2026-12-04T12:13:09Z)
+== fashionpedia_images
+fetching https://s3.amazonaws.com/ifashionist-dataset/images/train2020.zip
+  256.0 MB of 3.11 GB
+  512.0 MB of 3.11 GB
+  768.0 MB of 3.11 GB
+  1.00 GB of 3.11 GB
+  1.25 GB of 3.11 GB
+  1.50 GB of 3.11 GB
+  1.75 GB of 3.11 GB
+  2.00 GB of 3.11 GB
+  2.25 GB of 3.11 GB
+  2.50 GB of 3.11 GB
+  2.75 GB of 3.11 GB
+  3.00 GB of 3.11 GB
+wrote train2020.zip, 3.11 GB
+fetching https://s3.amazonaws.com/ifashionist-dataset/images/val_test2020.zip
+wrote val_test2020.zip, 225.5 MB
+wrote fashionpedia/PROVENANCE.md, 6 files
+unpacked 45623 files into /kaggle/working/thesis/datasets/processed/fashionpedia/train, removed /kaggle/working/thesis/datasets/raw/fashionpedia/train2020.zip
+unpacked 3200 files into /kaggle/working/thesis/datasets/processed/fashionpedia/test, removed /kaggle/working/thesis/datasets/raw/fashionpedia/val_test2020.zip
+== polyvore images (2026-12-04T12:14:57Z)
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/test.parquet
+  70,035 rows, 1 row groups
+  schema:
+    item_id: string
+    image: struct<bytes: binary, path: string>
+      child 0, bytes: binary
+      child 1, path: string
+    -- schema metadata --
+    pandas: '{"index_columns": [{"kind": "range", "name": null, "start": 0, "' + 486
+  first row:
+    item_id: '194734151'
+    image: {bytes: <6668 bytes, starts b'\xff\xd8\xff\xe0'>, path: '194734151.jpg'}
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/test.parquet: written 70,035
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/train.parquet: already there 84, written 71,883
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/validation.parquet: already there 3,790, written 10,867
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/test.parquet: already there 28,544, written 19,310
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/train.parquet: already there 131,457, written 73,222
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/validation.parquet: already there 19,441, written 5,691
+total: already there 183,316, written 251,008
+251,008 files in /kaggle/working/thesis/datasets/processed/polyvore_outfits/images
+== converters (2026-12-04T12:15:46Z)
+251,008 items in metadata
+compat_train.jsonl: wrote 33,288 records, skipped 702 (too many items 702)
+fitb_train.jsonl: wrote 16,644 records, skipped 351 (too many items 351)
+compat_valid.jsonl: wrote 5,866 records, skipped 134 (too many items 134)
+fitb_valid.jsonl: wrote 2,933 records, skipped 67 (too many items 67)
+compat_test.jsonl: wrote 29,538 records, skipped 752 (too many items 752)
+fitb_test.jsonl: wrote 14,769 records, skipped 376 (too many items 376)
+251,008 items in metadata
+compat_train.jsonl: wrote 102,976 records, skipped 3,636 (too many items 3,636)
+fitb_train.jsonl: wrote 51,488 records, skipped 1,818 (too many items 1,818)
+compat_valid.jsonl: wrote 9,616 records, skipped 384 (too many items 384)
+fitb_valid.jsonl: wrote 4,808 records, skipped 192 (too many items 192)
+compat_test.jsonl: wrote 19,290 records, skipped 710 (too many items 710)
+fitb_test.jsonl: wrote 9,645 records, skipped 355 (too many items 355)
+read /kaggle/working/thesis/datasets/raw/fashionpedia/instances_attributes_train2020.json: 45,623 images, 333,401 annotations, 46 categories, 294 attributes
+read /kaggle/working/thesis/datasets/raw/fashionpedia/instances_attributes_val2020.json: 1,158 images, 8,781 annotations, 46 categories, 294 attributes
+attribute supercategories: nickname (153), silhouette (25), neckline type (25), textile finishing, manufacturing techniques (21), textile pattern (18), length (15), opening type (10), non-textile material type (10), waistline (7), animal (6), leather (4)
+comparatives asked for: hem: coat 102 v dress 109; hem: top 36 v jacket 115; hem: skirt 95 v coat 33; hem: skirt 34 v dress 12; hem: shorts 20 v coat 22; hem: dress 25 v cape 6; hem: shirt 3 v cardigan 23; hem: shorts 6 v dress 16; hem: top 4 v vest 11; hem: sweater 5 v jacket 8; hem: cardigan 11 v jacket 2; hem: shirt 7 v vest 1; sleeve: top 5 v jacket 3; hem: cardigan 1 v jumpsuit 5; hem: shorts 2 v skirt 3; hem: shirt 3 v sweater 1; sleeve: top 2 v coat 2; hem: skirt 1 v jumpsuit 1; hem: dress 1 v jumpsuit 1
+wrote 145,417 rows to /kaggle/working/thesis/datasets/processed/vqa/train.jsonl
+  types:  closed 83,640 (58%), comparative 573 (0%), yesno_neg 30,594 (21%), yesno_pos 30,610 (21%)
+  groups: pattern 20,358, hem_length 18,754, nickname 13,788, waistline 13,037, opening 10,957, fit 10,566, finishing 10,026, neckline 9,950, silhouette 8,827, sleeve_length 7,777, sleeve_type 7,548, material 5,196, symmetry 3,218, pocket_type 2,649, collar_type 1,994, lapel_type 772
+wrote 18,383 rows to /kaggle/working/thesis/datasets/processed/vqa/val.jsonl
+  types:  closed 10,551 (57%), comparative 65 (0%), yesno_neg 3,883 (21%), yesno_pos 3,884 (21%)
+  groups: pattern 2,646, hem_length 2,358, nickname 1,752, waistline 1,619, opening 1,355, fit 1,319, finishing 1,285, neckline 1,249, silhouette 1,104, sleeve_type 961, sleeve_length 957, material 671, symmetry 401, pocket_type 332, collar_type 263, lapel_type 111
+wrote 18,364 rows to /kaggle/working/thesis/datasets/processed/vqa/test.jsonl
+  types:  closed 10,544 (57%), comparative 81 (0%), yesno_neg 3,878 (21%), yesno_pos 3,861 (21%)
+  groups: pattern 2,563, hem_length 2,359, nickname 1,757, waistline 1,606, opening 1,360, fit 1,331, finishing 1,270, neckline 1,269, silhouette 1,172, sleeve_length 1,015, sleeve_type 964, material 630, symmetry 375, pocket_type 345, collar_type 248, lapel_type 100
+wrote 4,632 rows to /kaggle/working/thesis/datasets/processed/vqa/test_official.jsonl
+  types:  closed 2,663 (57%), comparative 18 (0%), yesno_neg 975 (21%), yesno_pos 976 (21%)
+  groups: pattern 624, hem_length 583, nickname 479, waistline 404, fit 371, neckline 333, silhouette 331, opening 324, finishing 303, sleeve_length 229, sleeve_type 223, material 160, symmetry 120, pocket_type 63, collar_type 56, lapel_type 29
+train brands: Ashcombe, Birchmoor Denim, Bramblecote, Calder Loom, Dunmore Street, Ferrowick & Dale, Hale & Marrow, Hollowbeck, Kestrel Row, Lumen Thread, Northgale, Oakhurst Supply, Pinrow Footwear, Tessaline, Thistle & Fen, Veyra
+val brands: Pellam & Voss, Saltgrass Co.
+test brands: Marlo Quince, Ondra Studio, Oriel Atelier, Quill & Harrow, Wrenfield
+wrote 3,000 rows to /kaggle/working/thesis/datasets/processed/sizefit/train.jsonl
+  in_range 1152, between_sizes_up 340, between_sizes_down 203, size_up_runs_small 297, size_down_runs_large 322, out_of_range_too_small 109, out_of_range_too_large 284, need_more_info 293
+  usual 639, measurements 639, alias 201, both_agree 133, fitted 91, between 320, usual_between 191, half_size 55, out_of_range_measurements 164, out_of_range_usual 130, wrong_system 137, no_info 156, conflict 144
+  edge scenarios: 1297 of 3000 (43%)
+wrote 300 rows to /kaggle/working/thesis/datasets/processed/sizefit/val.jsonl
+  in_range 52, between_sizes_up 13, between_sizes_down 41, size_up_runs_small 47, size_down_runs_large 48, out_of_range_too_small 22, out_of_range_too_large 43, need_more_info 34
+  usual 63, measurements 69, alias 12, both_agree 14, fitted 4, between 31, usual_between 16, half_size 7, out_of_range_measurements 26, out_of_range_usual 14, wrong_system 18, no_info 16, conflict 10
+  edge scenarios: 138 of 300 (46%)
+wrote 600 rows to /kaggle/working/thesis/datasets/processed/sizefit/test.jsonl
+  in_range 149, between_sizes_up 34, between_sizes_down 55, size_up_runs_small 80, size_down_runs_large 136, out_of_range_too_small 35, out_of_range_too_large 61, need_more_info 50
+  usual 160, measurements 126, alias 43, both_agree 19, fitted 16, between 55, usual_between 34, out_of_range_measurements 32, out_of_range_usual 33, wrong_system 28, no_info 22, conflict 32
+  edge scenarios: 236 of 600 (39%)
+wrote 400 rows to /kaggle/working/thesis/datasets/processed/sizefit/eval_edge_cases.jsonl
+  in_range 50, between_sizes_up 50, between_sizes_down 50, size_up_runs_small 50, size_down_runs_large 50, out_of_range_too_small 50, out_of_range_too_large 50, need_more_info 50
+  usual 66, measurements 65, alias 26, both_agree 14, fitted 6, between 66, usual_between 36, out_of_range_measurements 30, out_of_range_usual 31, wrong_system 26, no_info 24, conflict 10
+  edge scenarios: 223 of 400 (56%)
+wrote 2,000 scenarios to /kaggle/working/thesis/datasets/processed/advice/scenarios_seed1.jsonl
+occasion: 25 values, rarest is 'first day at a new office job' with 62
+constraint: 15 values, rarest is 'I will be carrying a baby' with 111
+turns: 3 values, rarest is '2' with 473
+with_image: 2 values, rarest is 'True' with 353
+wrote 300 scenarios to /kaggle/working/thesis/datasets/processed/advice/scenarios_seed2.jsonl
+occasion: 25 values, rarest is 'a birthday dinner at a nice restaurant' with 7
+constraint: 15 values, rarest is 'I would rather not wear black' with 14
+turns: 3 values, rarest is '4' with 73
+with_image: 2 values, rarest is 'True' with 39
+read /kaggle/working/thesis/datasets/raw/fashionpedia/instances_attributes_train2020.json: 45,623 images, 333,401 annotations
+read /kaggle/working/thesis/datasets/raw/fashionpedia/instances_attributes_val2020.json: 1,158 images, 8,781 annotations
+skipped 7,511 x image without a full outfit
+skipped 978 x fewer than two labelled groups
+skipped 629 x merged garment
+wrote 6,000 of 59,669 garments to /kaggle/working/thesis/datasets/processed/teacher_inputs/vqa_open_train.jsonl on 5,666 images
+  categories: pants 490, dress 490, jumpsuit 490, jacket 490, coat 490, skirt 490, cardigan 490, shorts 490, shirt 490, top 489, vest 489, sweater 489, cape 123
+wrote 1,000 of 7,499 garments to /kaggle/working/thesis/datasets/processed/teacher_inputs/vqa_open_val.jsonl on 930 images
+  categories: shirt 85, pants 85, jacket 85, cardigan 85, dress 85, coat 85, skirt 84, shorts 84, sweater 84, top 84, jumpsuit 80, vest 59, cape 15
+wrote 1,000 of 7,464 garments to /kaggle/working/thesis/datasets/processed/teacher_inputs/vqa_open_test.jsonl on 928 images
+  categories: cardigan 84, coat 84, skirt 83, sweater 83, jacket 83, pants 83, dress 83, shorts 83, top 83, jumpsuit 83, shirt 83, vest 73, cape 12
+wrote 1,000 of 1,980 garments to /kaggle/working/thesis/datasets/processed/teacher_inputs/vqa_open_test_official.jsonl on 710 images
+  categories: dress 124, jacket 124, pants 124, top 123, skirt 123, shorts 106, coat 102, shirt 97, jumpsuit 21, vest 20, sweater 20, cardigan 11, cape 5
+wrote 6,000 of 30,494 full-outfit images to /kaggle/working/thesis/datasets/processed/teacher_inputs/style_label_train.jsonl, 300 flagged for audit
+wrote 1,000 of 3,834 full-outfit images to /kaggle/working/thesis/datasets/processed/teacher_inputs/style_label_val.jsonl
+wrote 1,000 of 3,865 full-outfit images to /kaggle/working/thesis/datasets/processed/teacher_inputs/style_label_test.jsonl
+wrote 1,000 of 1,077 full-outfit images to /kaggle/working/thesis/datasets/processed/teacher_inputs/style_label_test_official.jsonl
+== validation (2026-12-04T12:18:08Z)
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_test.jsonl: 29,538 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_train.jsonl: 33,288 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_valid.jsonl: 5,866 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_test.jsonl: 14,769 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_train.jsonl: 16,644 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_valid.jsonl: 2,933 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_test.jsonl: 19,290 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_train.jsonl: 102,976 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_valid.jsonl: 9,616 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_test.jsonl: 9,645 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_train.jsonl: 51,488 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_valid.jsonl: 4,808 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/eval_edge_cases.jsonl: 400 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/test.jsonl: 600 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/train.jsonl: 3,000 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/val.jsonl: 300 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/test.jsonl: 18,364 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/test_official.jsonl: 4,632 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/train.jsonl: 145,417 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/val.jsonl: 18,383 good, 0 bad
+total: 491,957 good, 0 bad
+  7.6G	/kaggle/working/thesis/datasets/raw
+  4.1G	/kaggle/working/thesis/datasets/processed
+data ready (2026-12-04T12:19:26Z)

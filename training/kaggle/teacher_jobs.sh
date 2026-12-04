@@ -8,12 +8,13 @@
 #
 # A run is one job over one input file. Text jobs use gemma3:4b, image jobs
 # gemma3:12b (the 4b could not keep an advice dialogue in shape, so advice
-# uses the 12b too). The order is by how much the thesis depends on the
-# output: style labels first, compatibility explanations last, since the
-# rating rows work without them. All runs share one reply cache, so the 20 preview replies are
-# not paid for again, and run.py appends and resumes by itself, so a run cut
-# off by the session cap continues from where it stopped. Input subsets are
-# drawn once with a fixed seed, so a rerun sends the same rows. Override a
+# uses the 12b too). Advice goes last: it is the job most likely to need
+# another round and the task the thesis can drop, so a session that runs out
+# of time loses the least. All runs share one reply cache, so the 20 preview
+# replies are not paid for again, and run.py appends and resumes by itself,
+# so a run cut off by the session cap continues from where it stopped. Input
+# subsets are drawn with a fixed seed, so a rerun sends the same rows; a
+# subset is drawn again only when its input file is newer. Override a
 # target with TARGET_<run>=N; WORKERS (default 2) is the number of calls in
 # flight and should match OLLAMA_NUM_PARALLEL.
 #
@@ -23,9 +24,9 @@
 # a run therefore loses at most the current chunk. The preview ends with a
 # save too, which also proves the Kaggle credentials early.
 #
-# Advice scenarios with with_image: true have no image attached yet (the
-# pool is not chosen, see teacher/README.md), so run.py counts those as
-# failures without a call; about one in six.
+# Advice scenarios with with_image: true have no image attached (the pool
+# was never built), so about one in six is written as a text-only dialogue
+# and marked image_dropped.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$REPO"
@@ -39,10 +40,10 @@ RUNS=(
 "vqa_open_val   vqa_open            teacher_inputs/vqa_open_val.jsonl       vqa_open/val.jsonl                            gemma3:12b  150"
 "sizefit_train  sizefit_paraphrase  sizefit/train.jsonl                     sizefit/train_paraphrased.jsonl               gemma3:4b   3000"
 "sizefit_val    sizefit_paraphrase  sizefit/val.jsonl                       sizefit/val_paraphrased.jsonl                 gemma3:4b   300"
-"advice_train   advice_dialogue     advice/scenarios_seed1.jsonl            advice/dialogues_seed1.jsonl                  gemma3:12b  1800"
-"advice_val     advice_dialogue     advice/scenarios_seed2.jsonl            advice/dialogues_seed2.jsonl                  gemma3:12b  200"
 "compat_train   compat_explanation  compat/disjoint/compat_train.jsonl      compat/disjoint/compat_train_explained.jsonl  gemma3:12b  3500"
 "compat_val     compat_explanation  compat/disjoint/compat_valid.jsonl      compat/disjoint/compat_valid_explained.jsonl  gemma3:12b  250"
+"advice_train   advice_dialogue     advice/scenarios_train.jsonl            advice/dialogues_train.jsonl                  gemma3:12b  1800"
+"advice_val     advice_dialogue     advice/scenarios_val.jsonl              advice/dialogues_val.jsonl                    gemma3:12b  200"
 )
 
 case "$mode" in
@@ -113,7 +114,7 @@ run_all() {
         override="TARGET_$name"
         target=${!override:-$target}
         subset=$work/inputs/${name}_${target}_shuffled.jsonl
-        [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
+        [ "$subset" -nt "$inp" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
         image_root=(--image-root "$PROC")
         [ "$job" = sizefit_paraphrase ] && image_root=()
         # A four-exchange dialogue does not fit the default reply length.

@@ -126,7 +126,7 @@ The first mix, as `CONFIG` stands: compat 12,000 rows from the disjoint
 split (rating only until the explanations exist), fill-in-the-blank 6,000,
 closed VQA 20,000, size and fit 3,000, and open VQA, style and advice at 0
 until the teacher has run; val caps 500, 300, 1,000 and 300. The three
-teacher entries point at `vqa_open/`, `style/` and `advice/dialogues_seed{1,2}.jsonl`,
+teacher entries point at `vqa_open/`, `style/` and `advice/dialogues_{train,val}.jsonl`,
 which is where the teacher runs should write (`teacher/README.md` has the
 commands), and style excludes low-confidence labels as `prompts.md` says.
 All weights are 1; the point of the field is a later mix, not this one.

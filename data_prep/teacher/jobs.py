@@ -12,10 +12,15 @@ retraining run.
 import copy
 import hashlib
 import json
+import os
 import re
+import sys
 from collections import namedtuple
 
 import check_numbers
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "advice"))
+import seeds  # noqa: E402
 
 Job = namedtuple("Job", "messages images json_mode parse")
 
@@ -83,7 +88,7 @@ STYLE_QUESTION = (
 ADVICE_SYSTEM = (
     "You are writing training dialogues between a customer and a personal stylist for an online "
     "shop. The stylist is friendly and specific: it names garment types, fabrics and colours and "
-    "gives a reason, and the advice fits the stated occasion, climate, budget and constraints. "
+    "gives a reason, and the advice fits what the customer has said. "
     "When it proposes a full outfit it may lay it out as top, bottom, shoes and accessories, or "
     "as a dress with shoes and accessories. It asks at most one clarifying question per "
     "conversation. It never comments on the customer's body beyond what the customer states, and "
@@ -92,10 +97,10 @@ ADVICE_SYSTEM = (
     "recommends kinds of garments, not products: it never quotes a price, a stock level or an "
     "exact length in centimetres or inches, and never says the shop has an item. It never "
     "promises fit and never names real brands. Each message is at most four sentences. The "
-    "stylist knows only what the customer has written in the dialogue so far: it refers to an "
-    "item the customer owns, a constraint or a preference only after the customer has mentioned "
-    "it. The customer's first message always says what the occasion is and what they are "
-    "looking for, even when the customer is terse."
+    "stylist knows only what the customer has written in the dialogue so far. It never mentions "
+    "the weather, a budget, a dress code, something the customer owns, a need or a preference "
+    "before the customer has brought it up. When the customer has said little, the stylist "
+    "gives advice that suits the occasion in general, or uses its one question to ask."
 )
 # The same persona as the student model's own system turn.
 STYLIST_SYSTEM = (
@@ -307,9 +312,22 @@ def style_label(row):
     return Job(messages, list(row["images"]), True, parse)
 
 
+def advice_fact(row, key):
+    if key == "climate":
+        return f"- weather: {row['climate']}"
+    if key == "budget":
+        return f"- budget: {row['budget']}"
+    if key == "dress_code":
+        return f"- dress code: {row['dress_code']}"
+    if key == "owned":
+        return "- owns: " + ", ".join(row["owned"])
+    return f"- says: \"{row[key]}\""
+
+
 def advice_dialogue(row):
     """Input row: a scenario from make_scenarios.py, plus an "image" path when with_image is set."""
-    for key in ("occasion", "climate", "budget", "dress_code", "owned", "constraint", "voice", "turns"):
+    for key in ("occasion", "climate", "budget", "dress_code", "owned", "constraint", "voice", "turns",
+                "says_first", "says_later"):
         if key not in row:
             raise Bad("not a scenario row", f"missing {key}")
     # The pool of photos for image-grounded advice was never built, so a
@@ -320,12 +338,23 @@ def advice_dialogue(row):
     # A turn here is one exchange, customer then stylist, so a 3-turn
     # dialogue is six messages and always ends on the stylist.
     exchanges = int(row["turns"])
-    dress_code = row["dress_code"] if row["dress_code"] != "none" else "not stated, the customer has to guess"
-    scenario = (f"Scenario: occasion {row['occasion']}, climate {row['climate']}, budget {row['budget']}, "
-                f"dress code {dress_code}, constraints {row['constraint']}, the customer owns "
-                f"{', '.join(row['owned'])}. The customer writes in a {row['voice']} way.")
-    if row.get("self_statement"):
-        scenario += f" The customer mentions: \"{row['self_statement']}\"."
+    # The teacher is shown only the facts the customer is going to state. In
+    # the first run it saw the whole scenario and let the stylist answer a
+    # four-word request with advice about the rain and the customer's height.
+    scenario = (f"Scenario: the customer needs an outfit for {row['occasion']}. "
+                f"How the customer writes: {row['voice']}.\n")
+    first = [advice_fact(row, key) for key in row["says_first"]]
+    if first:
+        scenario += ("In the first message the customer says what the occasion is and tells the "
+                     "stylist these things, in their own words:\n" + "\n".join(first) + "\n")
+    else:
+        scenario += ("In the first message the customer says what the occasion is and nothing "
+                     "else about their situation.\n")
+    if row["says_later"]:
+        scenario += ("In a later message, not the first, the customer brings up one more thing. "
+                     "The stylist does not know it before that:\n"
+                     + "\n".join(advice_fact(row, key) for key in row["says_later"]) + "\n")
+    scenario += "Nothing else is known about the customer."
     if image:
         scenario = ("<image>The customer attaches this photo of an item they own; refer to the "
                     "photographed item by what you can see in it.\n" + scenario)
@@ -353,17 +382,25 @@ def advice_dialogue(row):
         # cannot hold that across turns, so the check is one per stylist reply.
         if any(t["content"].count("?") > 1 for t in turns if t["role"] == "assistant"):
             raise Bad("stylist asks more than one question in a reply")
-        # The teacher sees the whole scenario; the stylist in the dialogue must
-        # not. "Your brown loafers" before the customer has mentioned loafers
-        # would teach the student to invent what a customer owns.
+        # The stylist may use something only the customer can know (rain, a
+        # budget, a wheelchair, "your brown loafers") only after the customer
+        # has said it. Anything else teaches the student to invent facts
+        # about the person it is talking to.
         said = ""
         for t in turns:
+            text = t["content"].lower().replace("\u2019", "'")
             if t["role"] == "user":
-                said += " " + t["content"].lower()
+                said += " " + text
                 continue
+            for _, customer, stylist in seeds.customer_only:
+                used = re.search(stylist, text)
+                if used and not re.search(customer, said):
+                    raise Bad("stylist uses something the customer has not said", used.group(0))
             for item in row.get("owned") or []:
-                noun = item.split(",")[0].split()[-1].lower()
-                if len(noun) > 3 and re.search(r"\byour\b[^.?!]{0,40}\b" + re.escape(noun), t["content"].lower()) and noun not in said:
+                # "a pleated skirt in olive" is a skirt, "a navy blazer" a blazer
+                noun = item.split(",")[0].split(" in ")[0].split()[-1].lower()
+                owns = r"\b(?:your|you (?:already )?(?:own|have))\b[^.?!]{0,50}\b" + re.escape(noun)
+                if len(noun) > 3 and re.search(owns, text) and noun not in said:
                     raise Bad("stylist refers to an owned item the customer has not mentioned", noun)
         for t in turns:
             if t["role"] == "assistant" and re.search(r"[\u00a3$\u20ac]\s?\d|\d+\s?(?:euros?|pounds?|dollars?|eur|gbp|usd)\b", t["content"], re.I):

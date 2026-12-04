@@ -93,10 +93,10 @@
   "advice": {
    "task": "advice",
    "train": [
-    "advice/dialogues_seed1.jsonl"
+    "advice/dialogues_train.jsonl"
    ],
    "val": [
-    "advice/dialogues_seed2.jsonl"
+    "advice/dialogues_val.jsonl"
    ],
    "test": [],
    "cap": 1500,

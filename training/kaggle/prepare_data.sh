@@ -110,11 +110,11 @@ fi
 # Seed 1 is the training set of scenarios, seed 2 the development set
 # (advice/README.md); the evaluation scenarios are written by hand.
 mkdir -p "$PROC/advice"
-if [ -f "$PROC/advice/scenarios_seed1.jsonl" ]; then
+if [ -f "$PROC/advice/scenarios_train.jsonl" ]; then
     echo "have advice scenarios"
 else
-    python3 data_prep/advice/make_scenarios.py --n 2000 --seed 1 --out "$PROC/advice/scenarios_seed1.jsonl"
-    python3 data_prep/advice/make_scenarios.py --n 300 --seed 2 --out "$PROC/advice/scenarios_seed2.jsonl"
+    python3 data_prep/advice/make_scenarios.py --n 2000 --seed 1 --out "$PROC/advice/scenarios_train.jsonl"
+    python3 data_prep/advice/make_scenarios.py --n 300 --seed 2 --out "$PROC/advice/scenarios_val.jsonl"
 fi
 
 if [ -f "$PROC/teacher_inputs/style_label_train.jsonl" ]; then

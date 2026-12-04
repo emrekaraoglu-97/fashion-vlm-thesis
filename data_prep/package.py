@@ -70,8 +70,8 @@ CONFIG = {
         },
         "advice": {
             "task": "advice",
-            "train": ["advice/dialogues_seed1.jsonl"],
-            "val": ["advice/dialogues_seed2.jsonl"],
+            "train": ["advice/dialogues_train.jsonl"],
+            "val": ["advice/dialogues_val.jsonl"],
             "test": [],
             "cap": 0, "val_cap": 0, "weight": 1,
         },

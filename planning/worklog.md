@@ -268,3 +268,76 @@ and the open items: the hallucination check script does not exist yet,
 the advice scenarios with an image have no image attached, the Polyvore
 parquet column names are guesses, and the teacher jobs look like 40 to 70
 GPU hours against a quota of 30 a week, so the targets may have to drop.
+
+## 4 Dec 2026
+
+First real session on Kaggle, T4 x2, notebook 01. Downloads and converters
+took about 25 minutes and gave the same row counts as before (251,008
+Polyvore images, Fashionpedia unpacked). Things that broke on the way: the
+Ollama installer needs zstd, which the image does not have; a committed
+"Save & Run All" sat in the queue for an hour, so everything runs in an
+interactive session instead; the session was reset once while idle and
+took the model server with it. After the reset the data came back from the
+`thesis-data` dataset, which is the first proof that the save and restore
+works. The generation cell now restores, prepares and starts the server
+itself, so it can be run cold.
+
+Read the first 20-row preview of each job and changed four things before
+the long run. Advice moved from gemma3:4b to 12b (the 4b broke the format
+and invented prices). Compatibility explanations are capped at two
+sentences and a "Here's an explanation:" opener is stripped. The open VQA
+parser accepted only questions ending in a question mark and threw away 39
+of 40 replies; "Describe ..." is a fine instruction, so it is accepted
+now. The size and fit job used to rewrite both sides and the teacher
+dropped the recommended size from the answer in some rows, so it now
+rewrites the customer message only and the computed answer is never
+touched.
+
+The full run goes through every job twice: 60 rows of each first, saved
+and pushed, then the rest in chunks of 500 with a save at most every 30
+minutes. First pass, 14:20 to 15:07 UTC:
+
+    job                 kept        seconds per call
+    style, occasion     119 / 120   2.5 to 5
+    open VQA            240 rows from 120 images, 4.5
+    size and fit        117 / 120   0.9
+    advice              73 / 120    9.4
+    compat explanation  120 / 120   5.6
+
+At these speeds the whole plan is about 17 GPU hours, so two sessions.
+Style labels lean towards glamorous/evening and evening/party in the rows
+I read (14 and 19 of 30); to check on the full file, and against the Street
+Fashion Style tags, before believing it.
+
+Advice is the problem. A third of the replies are rejected, mostly for
+"your loafers" before the customer has mentioned loafers, and the ones
+that pass still leak in ways that check cannot see: the customer writes
+"Winter wedding. Need outfit." and the stylist answers "given the mild and
+rainy climate, and your desire to stay away from heels". The teacher was
+given the whole scenario and told to keep the stylist ignorant of it, and
+it does not. Rows like that would teach the student to invent facts about
+the user, so the advice rows from this run are not used.
+
+Changed the design instead of adding another instruction. Each scenario
+now fixes which facts the customer states in the first message and
+whether one more comes later (`says_first`, `says_later`), and the
+teacher is shown only those. The parser checks the result against a list
+of things only the customer can know (`seeds.customer_only`): a stylist
+reply may mention rain, a budget, a wheelchair or "your sleeves" only
+after a customer message has. Run on the 95 dialogues the old check had
+accepted, it rejects 28. Also fixed the climate sampling, which had
+produced a winter wedding in hot weather. New scenario and output files
+(`advice/scenarios_{train,val}.jsonl`, `dialogues_{train,val}.jsonl`); the
+`_seed1` and `_seed2` files left in the Kaggle dataset are the discarded
+run. `data_prep/teacher/test_advice.py` has 13 cases taken from the real
+replies. None of this has seen the model yet; the first 60 rows of the
+next session will show whether the yield survives.
+
+Advice also goes last in the job order now, after the compatibility
+explanations, because it is the one that may need another round.
+
+Not solved and worth a paragraph in the thesis: some accepted dialogues
+are simply bad advice ("wear the floral dress upside down" for a customer
+who may only use what she owns). No regular expression catches that; the
+human review sample has to measure it.
+

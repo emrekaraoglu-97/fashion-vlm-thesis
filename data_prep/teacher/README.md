@@ -74,11 +74,15 @@ paths changed.
 `advice_dialogue` reads the scenarios from `advice/make_scenarios.py`. A
 scenario's `turns` is read as the number of exchanges, customer then
 stylist, so a 3-turn dialogue is six messages and always ends on the
-stylist, which the validator requires. Scenarios with `with_image: true`
-need an `image` path added to the row first (the pool is not chosen yet);
-without one they are counted as failures and no call is made. The output
-row carries the stylist persona from `prompts.md` section 4 as its system
-turn and the whole scenario in `meta`.
+stylist, which the validator requires. The prompt contains only the facts
+in the scenario's `says_first` and `says_later`, and the parser rejects a
+dialogue in which the stylist uses something only the customer can know
+before the customer has said it (`prompts.md` section 4;
+`test_advice.py` has the cases). Scenarios with `with_image: true` and no
+`image` path are written as text-only dialogues and marked
+`image_dropped`, since the pool of photos was never built. The output row
+carries the stylist persona as its system turn and the whole scenario in
+`meta`.
 
 `sizefit_paraphrase` reads the sizefit rows and rewrites the customer
 statement and the answer. The chart text is never sent back by the model;
@@ -226,7 +230,7 @@ label itself.
 
 With the fake backend: 20 rows of `sizefit/val.jsonl` (run three times,
 with two forced failures, resume, then `--ignore-cache` to regenerate the
-two), 20 rows of `advice/scenarios_seed1.jsonl` (two scenarios wanted an
+two), 20 rows of `advice/scenarios_train.jsonl` (two scenarios wanted an
 image and failed as they should; a second run with an image path attached
 produced the two image rows), the three compat fixture rows, and small
 vqa_open and style_label inputs built from the Fashionpedia fixture. Every

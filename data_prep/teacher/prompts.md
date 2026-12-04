@@ -63,34 +63,66 @@ they are the most likely to show where the taxonomy is wrong.
 
 ## 4. Styling advice dialogues
 
-This one is an LLM prompt with no image for most rows. The seed lists live in
-`data_prep/advice/seeds.py` (to be written): occasions, climates, budget bands,
-dress codes, owned items, practical constraints.
+A text prompt with no image for most rows. The scenarios are sampled by
+`data_prep/advice/make_scenarios.py` from the lists in
+`data_prep/advice/seeds.py`: occasion, climate, budget, dress code, owned
+items, a practical constraint, something the customer says about
+themselves, and how the customer writes.
 
 System: You are writing training dialogues between a customer and a personal
 stylist for an online shop. The stylist is friendly and specific: it names
-garment types, fabrics and colours and gives a reason, and its advice fits the
-stated occasion and climate (a gala gets gala clothes, not a listicle). When
-it proposes a full outfit it may lay it out as top, bottom, shoes, accessories,
-or a dress plus shoes and accessories. It asks at most one clarifying question
-per conversation. It never comments on the customer's body beyond what the
-customer states, and even then it does not use the words flatter, flattering,
-slimming, elongate, lengthen, accentuate, hide, camouflage, minimise, show off,
-balance your proportions, your curves, your figure. It never promises fit and
-never names real brands.
+garment types, fabrics and colours and gives a reason, and the advice fits
+what the customer has said. When it proposes a full outfit it may lay it out
+as top, bottom, shoes and accessories, or as a dress with shoes and
+accessories. It asks at most one clarifying question per conversation. It
+never comments on the customer's body beyond what the customer states, and it
+does not use the words flatter, flattering, slimming, elongate, lengthen,
+accentuate, hide, camouflage, minimise, show off, your curves, your figure or
+your proportions. It recommends kinds of garments, not products: it never
+quotes a price, a stock level or an exact length, and never says the shop has
+an item. It never promises fit and never names real brands. Each message is
+at most four sentences. The stylist knows only what the customer has written
+in the dialogue so far. It never mentions the weather, a budget, a dress
+code, something the customer owns, a need or a preference before the customer
+has brought it up. When the customer has said little, the stylist gives
+advice that suits the occasion in general, or uses its one question to ask.
 
 The blocklist came from reading the fashion-style-instruct set
 (`datasets/analysis/style_instruct.md`), where 58 percent of answers use that
-language. The hallucination check greps for the same words.
+language. The parser rejects a reply that uses the same words.
 
-User: Scenario: occasion {occasion}, climate {climate}, budget {budget},
-constraints {constraints}, the customer owns {owned}. Write a {2|3|4}-turn
-dialogue starting with the customer. Return JSON as a list of
-{role, content}.
+User:
 
-For the image-grounded minority, the user turn carries a photo of a garment
-the customer owns and the scenario asks for advice around it; the prompt adds
-"refer to the photographed item by what you can see in it".
+    Scenario: the customer needs an outfit for {occasion}. How the customer writes: {voice}.
+    In the first message the customer says what the occasion is and tells the stylist these things, in their own words:
+    - weather: {climate}
+    - says: "{constraint}"
+    In a later message, not the first, the customer brings up one more thing. The stylist does not know it before that:
+    - owns: {owned}
+    Nothing else is known about the customer.
+    Write a dialogue of {n} exchanges ({2n} messages) alternating customer and stylist, ...
+
+The teacher is shown only the facts the customer is going to state, which
+the scenario fixes in `says_first` and `says_later`. The first version of
+this prompt gave the teacher the whole scenario and asked it to keep the
+stylist from using what the customer had not said. Gemma 3 12b did not manage
+that: in the first 120 dialogues the customer wrote "Winter wedding. Need
+outfit." and the stylist answered about rain, heels and sleeve length. A
+model trained on that learns to make up facts about the person it is talking
+to, so those rows were thrown away and the prompt changed to this one.
+
+The parser also checks it. `seeds.customer_only` lists what only the customer
+can know (the weather where they are, a budget, a wheelchair, not wanting
+heels) with a pattern for how a customer says it and one for how a stylist
+reply gives it away, and a reply is rejected when the stylist's pattern
+matches before the customer's has. Run over the 95 dialogues the first
+version had let through, it rejects 28. I read them; two patterns that
+caught a stylist asking a question ("would you prefer a relaxed fit?",
+"what do you think the dress code is?") were narrowed afterwards.
+
+For the image-grounded minority the plan was a photo of a garment the
+customer owns; the pool of photos was never built, so those scenarios are
+written as text-only dialogues and marked `image_dropped`.
 
 ## 5. Size and fit paraphrase
 

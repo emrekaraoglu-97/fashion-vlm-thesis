@@ -22,7 +22,7 @@ notebook=${1:?NOTEBOOK}
 : "${GITHUB_REPO:?set GITHUB_REPO as owner/name}"
 
 session=$(date -u +%Y-%m-%dT%H-%MZ)
-dest=$RESULTS/$notebook/$session
+dest=$SCRATCH/results_out/$notebook/$session
 mkdir -p "$dest"
 
 take() {
@@ -70,11 +70,19 @@ echo "$count files in $dest ($(du -sh "$dest" | cut -f1))"
 
 # RESULTS_REMOTE is only for running this outside Kaggle against a mirror.
 url=${RESULTS_REMOTE:-https://$GITHUB_TOKEN@github.com/$GITHUB_REPO.git}
-git -c user.name="Emre Karaoglu" -c user.email="${GIT_EMAIL:-emre.karaoglu@tensor-omega.com}" \
-    add "$dest"
-git -c user.name="Emre Karaoglu" -c user.email="${GIT_EMAIL:-emre.karaoglu@tensor-omega.com}" \
-    commit -q -m "results from kaggle session $session" -- "$dest"
-git -c user.name="Emre Karaoglu" -c user.email="${GIT_EMAIL:-emre.karaoglu@tensor-omega.com}" \
-    pull -q --rebase --autostash "$url" main
-git push -q "$url" HEAD:main
+# The push goes through a separate clone. Pulling into the working copy
+# would swap the scripts under a job that is still running from them.
+clone=$SCRATCH/results_clone
+if [ ! -d "$clone/.git" ]; then
+    git clone -q --depth 1 "$url" "$clone"
+fi
+git -C "$clone" fetch -q --depth 1 "$url" main
+git -C "$clone" reset -q --hard FETCH_HEAD
+mkdir -p "$clone/results/$notebook"
+cp -r "$dest" "$clone/results/$notebook/"
+git -C "$clone" add "results/$notebook/$session"
+git -C "$clone" -c user.name="Emre Karaoglu" -c user.email="${GIT_EMAIL:-emre.karaoglu@tensor-omega.com}" \
+    commit -q -m "results from kaggle session $session"
+git -C "$clone" push -q "$url" HEAD:main
+rm -rf "$dest"
 echo "pushed results/$notebook/$session to $GITHUB_REPO"

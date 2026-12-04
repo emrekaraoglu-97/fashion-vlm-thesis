@@ -104,6 +104,9 @@ for line in "${RUNS[@]}"; do
     echo "==== $name: $job on $(count_rows "$subset") rows with $model ($(stamp))"
     if [ "$mode" = preview ]; then
         out=$work/preview/$name.jsonl
+        # A preview always starts clean, so a changed prompt is really tried
+        # and not skipped because an older preview wrote the same row ids.
+        rm -f "$out" "${out%.jsonl}.failures.jsonl"
         python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
             --backend openai_compatible --model "$model" "${image_root[@]}" --limit 20 --dry-run
         python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
@@ -127,7 +130,12 @@ for line in "${RUNS[@]}"; do
     fi
 done
 
-[ "$mode" = preview ] && checkpoint force
+if [ "$mode" = preview ]; then
+    checkpoint force
+    # The preview rows and the failure files go to the repository as well, so
+    # they can be read in full and not only as the three rows printed above.
+    bash training/kaggle/push_results.sh 01_data_and_teacher || echo "results push failed, continuing"
+fi
 
 if [ "$mode" = full ]; then
     checkpoint force

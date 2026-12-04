@@ -102,13 +102,11 @@ STYLIST_SYSTEM = (
 )
 
 SIZEFIT_SYSTEM = (
-    "Rewrite the customer's message and the assistant's answer in natural language without "
-    "changing any number, size, or the recommendation. The chart text stays exactly as given. "
-    "The customer's message keeps every number and size it had and still ends by asking which "
-    "size to take. Vary the phrasing; the customer may be casual, terse or chatty, and can write "
-    "the way people do in reviews: 'I'm usually a 10 or a 12', 'I normally wear a medium', 'tight "
-    "in the shoulders'. The assistant states what the chart says and nothing about the "
-    "customer's body: no remark on how big or small they are, no exclamations."
+    "Rewrite a customer's message to a clothing shop the way a real customer would type it. Keep "
+    "every number, size and unit exactly as given and keep the question about which size to "
+    "take. Change only the wording: the customer may be casual, terse or chatty, and can write "
+    "the way people do in reviews, for example 'I'm usually a 10 or a 12' or 'I normally wear a "
+    "medium'. Do not add any fact, measurement or size that is not in the original."
 )
 
 # Words the stylist and the sizing assistant must not use about the customer.
@@ -369,38 +367,40 @@ def advice_dialogue(row):
 
 
 def sizefit_paraphrase(row):
+    """Rewrites the customer's message only.
+
+    The first version also rewrote the assistant's answer. On real output the
+    small teacher dropped the recommendation from one answer in three ("the M
+    has a bust of 94-101 cm" and nothing more), and the answer is the part the
+    rule computed, so it now stays exactly as generated.
+    """
     user = next((m["content"] for m in row["messages"] if m["role"] == "user"), "")
     if "\n\nCustomer: " not in user or row["messages"][-1]["role"] != "assistant":
         raise Bad("not a sizefit row")
     chart, statement = user.rsplit("\n\nCustomer: ", 1)
-    answer = row["messages"][-1]["content"]
     messages = [{"role": "system", "content": SIZEFIT_SYSTEM},
-                {"role": "user", "content": f"Chart:\n{chart}\nCustomer: {statement}\nAssistant: {answer}\n"
-                                            "Return JSON with fields customer, assistant."}]
-    correct_size = (row.get("meta") or {}).get("correct_size")
+                {"role": "user", "content": f"Customer's message: {statement}\n"
+                                            "Return JSON with one field, customer."}]
 
     def parse(text):
         data = parse_json(text)
-        expect_object(data, ["customer", "assistant"])
+        if not isinstance(data, dict) or "customer" not in data:
+            raise Bad("no customer field in the reply")
         customer = expect_text(data["customer"], "customer")
-        rewritten = expect_text(data["assistant"], "assistant")
-        new = check_numbers.new_tokens(user + "\n" + answer, customer + "\n" + rewritten)
+        new = check_numbers.new_tokens(statement, customer)
         if new:
             raise Bad("new number or size token", ", ".join(new))
         dropped = sorted(check_numbers.tokens(statement) - check_numbers.tokens(customer))
         if dropped:
             raise Bad("customer rewrite dropped a number or size", ", ".join(dropped))
-        if body_talk(rewritten):
-            raise Bad("remark on the customer's body", body_talk(rewritten))
-        # The token check cannot see "take the M" turning into "take the L"
-        # when both are on the chart, so the label is checked by itself.
-        if correct_size is not None and str(correct_size) not in check_numbers.tokens(rewritten):
-            raise Bad("recommended size missing from rewrite", str(correct_size))
+        if "?" not in customer:
+            raise Bad("customer rewrite lost the question")
+        if len(customer) > 3 * len(statement) + 80:
+            raise Bad("customer rewrite much longer than the original")
         out = copy.deepcopy(row)
         for m in out["messages"]:
             if m["role"] == "user":
                 m["content"] = f"{chart}\n\nCustomer: {customer}"
-        out["messages"][-1]["content"] = rewritten
         out.setdefault("meta", {})["paraphrased"] = True
         return [out]
 

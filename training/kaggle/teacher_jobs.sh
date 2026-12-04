@@ -68,6 +68,13 @@ checkpoint() {
     if [ "${1:-}" != force ] && [ $((now - last_save)) -lt $(( ${CHECKPOINT_MINUTES:-30} * 60 )) ]; then return 0; fi
     echo "---- saving datasets/processed to $DS_DATA ($(stamp))"
     if bash training/kaggle/push_data.sh; then last_save=$(date +%s); else echo "save failed, continuing"; fi
+    # The newest thirty rows of every output go to the repository with each
+    # save, so the generation can be read while it runs.
+    for line in "${RUNS[@]}"; do
+        read -r name job input output model target <<< "$line"
+        [ -f "$PROC/$output" ] && tail -n 30 "$PROC/$output" > "$work/preview/latest_$name.jsonl"
+    done
+    bash training/kaggle/push_results.sh 01_data_and_teacher || echo "results push failed, continuing"
 }
 
 show_rows() {
@@ -130,12 +137,7 @@ for line in "${RUNS[@]}"; do
     fi
 done
 
-if [ "$mode" = preview ]; then
-    checkpoint force
-    # The preview rows and the failure files go to the repository as well, so
-    # they can be read in full and not only as the three rows printed above.
-    bash training/kaggle/push_results.sh 01_data_and_teacher || echo "results push failed, continuing"
-fi
+[ "$mode" = preview ] && checkpoint force
 
 if [ "$mode" = full ]; then
     checkpoint force

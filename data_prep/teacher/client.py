@@ -201,9 +201,8 @@ class Fake:
         return {"dialogue": turns}
 
     def reply_sizefit_paraphrase(self, user):
-        customer = re.search(r"Customer: (.*?)\nAssistant: ", user, re.S).group(1)
-        assistant = re.search(r"\nAssistant: (.*?)\nReturn JSON", user, re.S).group(1)
-        return {"customer": "Hi! " + customer, "assistant": "Sure. " + assistant}
+        customer = re.search(r"Customer's message: (.*?)\nReturn JSON", user, re.S).group(1)
+        return {"customer": "Hi! " + customer}
 
 
 def make_client(backend, model, job=None, fail_every=0, send_response_format=True, **kw):

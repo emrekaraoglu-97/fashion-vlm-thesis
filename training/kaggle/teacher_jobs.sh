@@ -53,7 +53,11 @@ esac
 
 export TEACHER_BASE_URL=${TEACHER_BASE_URL:-http://127.0.0.1:11434/v1}
 export TEACHER_API_KEY=ollama
-curl -fsS "${TEACHER_BASE_URL%/v1}/api/version" >/dev/null || die "no Ollama server at $TEACHER_BASE_URL; run ollama.sh first"
+# TEACHER_BACKEND=fake runs the whole script offline with canned replies.
+backend=${TEACHER_BACKEND:-openai_compatible}
+if [ "$backend" != fake ]; then
+    curl -fsS "${TEACHER_BASE_URL%/v1}/api/version" >/dev/null || die "no Ollama server at $TEACHER_BASE_URL; run ollama.sh first"
+fi
 
 wanted=("$@")
 work=$PROC/teacher
@@ -70,6 +74,8 @@ checkpoint() {
     if bash training/kaggle/push_data.sh; then last_save=$(date +%s); else echo "save failed, continuing"; fi
     # The newest thirty rows of every output go to the repository with each
     # save, so the generation can be read while it runs.
+    # Locals, because the caller is in the middle of a run and uses the same names.
+    local line name job input output model target
     for line in "${RUNS[@]}"; do
         read -r name job input output model target <<< "$line"
         [ -f "$PROC/$output" ] && tail -n 30 "$PROC/$output" > "$work/preview/latest_$name.jsonl"
@@ -91,51 +97,65 @@ print(f"{len(rows)} rows in {sys.argv[1]}")
 EOF
 }
 
-for line in "${RUNS[@]}"; do
-    read -r name job input output model target <<< "$line"
-    if [ ${#wanted[@]} -gt 0 ]; then
-        case " ${wanted[*]} " in *" $name "*) ;; *) continue ;; esac
-    fi
-    inp=$PROC/$input
-    [ -f "$inp" ] || die "missing $inp for $name (prepare_data.sh writes it)"
-    override="TARGET_$name"
-    target=${!override:-$target}
-    subset=$work/inputs/${name}_${target}_shuffled.jsonl
-    [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
-    image_root=(--image-root "$PROC")
-    [ "$job" = sizefit_paraphrase ] && image_root=()
-    # A four-exchange dialogue does not fit the default reply length.
-    extra=(); [ "$job" = advice_dialogue ] && extra=(--max-tokens 1800)
+# In full mode the runs are gone through twice: first FIRST_PASS rows of
+# every run (default 60), saved and pushed, so real output from all five jobs
+# can be read within the first half hour; then the rest. The first pass is
+# not thrown away, the second continues from it.
+run_all() {
+    local first=$1
+    for line in "${RUNS[@]}"; do
+        read -r name job input output model target <<< "$line"
+        if [ ${#wanted[@]} -gt 0 ]; then
+            case " ${wanted[*]} " in *" $name "*) ;; *) continue ;; esac
+        fi
+        inp=$PROC/$input
+        [ -f "$inp" ] || die "missing $inp for $name (prepare_data.sh writes it)"
+        override="TARGET_$name"
+        target=${!override:-$target}
+        subset=$work/inputs/${name}_${target}_shuffled.jsonl
+        [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
+        image_root=(--image-root "$PROC")
+        [ "$job" = sizefit_paraphrase ] && image_root=()
+        # A four-exchange dialogue does not fit the default reply length.
+        extra=(); [ "$job" = advice_dialogue ] && extra=(--max-tokens 1800)
 
-    echo
-    echo "==== $name: $job on $(count_rows "$subset") rows with $model ($(stamp))"
-    if [ "$mode" = preview ]; then
-        out=$work/preview/$name.jsonl
-        # A preview always starts clean, so a changed prompt is really tried
-        # and not skipped because an older preview wrote the same row ids.
-        rm -f "$out" "${out%.jsonl}.failures.jsonl"
-        python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-            --backend openai_compatible --model "$model" "${image_root[@]}" --limit 20 --dry-run
-        python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-            --backend openai_compatible --model "$model" "${image_root[@]}" "${extra[@]}" --limit 20 --workers "$workers"
-        echo "---- first rows of $out"
-        show_rows "$out"
-    else
-        out=$PROC/$output
-        mkdir -p "$(dirname "$out")"
-        total=$(count_rows "$subset")
-        chunk=${CHUNK:-500}
-        upto=0
-        while [ "$upto" -lt "$total" ]; do
-            upto=$((upto + chunk)); [ "$upto" -gt "$total" ] && upto=$total
-            # run.py skips rows already written, so each pass only does the new chunk
+        echo
+        echo "==== $name: $job on $(count_rows "$subset") rows with $model ($(stamp))"
+        if [ "$mode" = preview ]; then
+            out=$work/preview/$name.jsonl
+            # A preview always starts clean, so a changed prompt is really tried
+            # and not skipped because an older preview wrote the same row ids.
+            rm -f "$out" "${out%.jsonl}.failures.jsonl"
             python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-                --backend openai_compatible --model "$model" "${image_root[@]}" "${extra[@]}" --workers "$workers" --limit "$upto"
-            checkpoint
-        done
-        echo "$name: $(count_rows "$out") rows in $output, $(count_rows "${out%.jsonl}.failures.jsonl") failures"
-    fi
-done
+                --backend "$backend" --model "$model" "${image_root[@]}" --limit 20 --dry-run
+            python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
+                --backend "$backend" --model "$model" "${image_root[@]}" "${extra[@]}" --limit 20 --workers "$workers"
+            echo "---- first rows of $out"
+            show_rows "$out"
+        else
+            out=$PROC/$output
+            mkdir -p "$(dirname "$out")"
+            total=$(count_rows "$subset")
+            [ -n "$first" ] && [ "$first" -lt "$total" ] && total=$first
+            chunk=${CHUNK:-500}
+            upto=0
+            while [ "$upto" -lt "$total" ]; do
+                upto=$((upto + chunk)); [ "$upto" -gt "$total" ] && upto=$total
+                # run.py skips rows already written, so each pass only does the new chunk
+                python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
+                    --backend "$backend" --model "$model" "${image_root[@]}" "${extra[@]}" --workers "$workers" --limit "$upto"
+                checkpoint
+            done
+            echo "$name: $(count_rows "$out") rows in $output, $(count_rows "${out%.jsonl}.failures.jsonl") failures"
+        fi
+    done
+}
+
+if [ "$mode" = full ]; then
+    run_all "${FIRST_PASS:-60}"
+    checkpoint force
+fi
+run_all ""
 
 [ "$mode" = preview ] && checkpoint force
 

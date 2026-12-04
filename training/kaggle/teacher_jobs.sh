@@ -14,6 +14,12 @@
 # target with TARGET_<run>=N; WORKERS (default 2) is the number of calls in
 # flight and should match OLLAMA_NUM_PARALLEL.
 #
+# A full run goes through its input in chunks of CHUNK rows (default 500) and
+# saves datasets/processed to the Kaggle dataset between chunks, at most once
+# every CHECKPOINT_MINUTES (default 30). A session that dies in the middle of
+# a run therefore loses at most the current chunk. The preview ends with a
+# save too, which also proves the Kaggle credentials early.
+#
 # Advice scenarios with with_image: true have no image attached yet (the
 # pool is not chosen, see teacher/README.md), so run.py counts those as
 # failures without a call; about one in six.
@@ -51,6 +57,15 @@ work=$PROC/teacher
 cache=$work/teacher_cache.sqlite
 mkdir -p "$work/preview" "$work/inputs"
 workers=${WORKERS:-2}
+
+last_save=0
+checkpoint() {
+    # "force" saves regardless of the clock; a failed save must not stop the generation
+    local now; now=$(date +%s)
+    if [ "${1:-}" != force ] && [ $((now - last_save)) -lt $(( ${CHECKPOINT_MINUTES:-30} * 60 )) ]; then return 0; fi
+    echo "---- saving datasets/processed to $DS_DATA ($(stamp))"
+    if bash training/kaggle/push_data.sh; then last_save=$(date +%s); else echo "save failed, continuing"; fi
+}
 
 show_rows() {
     python3 - "$1" <<'EOF'
@@ -93,13 +108,24 @@ for line in "${RUNS[@]}"; do
     else
         out=$PROC/$output
         mkdir -p "$(dirname "$out")"
-        python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
-            --backend openai_compatible --model "$model" "${image_root[@]}" --workers "$workers"
+        total=$(count_rows "$subset")
+        chunk=${CHUNK:-500}
+        upto=0
+        while [ "$upto" -lt "$total" ]; do
+            upto=$((upto + chunk)); [ "$upto" -gt "$total" ] && upto=$total
+            # run.py skips rows already written, so each pass only does the new chunk
+            python3 data_prep/teacher/run.py --job "$job" --in "$subset" --out "$out" --cache "$cache" \
+                --backend openai_compatible --model "$model" "${image_root[@]}" --workers "$workers" --limit "$upto"
+            checkpoint
+        done
         echo "$name: $(count_rows "$out") rows in $output, $(count_rows "${out%.jsonl}.failures.jsonl") failures"
     fi
 done
 
+[ "$mode" = preview ] && checkpoint force
+
 if [ "$mode" = full ]; then
+    checkpoint force
     echo
     echo "==== teacher outputs ($(stamp))"
     for line in "${RUNS[@]}"; do

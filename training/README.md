@@ -54,7 +54,7 @@ with the 8-item cap for both split types, Fashionpedia VQA, size and fit,
 advice scenarios for seeds 1 and 2, the teacher inputs), installs Ollama,
 starts it on the GPU, pulls the three models, runs twenty rows of every
 teacher job and prints them, then the full targets until the session
-deadline, then the second-model check (once its script exists), then
+deadline, then the second-model check, then
 `package.py --drop-leaks` with `training/mix_kaggle.json`, the fixed
 evaluation files, and the image archive. The last cell pushes
 `datasets/processed` without images as a new version of the Kaggle dataset

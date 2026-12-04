@@ -31,9 +31,7 @@ DS_IMAGES=thesis-images
 DS_RUNS=thesis-runs
 DS_RESULTS=thesis-results
 
-# The data_prep scripts the notebooks call, in one place. The hallucination
-# check is the one that is not written yet (26 Nov); the notebook step that
-# needs it stops with a message until it exists under this name.
+# The data_prep scripts the notebooks call, in one place.
 MAKE_TEACHER_INPUTS=$REPO/data_prep/fashionpedia/make_teacher_inputs.py
 PACKAGE=$REPO/data_prep/package.py
 HALLUCINATION_CHECK=$REPO/data_prep/teacher/hallucination_check.py

@@ -82,9 +82,13 @@ STYLE_QUESTION = (
 ADVICE_SYSTEM = (
     "You are writing training dialogues between a customer and a personal stylist for an online "
     "shop. The stylist is friendly and specific: it names garment types, fabrics and colours and "
-    "gives a reason. It asks at most one clarifying question per conversation. It never comments "
-    "on the customer's body beyond what the customer states, never promises fit, and never names "
-    "real brands."
+    "gives a reason, and the advice fits the stated occasion, climate, budget and constraints. "
+    "When it proposes a full outfit it may lay it out as top, bottom, shoes and accessories, or "
+    "as a dress with shoes and accessories. It asks at most one clarifying question per "
+    "conversation. It never comments on the customer's body beyond what the customer states, and "
+    "it does not use the words flatter, flattering, slimming, elongate, lengthen, accentuate, "
+    "hide, camouflage, minimise, show off, your curves, your figure or your proportions. It never "
+    "promises fit and never names real brands."
 )
 # The same persona as the student model's own system turn.
 STYLIST_SYSTEM = (
@@ -97,8 +101,28 @@ STYLIST_SYSTEM = (
 SIZEFIT_SYSTEM = (
     "Rewrite the customer's message and the assistant's answer in natural language without "
     "changing any number, size, or the recommendation. The chart text stays exactly as given. "
-    "Vary the phrasing; the customer may be casual, terse or chatty."
+    "The customer's message keeps every number and size it had and still ends by asking which "
+    "size to take. Vary the phrasing; the customer may be casual, terse or chatty, and can write "
+    "the way people do in reviews: 'I'm usually a 10 or a 12', 'I normally wear a medium', 'tight "
+    "in the shoulders'. The assistant states what the chart says and nothing about the "
+    "customer's body: no remark on how big or small they are, no exclamations."
 )
+
+# Words the stylist and the sizing assistant must not use about the customer.
+# The list comes from reading fashion-style-instruct, where most answers talk
+# this way (datasets/analysis/style_instruct.md), plus the remarks the first
+# preview of the size and fit rewrites produced ("you're significantly bigger
+# than that").
+BODY_TALK = re.compile(
+    r"\b(flatter\w*|slimming|elongat\w*|lengthen\w*|accentuat\w*|camouflag\w*|minimi[sz]e\w*|"
+    r"show off|your curves|your figure|your proportions|"
+    r"you(?:'re|\u2019re| are) (?:(?:significantly|much|way|far|quite|a lot|a bit|too|very|really|so) )*"
+    r"(?:bigger|larger|smaller|tiny|huge|too big|too large|too small))\b", re.I)
+
+
+def body_talk(text):
+    m = BODY_TALK.search(text)
+    return m.group(0) if m else None
 
 
 def row_id(row):
@@ -274,9 +298,11 @@ def advice_dialogue(row):
     for key in ("occasion", "climate", "budget", "dress_code", "owned", "constraint", "voice", "turns"):
         if key not in row:
             raise Bad("not a scenario row", f"missing {key}")
+    # The pool of photos for image-grounded advice was never built, so a
+    # scenario that asks for one is written as a text-only dialogue and marked.
     image = row.get("image")
     if row.get("with_image") and not image:
-        raise Bad("scenario wants an image but none is attached")
+        row = dict(row, with_image=False, image_dropped=True)
     # A turn here is one exchange, customer then stylist, so a 3-turn
     # dialogue is six messages and always ends on the stylist.
     exchanges = int(row["turns"])
@@ -311,6 +337,9 @@ def advice_dialogue(row):
             turns.append({"role": role, "content": expect_text(turn["content"], f"message {i + 1}")})
         if sum(t["content"].count("?") for t in turns if t["role"] == "assistant") > 1:
             raise Bad("stylist asks more than one question")
+        for turn in turns:
+            if turn["role"] == "assistant" and body_talk(turn["content"]):
+                raise Bad("body talk in the stylist's reply", body_talk(turn["content"]))
         if image:
             turns[0]["content"] = "<image>" + turns[0]["content"]
         out = {"messages": [{"role": "system", "content": STYLIST_SYSTEM}] + turns,
@@ -341,6 +370,11 @@ def sizefit_paraphrase(row):
         new = check_numbers.new_tokens(user + "\n" + answer, customer + "\n" + rewritten)
         if new:
             raise Bad("new number or size token", ", ".join(new))
+        dropped = sorted(check_numbers.tokens(statement) - check_numbers.tokens(customer))
+        if dropped:
+            raise Bad("customer rewrite dropped a number or size", ", ".join(dropped))
+        if body_talk(rewritten):
+            raise Bad("remark on the customer's body", body_talk(rewritten))
         # The token check cannot see "take the M" turning into "take the L"
         # when both are on the chart, so the label is checked by itself.
         if correct_size is not None and str(correct_size) not in check_numbers.tokens(rewritten):

@@ -341,3 +341,30 @@ are simply bad advice ("wear the floral dress upside down" for a customer
 who may only use what she owns). No regular expression catches that; the
 human review sample has to measure it.
 
+## 5 Dec 2026, after the first session
+
+The session ran to its time limit at 01:07 UTC. Final counts, all saved to
+`thesis-data` (last save 00:53):
+
+    style, occasion     3,440 / 3,500 train, 197 / 200 val
+    open VQA            5,000 rows from 2,500 images, 300 from 150; no reply rejected
+    size and fit        2,841 / 3,000 train, 289 / 300 val
+
+The jobs ran faster than the first pass suggested (style 2.4 s an image,
+open VQA 4.3 s a call), so the last four hours went to the old advice job,
+whose output is not used. I should have ordered the jobs so that could not
+happen; advice is last now.
+
+Two more changes to `teacher_jobs.sh` from watching it. The advice job
+saves every 200 dialogues, not 500, which had been 70 to 80 minutes
+between saves. And when the time box stops the script it saves once more
+before exiting; last night the rows written after 00:53 went down with the
+session. Tested with a stand-in server that takes 0.4 s a reply and a
+40-second time box: the save runs and nothing is left running. Advice uses
+all 2,000 training and 300 development scenarios.
+
+Next session: compatibility explanations (3,440 left, about five hours),
+then advice with the new prompt. The first 60 advice dialogues of each
+file come early in the session; that is the first time the new prompt
+meets the model.
+

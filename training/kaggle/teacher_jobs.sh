@@ -13,8 +13,9 @@
 # of time loses the least. All runs share one reply cache, so the 20 preview
 # replies are not paid for again, and run.py appends and resumes by itself,
 # so a run cut off by the session cap continues from where it stopped. Input
-# subsets are drawn with a fixed seed, so a rerun sends the same rows; a
-# subset is drawn again only when its input file is newer. Override a
+# subsets are drawn once with a fixed seed, so a rerun sends the same rows.
+# When the time box stops the script, it saves once more before it exits.
+# Override a
 # target with TARGET_<run>=N; WORKERS (default 2) is the number of calls in
 # flight and should match OLLAMA_NUM_PARALLEL.
 #
@@ -42,8 +43,8 @@ RUNS=(
 "sizefit_val    sizefit_paraphrase  sizefit/val.jsonl                       sizefit/val_paraphrased.jsonl                 gemma3:4b   300"
 "compat_train   compat_explanation  compat/disjoint/compat_train.jsonl      compat/disjoint/compat_train_explained.jsonl  gemma3:12b  3500"
 "compat_val     compat_explanation  compat/disjoint/compat_valid.jsonl      compat/disjoint/compat_valid_explained.jsonl  gemma3:12b  250"
-"advice_train   advice_dialogue     advice/scenarios_train.jsonl            advice/dialogues_train.jsonl                  gemma3:12b  1800"
-"advice_val     advice_dialogue     advice/scenarios_val.jsonl              advice/dialogues_val.jsonl                    gemma3:12b  200"
+"advice_train   advice_dialogue     advice/scenarios_train.jsonl            advice/dialogues_train.jsonl                  gemma3:12b  2000"
+"advice_val     advice_dialogue     advice/scenarios_val.jsonl              advice/dialogues_val.jsonl                    gemma3:12b  300"
 )
 
 case "$mode" in
@@ -114,7 +115,7 @@ run_all() {
         override="TARGET_$name"
         target=${!override:-$target}
         subset=$work/inputs/${name}_${target}_shuffled.jsonl
-        [ "$subset" -nt "$inp" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
+        [ -f "$subset" ] || python3 training/kaggle/sample_rows.py "$inp" "$subset" "$target" --seed 0 --shuffle
         image_root=(--image-root "$PROC")
         [ "$job" = sizefit_paraphrase ] && image_root=()
         # A four-exchange dialogue does not fit the default reply length.
@@ -138,7 +139,9 @@ run_all() {
             mkdir -p "$(dirname "$out")"
             total=$(count_rows "$subset")
             [ -n "$first" ] && [ "$first" -lt "$total" ] && total=$first
-            chunk=${CHUNK:-500}
+            # Advice is the slowest job, nine seconds a dialogue; 500 of them
+            # would be eighty minutes between saves.
+            chunk=${CHUNK:-500}; [ "$job" = advice_dialogue ] && chunk=${CHUNK:-200}
             upto=0
             while [ "$upto" -lt "$total" ]; do
                 upto=$((upto + chunk)); [ "$upto" -gt "$total" ] && upto=$total
@@ -153,6 +156,10 @@ run_all() {
 }
 
 if [ "$mode" = full ]; then
+    # timebox.sh ends the script with SIGTERM at the session deadline and
+    # allows two minutes before it kills. That is enough for one last save,
+    # so the rows since the last checkpoint are not lost with the session.
+    trap 'echo "---- stopped by the time box ($(stamp)), saving what is there"; checkpoint force; exit 143' TERM
     run_all "${FIRST_PASS:-60}"
     checkpoint force
 fi

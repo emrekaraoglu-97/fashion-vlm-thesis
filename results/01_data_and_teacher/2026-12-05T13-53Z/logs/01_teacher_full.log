@@ -3928,3 +3928,70 @@ Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2)
 Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-data
 pushed emrekaraoglu00/thesis-data (104M) at 2026-12-05T13:53:09Z
 no /kaggle/tmp/thesis-images.tar yet (package_data.sh writes it); images not pushed
+31 files in /kaggle/tmp/results_out/01_data_and_teacher/2026-12-05T13-53Z (2.1M)
+pushed results/01_data_and_teacher/2026-12-05T13-53Z to emrekaraoglu-97/fashion-vlm-thesis
+style_train: 3440 rows in style/train.jsonl, 0 failures
+
+==== style_val: style_label on 200 rows with gemma3:12b (2026-12-05T13:53:13Z)
+60 input rows, 59 already in /kaggle/working/thesis/datasets/processed/style/val.jsonl, 0 duplicate ids, 1 to do
+done in 0.0 min: 1 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/style/val.jsonl, 0 calls, 1 from cache
+1 failures, written to /kaggle/working/thesis/datasets/processed/style/val.failures.jsonl:
+  1 x style not in the list
+style_val: 197 rows in style/val.jsonl, 1 failures
+
+==== vqa_open_train: vqa_open on 2500 rows with gemma3:12b (2026-12-05T13:53:13Z)
+60 input rows, 60 already in /kaggle/working/thesis/datasets/processed/vqa_open/train.jsonl, 0 duplicate ids, 0 to do
+done in 0.0 min: 0 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/vqa_open/train.jsonl, 0 calls, 0 from cache
+vqa_open_train: 5000 rows in vqa_open/train.jsonl, 0 failures
+
+==== vqa_open_val: vqa_open on 150 rows with gemma3:12b (2026-12-05T13:53:13Z)
+60 input rows, 60 already in /kaggle/working/thesis/datasets/processed/vqa_open/val.jsonl, 0 duplicate ids, 0 to do
+done in 0.0 min: 0 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/vqa_open/val.jsonl, 0 calls, 0 from cache
+vqa_open_val: 300 rows in vqa_open/val.jsonl, 0 failures
+
+==== sizefit_train: sizefit_paraphrase on 3000 rows with gemma3:4b (2026-12-05T13:53:14Z)
+60 input rows, 58 already in /kaggle/working/thesis/datasets/processed/sizefit/train_paraphrased.jsonl, 0 duplicate ids, 2 to do
+done in 0.0 min: 2 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/sizefit/train_paraphrased.jsonl, 0 calls, 2 from cache
+2 failures, written to /kaggle/working/thesis/datasets/processed/sizefit/train_paraphrased.failures.jsonl:
+  2 x customer rewrite dropped a number or size
+sizefit_train: 2841 rows in sizefit/train_paraphrased.jsonl, 2 failures
+
+==== sizefit_val: sizefit_paraphrase on 300 rows with gemma3:4b (2026-12-05T13:53:14Z)
+60 input rows, 59 already in /kaggle/working/thesis/datasets/processed/sizefit/val_paraphrased.jsonl, 0 duplicate ids, 1 to do
+done in 0.0 min: 1 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/sizefit/val_paraphrased.jsonl, 0 calls, 1 from cache
+1 failures, written to /kaggle/working/thesis/datasets/processed/sizefit/val_paraphrased.failures.jsonl:
+  1 x customer rewrite dropped a number or size
+sizefit_val: 289 rows in sizefit/val_paraphrased.jsonl, 1 failures
+
+==== compat_train: compat_explanation on 3500 rows with gemma3:12b (2026-12-05T13:53:14Z)
+60 input rows, 60 already in /kaggle/working/thesis/datasets/processed/compat/disjoint/compat_train_explained.jsonl, 0 duplicate ids, 0 to do
+done in 0.0 min: 0 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/compat/disjoint/compat_train_explained.jsonl, 0 calls, 0 from cache
+compat_train: 500 rows in compat/disjoint/compat_train_explained.jsonl, 0 failures
+
+==== compat_val: compat_explanation on 250 rows with gemma3:12b (2026-12-05T13:53:14Z)
+60 input rows, 60 already in /kaggle/working/thesis/datasets/processed/compat/disjoint/compat_valid_explained.jsonl, 0 duplicate ids, 0 to do
+done in 0.0 min: 0 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/compat/disjoint/compat_valid_explained.jsonl, 0 calls, 0 from cache
+compat_val: 60 rows in compat/disjoint/compat_valid_explained.jsonl, 0 failures
+
+==== advice_train: advice_dialogue on 2000 rows with gemma3:12b (2026-12-05T13:53:14Z)
+60 input rows, 49 already in /kaggle/working/thesis/datasets/processed/advice/dialogues_train.jsonl, 0 duplicate ids, 11 to do
+done in 0.0 min: 11 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/advice/dialogues_train.jsonl, 0 calls, 11 from cache
+11 failures, written to /kaggle/working/thesis/datasets/processed/advice/dialogues_train.failures.jsonl:
+  3 x stylist uses something the customer has not said
+  3 x body talk in the stylist's reply
+  2 x stylist refers to an owned item the customer has not mentioned
+  2 x stylist asks more than one question in a reply
+  1 x wrong number of messages
+advice_train: 49 rows in advice/dialogues_train.jsonl, 11 failures
+
+==== advice_val: advice_dialogue on 300 rows with gemma3:12b (2026-12-05T13:53:14Z)
+60 input rows, 56 already in /kaggle/working/thesis/datasets/processed/advice/dialogues_val.jsonl, 0 duplicate ids, 4 to do
+done in 0.0 min: 4 rows processed, 0 rows written to /kaggle/working/thesis/datasets/processed/advice/dialogues_val.jsonl, 0 calls, 4 from cache
+4 failures, written to /kaggle/working/thesis/datasets/processed/advice/dialogues_val.failures.jsonl:
+  4 x stylist uses something the customer has not said
+advice_val: 56 rows in advice/dialogues_val.jsonl, 4 failures
+---- saving datasets/processed to thesis-data (2026-12-05T13:53:15Z)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-data
+pushed emrekaraoglu00/thesis-data (104M) at 2026-12-05T13:53:33Z
+no /kaggle/tmp/thesis-images.tar yet (package_data.sh writes it); images not pushed

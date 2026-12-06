@@ -1,0 +1,459 @@
+{"id": 0, "prediction": "Yes, the top appears to be a tank top.", "task": "vqa"}
+{"id": 1, "prediction": "Yes, the hem of the dress appears to be mid-length. It is not too short or too long, providing a balanced look that complements the overall design of the dress.", "task": "vqa"}
+{"id": 2, "prediction": "The coat is longer than the dress.", "task": "vqa"}
+{"id": 3, "prediction": "The dress has long sleeves that are cut in a way that they cover the arms completely, providing full coverage and protection from the elements.", "task": "vqa"}
+{"id": 4, "prediction": "The dress in the picture has a fitted bodice and a flowing skirt, creating a classic and elegant silhouette. The long sleeves add a touch of sophistication to the overall look.", "task": "vqa"}
+{"id": 5, "prediction": "Yes, the shorts in the picture appear to be rolled up. The hem of the shorts is visible and has been rolled up slightly, revealing more of the skin underneath.", "task": "vqa"}
+{"id": 6, "prediction": "Yes, the dress in the picture is mini length. It reaches just above the knee and has a short hemline.", "task": "vqa"}
+{"id": 7, "prediction": "Yes, the jacket in the picture has dropped-shoulder sleeves. The sleeves appear to be slightly dropped or relaxed at the shoulders, giving them a more casual and comfortable look.", "task": "vqa"}
+{"id": 8, "prediction": "The hem of the dress falls just above the knee.", "task": "vqa"}
+{"id": 9, "prediction": "Yes, the dress has a flare silhouette. The skirt of the dress is wide and flared at the bottom, giving it a dramatic and flowing appearance.", "task": "vqa"}
+{"id": 10, "prediction": "The dress has an off-the-shoulder neckline.", "task": "vqa"}
+{"id": 11, "prediction": "The dress has a halter neckline, which means it is secured around the neck with straps that go over the head and tie behind the back.", "task": "vqa"}
+{"id": 12, "prediction": "Yes, the jumpsuit has three-quarter sleeves.", "task": "vqa"}
+{"id": 13, "prediction": "Yes, the dress appears to be a long-sleeved, form-fitting dress that could be described as a sweater dress. It has a fitted silhouette and long sleeves, which are typical features of a sweater dress.", "task": "vqa"}
+{"id": 14, "prediction": "Yes, the cape has gathering. The cape appears to be made of a fabric that gathers at the bottom, creating a more structured and defined shape around the model's waist.", "task": "vqa"}
+{"id": 15, "prediction": "The dress shown in the picture is a black, form-fitting dress with a high neckline and long sleeves. The design features intricate, detailed embroidery or embellishments on the upper part of the dress, which adds a touch of elegance and sophistication to the overall look. The dress appears to be suitable for formal or semi-formal occasions.", "task": "vqa"}
+{"id": 16, "prediction": "Yes, the sleeves of the cardigan appear to be short.", "task": "vqa"}
+{"id": 17, "prediction": "The dress has a high waist.", "task": "vqa"}
+{"id": 18, "prediction": "The pants in the picture have a belt with a buckle as their closure mechanism.", "task": "vqa"}
+{"id": 19, "prediction": "The jacket shown in the picture appears to be a leather jacket with a fur-lined collar. The design includes a combination of leather and fur, giving it a stylish and somewhat rugged look. The jacket seems to be part of a fashion show or runway presentation, as indicated by the background and lighting.", "task": "vqa"}
+{"id": 20, "prediction": "The jacket has a high collar.", "task": "vqa"}
+{"id": 21, "prediction": "Yes, the dress appears to have gathering at the waist and around the hips, which adds volume and movement to the garment.", "task": "vqa"}
+{"id": 22, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 23, "prediction": "The fabric of the dress appears to be plain black with a thin, horizontal stripe running down the center of the dress. The stripe is green and white in color.", "task": "vqa"}
+{"id": 24, "prediction": "The waistline of the dress is positioned just above the natural waist, creating a flattering silhouette.", "task": "vqa"}
+{"id": 25, "prediction": "Yes, the jacket is single-breasted.", "task": "vqa"}
+{"id": 26, "prediction": "The dress has a straight silhouette, which means it fits closely to the body and has no pronounced curves or bends.", "task": "vqa"}
+{"id": 27, "prediction": "No, the pants in the picture are not floral. They appear to be plain black with a high waist and wide legs.", "task": "vqa"}
+{"id": 28, "prediction": "Yes, there is a red awning with a white letter \"A\" on it at the top of the image.", "task": "vqa"}
+{"id": 29, "prediction": "The pants in the image have a straight silhouette, which means they fit closely to the body and taper slightly at the bottom.", "task": "vqa"}
+{"id": 30, "prediction": "Yes, the top appears to be a classic t-shirt.", "task": "vqa"}
+{"id": 31, "prediction": "The shorts in the picture appear to be cut off at the knee, which is a common style for shorts that are worn with knee-high socks and boots. This style is often referred to as \"knee-length\" or \"knee-high\" shorts. The fit of these shorts seems to be tailored to complement the overall outfit, which includes knee-high socks and boots.", "task": "vqa"}
+{"id": 32, "prediction": "Yes, the shorts appear to have a fly opening.", "task": "vqa"}
+{"id": 33, "prediction": "The dress in the picture does not appear to have any visible gems or jewelry. It features a floral pattern with dark and light colors, but there are no noticeable gemstones or accessories attached to the dress.", "task": "vqa"}
+{"id": 34, "prediction": "The jacket in the picture has two front pockets on the chest area.", "task": "vqa"}
+{"id": 35, "prediction": "The dress has a strapless neckline.", "task": "vqa"}
+{"id": 36, "prediction": "The dress shown in the picture is a sleeveless, knee-length white dress with a high neckline and a fitted bodice. The dress features a subtle chain detail around the neckline and appears to be made of a lightweight fabric.", "task": "vqa"}
+{"id": 37, "prediction": "The fabric of the shirt appears to be plain, without any visible patterns or designs. It looks like a solid color, likely a shade of blue or navy.", "task": "vqa"}
+{"id": 38, "prediction": "The dress appears to be a sleeveless, knee-length dress with a high slit on one side. The high slit allows for easy access to the leg, which is common in many types of dresses. The dress likely fastens at the front, possibly with buttons or a zipper, but the image does not provide a clear view of the front closure mechanism.", "task": "vqa"}
+{"id": 39, "prediction": "The dress in the picture has a loose and relaxed fit, with a slightly oversized silhouette. The fabric appears to be soft and comfortable, suitable for casual or semi-casual wear. The dress features horizontal stripes in various colors, adding a playful and vibrant touch to its overall look. The hemline is slightly above the knee, giving it a modest yet stylish appearance.", "task": "vqa"}
+{"id": 40, "prediction": "The dress in the picture appears to be knee-length.", "task": "vqa"}
+{"id": 41, "prediction": "The dress shown in the picture is a sleeveless, knee-length dress with a fitted bodice and a flared skirt. The fabric appears to be made of a lightweight, possibly cotton or rayon blend, with a pattern that includes various geometric shapes and colors. The dress has a fitted waist and a slightly gathered skirt, giving it a flattering silhouette. The hemline is slightly above the knee, and the overall style suggests a casual yet stylish look suitable for daytime events or social gatherings.", "task": "vqa"}
+{"id": 42, "prediction": "The cardigan appears to be fastened with buttons or a zipper. The buttons are visible on the front of the cardigan, and they seem to be evenly spaced along the length of the cardigan.", "task": "vqa"}
+{"id": 43, "prediction": "The dress has a long, flowing silhouette that reaches the ground. The skirt is wide and full, creating a dramatic effect as it moves with the woman's steps. The bodice is fitted, accentuating her figure, and the overall design gives a sense of elegance and grace.", "task": "vqa"}
+{"id": 44, "prediction": "The outfit has a high neck.", "task": "vqa"}
+{"id": 45, "prediction": "The top appears to be fitted, especially around the waist area. The material seems to hug the body closely, which is typical for a crop top designed to accentuate the figure.", "task": "vqa"}
+{"id": 46, "prediction": "The shirt has a button-down collar.", "task": "vqa"}
+{"id": 47, "prediction": "The person in the picture is wearing a black, short-sleeved jacket with a fur collar. The jacket appears to be made of a thick, possibly woolen material and has a high collar that adds a touch of elegance and warmth to the outfit.", "task": "vqa"}
+{"id": 48, "prediction": "The dress in the picture is not single-breasted. It appears to be a fitted, knee-length dress with a sheer bodice and a solid skirt.", "task": "vqa"}
+{"id": 49, "prediction": "The top has a red and black graphic design on it, featuring a face with a mustache and a beard.", "task": "vqa"}
+{"id": 50, "prediction": "Yes, the outfit has a round neck.", "task": "vqa"}
+{"id": 51, "prediction": "No, the sleeves of the dress in the picture are short.", "task": "vqa"}
+{"id": 52, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 53, "prediction": "Yes, the top has an oval neck.", "task": "vqa"}
+{"id": 54, "prediction": "The woman is wearing blue jeans.", "task": "vqa"}
+{"id": 55, "prediction": "No, the sleeves of the dress are not dropped-shoulder sleeves. The image shows a long-sleeved dress with a high slit on one side.", "task": "vqa"}
+{"id": 56, "prediction": "The pants in the image appear to be fitted, with a high waist and a slim fit that hugs the legs. The material looks stretchy, which contributes to the snug fit.", "task": "vqa"}
+{"id": 57, "prediction": "The pants in the image appear to be black skinny jeans. They have a fitted, slim fit that is characteristic of skinny jeans.", "task": "vqa"}
+{"id": 58, "prediction": "The shorts in the picture have a high waistline, which is not typical for regular shorts. They appear to be designed with a more fitted or cinched waist, which is often seen in fashion shows and runway looks.", "task": "vqa"}
+{"id": 59, "prediction": "No, the cardigan in the picture is not asymmetrical. It appears to be a long-sleeved, loose-fitting cardigan with a hood. The design seems to be symmetrical, with the front and back parts matching each other.", "task": "vqa"}
+{"id": 60, "prediction": "Yes, the jacket in the picture has an oversized lapel. The design features a prominent, wide collar that extends beyond the normal lapel length, giving it a more dramatic and statement-like appearance.", "task": "vqa"}
+{"id": 61, "prediction": "The dress in the picture has a backless design, which means it does not have a back closure or a back panel. This style is often referred to as a \"backless dress\" or \"open-back dress.\"", "task": "vqa"}
+{"id": 62, "prediction": "The shirt in the picture has a solid color with no visible patterns or designs. It appears to be a plain, solid-colored shirt.", "task": "vqa"}
+{"id": 63, "prediction": "The shirt has short sleeves.", "task": "vqa"}
+{"id": 64, "prediction": "The skirt in the image appears to be a high-waisted, black leather mini skirt that is likely fastened with a zipper or a button at the back. The zipper is typically located on the side seam of the skirt, which allows for easy access and adjustment.", "task": "vqa"}
+{"id": 65, "prediction": "The dress in the picture has a simple, sleek design with a high neckline and short sleeves. The fabric appears to be smooth and possibly made of a matte material, giving it a modern and minimalist look. There are no visible patterns or prints on the dress itself; it is primarily black with a subtle sheen.", "task": "vqa"}
+{"id": 66, "prediction": "Yes, the pockets on the jacket appear to be welt pockets. Welt pockets are typically sewn into the fabric and have a visible seam that runs along the edge of the pocket. In this image, you can see the seam running horizontally across the jacket, which is characteristic of welt pockets.", "task": "vqa"}
+{"id": 67, "prediction": "Yes, the sleeves of the jacket appear to be short.", "task": "vqa"}
+{"id": 68, "prediction": "Yes, the dress in the picture has a loose fit.", "task": "vqa"}
+{"id": 69, "prediction": "No, the dress is not described as a halter dress. The description mentions that it has an \"off-the-shoulder\" design, which means it does not have a halter neck.", "task": "vqa"}
+{"id": 70, "prediction": "The waistline of the dress appears to be slightly cinched, creating a subtle hourglass shape. This is a common design element in many evening gowns to accentuate the figure and add a touch of elegance.", "task": "vqa"}
+{"id": 71, "prediction": "The waistline of the shirt is positioned just above the natural waist, creating a subtle, fitted look that accentuates the wearer's figure.", "task": "vqa"}
+{"id": 72, "prediction": "The dress in the picture appears to be a long dress, reaching down to the floor.", "task": "vqa"}
+{"id": 73, "prediction": "The jacket has short sleeves.", "task": "vqa"}
+{"id": 74, "prediction": "The top has a high neck, which is also known as a turtleneck or mock neck.", "task": "vqa"}
+{"id": 75, "prediction": "The skirt has a floral pattern.", "task": "vqa"}
+{"id": 76, "prediction": "The dress in the picture is a sleeveless, knee-length dress with a fitted bodice and a flared skirt. It appears to be a single-breasted dress, as indicated by the visible button on the front.", "task": "vqa"}
+{"id": 77, "prediction": "The dress in the picture shows a backless design with a cut-out detail on the side, which adds a stylish and modern touch to the outfit. The black color of the dress contrasts well with the vibrant yellow and blue background, making it stand out prominently.", "task": "vqa"}
+{"id": 78, "prediction": "The top has a fitted waist.", "task": "vqa"}
+{"id": 79, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 80, "prediction": "The dress features short sleeves and a V-neckline, which adds a touch of elegance and sophistication to its design.", "task": "vqa"}
+{"id": 81, "prediction": "Yes, the dress appears to be a sheath dress. A sheath dress is characterized by its fitted bodice and skirt that extends straight down without any pleats or flounces, creating a smooth, uninterrupted line from the waist to the hem. The dress in the image fits closely to the body and has a straight skirt, which are typical features of a sheath dress.", "task": "vqa"}
+{"id": 82, "prediction": "The vest in the picture is not fully zipped up. It appears to be partially unzipped, revealing some of the shirt underneath.", "task": "vqa"}
+{"id": 83, "prediction": "The dress has an off-the-shoulder neckline.", "task": "vqa"}
+{"id": 84, "prediction": "The dress has a long, flowing silhouette with bell sleeves and a fitted waist. The skirt is also long, creating a full and elegant look.", "task": "vqa"}
+{"id": 85, "prediction": "I don't know if the shorts are cut asymmetrically. It is not clear from the image.", "task": "vqa"}
+{"id": 86, "prediction": "The top in the picture appears to be a sleeveless, knitted or crocheted tank top. It has a light, airy texture and is made from a white or light-colored fabric. The design features intricate patterns that give it a delicate and stylish look.", "task": "vqa"}
+{"id": 87, "prediction": "Yes, the skirt in the image appears to be an A-line cut. This type of skirt has a flared shape that tapers slightly from the waist down, creating a smooth, flowing silhouette.", "task": "vqa"}
+{"id": 88, "prediction": "The waistline of the top appears to be slightly high, which is common in many fashion styles and can be both flattering and stylish depending on the overall design of the outfit. The high waistline can help to define the silhouette and create a more structured look.", "task": "vqa"}
+{"id": 89, "prediction": "The dress in the picture is a sleeveless, v-neck, black, velvet mini dress. It features an asymmetrical hemline, which adds a modern and stylish touch to the overall design. The dress appears to be part of a fashion show, as indicated by the runway setting and the presence of a backdrop with the text \"blus\" and \"Western Canada Fashion Week.\"", "task": "vqa"}
+{"id": 90, "prediction": "The dress has a deep V-neckline.", "task": "vqa"}
+{"id": 91, "prediction": "The dress has long sleeves.", "task": "vqa"}
+{"id": 92, "prediction": "There is no existence of a normal waist in the image description, so this instruction is misleading.", "task": "vqa"}
+{"id": 93, "prediction": "The hem of the top appears to be slightly above hip length, ending just below the waist.", "task": "vqa"}
+{"id": 94, "prediction": "The dress in the picture is a strapless, form-fitting mini dress with a sequined or metallic texture. It features a fitted bodice and a slightly flared skirt, giving it a sleek and elegant look. The dress is short, reaching just above the knee, which adds to its stylish and modern appearance.", "task": "vqa"}
+{"id": 95, "prediction": "The hem of the dress falls just above the model's knees.", "task": "vqa"}
+{"id": 96, "prediction": "No, the dress in the picture does not have elbow-length sleeves. It has short sleeves that reach just above the elbows.", "task": "vqa"}
+{"id": 97, "prediction": "The skirt in the image is a form-fitting, mermaid-style dress with a high slit on one side. The high slit adds a dramatic and elegant touch to the overall look.", "task": "vqa"}
+{"id": 98, "prediction": "The top in the picture has cut-out details, which are made of a non-fabric material such as leather or a similar synthetic material.", "task": "vqa"}
+{"id": 99, "prediction": "No, the skirt does not appear to be made of plastic. It looks like a traditional fabric skirt with a colorful pattern.", "task": "vqa"}
+{"id": 100, "prediction": "The top appears to be fitted, with a high neckline and thin straps that accentuate the shoulders. The fit is likely to be close to the body, providing a flattering silhouette.", "task": "vqa"}
+{"id": 101, "prediction": "The hem of the dress falls just above the ankles.", "task": "vqa"}
+{"id": 102, "prediction": "The coat has a checkered pattern.", "task": "vqa"}
+{"id": 103, "prediction": "The dress in the picture is not zip-up. It appears to be a sleeveless, knee-length dress with a blue and white polka dot pattern. The design does not have any visible zipper or button closure on the front.", "task": "vqa"}
+{"id": 104, "prediction": "The pants in the image appear to be fitted, with a slim and tight fit that accentuates the wearer's legs. The design includes a unique pattern that resembles bones, adding an edgy and stylish element to the outfit. The pants seem to be made of a stretchy material, which helps to maintain the fit and shape.", "task": "vqa"}
+{"id": 105, "prediction": "The pants in the picture do not appear to have a cartoon print. They seem to be designed with a more skeletal or bone-like pattern, which is often associated with a punk or gothic aesthetic.", "task": "vqa"}
+{"id": 106, "prediction": "No, the dress does not have a v-neck. It is a sleeveless dress with a high neckline.", "task": "vqa"}
+{"id": 107, "prediction": "No, the jacket in the picture is not a track jacket. It appears to be a formal or business suit jacket.", "task": "vqa"}
+{"id": 108, "prediction": "No, the dress does not have a fair isle pattern. The dress appears to be a solid blue color with a geometric design, but it does not feature the fair isle pattern commonly seen in knitted garments.", "task": "vqa"}
+{"id": 109, "prediction": "The jacket has a zipper pocket on the left side.", "task": "vqa"}
+{"id": 110, "prediction": "The top has puffed sleeves and a red color with a white heart design on the front.", "task": "vqa"}
+{"id": 111, "prediction": "The style of the top in the picture appears to be a loose-fitting, long-sleeved blouse with a red color and a unique design element. The top features a prominent pocket on the front, which adds a distinctive touch to its overall look. The sleeves are puffed, giving it a casual yet stylish appearance. This type of top could be described as a casual or semi-casual blouse, suitable for everyday wear or light social occasions.", "task": "vqa"}
+{"id": 112, "prediction": "Yes, the pants in the picture appear to have gathering at the waist. This is a common feature in many types of pants, especially those made from stretchy materials like denim or cotton. The gathering helps to cinch the waist and create a more fitted look.", "task": "vqa"}
+{"id": 113, "prediction": "The fit of the top appears to be tight, as it is described as having a \"tight fit.\"", "task": "vqa"}
+{"id": 114, "prediction": "The pants in the picture are knee-length.", "task": "vqa"}
+{"id": 115, "prediction": "Yes, the jacket in the picture has wrist-length sleeves.", "task": "vqa"}
+{"id": 116, "prediction": "The dress has a round neckline.", "task": "vqa"}
+{"id": 117, "prediction": "The dress in the picture appears to be solid black with no visible patterns or designs. It has a simple, elegant look.", "task": "vqa"}
+{"id": 118, "prediction": "No, the coat in the picture does not have short sleeves. It appears to be a long coat with a high collar and a fitted silhouette.", "task": "vqa"}
+{"id": 119, "prediction": "The shirt appears to be loose-fitting, as it allows for some movement and does not constrict the wearer's body in any significant way.", "task": "vqa"}
+{"id": 120, "prediction": "The sleeves of the shirt are short, ending just above the elbows.", "task": "vqa"}
+{"id": 121, "prediction": "The top in the picture appears to be a short-sleeved t-shirt. It reaches just above the waist and has a casual, relaxed fit.", "task": "vqa"}
+{"id": 122, "prediction": "Yes, the pockets on the dress appear to be curved.", "task": "vqa"}
+{"id": 123, "prediction": "The person in the picture is wearing a black t-shirt that appears to be loose-fitting, allowing for some movement and comfort. The sleeves are long enough to cover the arms completely, but not so long as to restrict movement. The shirt seems to fit well around the torso and shoulders, providing a comfortable fit overall.", "task": "vqa"}
+{"id": 124, "prediction": "The dress in the picture is long, reaching down to the ankles. It appears to be a floor-length dress with a sheer overlay and lace details.", "task": "vqa"}
+{"id": 125, "prediction": "The pants in the picture are knee-length.", "task": "vqa"}
+{"id": 126, "prediction": "Yes, the dress appears to be a bodycon dress. It fits closely to the body and hugs the curves of the wearer's figure.", "task": "vqa"}
+{"id": 127, "prediction": "The pattern on the shirt appears to be a plaid design, featuring a combination of light and dark colors.", "task": "vqa"}
+{"id": 128, "prediction": "The dress in the picture does not have any visible gems or decorations. It appears to be a simple, elegant design with a high neckline and a fitted silhouette.", "task": "vqa"}
+{"id": 129, "prediction": "The dress is not plain; it features a unique and intricate design with a combination of black and beige colors. The black section of the dress has a cut-out pattern, which adds a modern and artistic touch to the overall look.", "task": "vqa"}
+{"id": 130, "prediction": "The dress in the picture appears to be a form-fitting, one-shoulder dress with a halter neckline. It has a light, possibly beige or nude color and is accentuated by a black belt around the waist. The style suggests it could be from a high-fashion runway show, given its elegant and sophisticated design.", "task": "vqa"}
+{"id": 131, "prediction": "The dress features intricate lace detailing, which adds texture and visual interest to the garment. The lace appears to be embroidered with small, delicate patterns that enhance the overall elegance of the dress. Additionally, the dress has a fitted bodice and a flowing skirt, creating a dramatic silhouette. The use of lace also suggests a luxurious and sophisticated design, making the dress suitable for formal events or high-profile occasions.", "task": "vqa"}
+{"id": 132, "prediction": "The pants appear to have a zipper closure on the side.", "task": "vqa"}
+{"id": 133, "prediction": "Yes, the jacket appears to be zip-up.", "task": "vqa"}
+{"id": 134, "prediction": "No, the coat does not have a normal waist. It appears to be a loose-fitting coat with a wide, flowing silhouette that extends down to the ankles.", "task": "vqa"}
+{"id": 135, "prediction": "The person in the picture is wearing a white lace top with short sleeves and blue jeans.", "task": "vqa"}
+{"id": 136, "prediction": "The skirt in the picture is not single-breasted. It appears to be a sleeveless dress with a fitted bodice and a flowing skirt.", "task": "vqa"}
+{"id": 137, "prediction": "Yes, the pants in the picture are plain.", "task": "vqa"}
+{"id": 138, "prediction": "The jacket in the picture has a high collar, which is also known as a stand-up collar or a high neck. This type of collar is often associated with classic and formal styles of clothing.", "task": "vqa"}
+{"id": 139, "prediction": "The fabric of the pants appears to be plain and solid-colored, without any visible patterns or designs. The pants are dark blue in color.", "task": "vqa"}
+{"id": 140, "prediction": "Yes, the pants in the picture appear to be mid-length. They reach just above the knee and have a flared hem.", "task": "vqa"}
+{"id": 141, "prediction": "The top has long sleeves.", "task": "vqa"}
+{"id": 142, "prediction": "There is no existence of a wrap opening in the image description, so this instruction is misleading as it asks about an attribute that doesn't exist.", "task": "vqa"}
+{"id": 143, "prediction": "The dress has an asymmetrical silhouette, with the front part being longer and flowing down to the floor, while the back part is shorter and more fitted. This creates a dramatic and modern look.", "task": "vqa"}
+{"id": 144, "prediction": "The pattern on the top appears to be a mix of abstract shapes and colors, including shades of pink, yellow, blue, and green. The design seems to be somewhat chaotic and artistic, giving it a modern and stylish look.", "task": "vqa"}
+{"id": 145, "prediction": "Yes, the pants in the picture are plain and do not have any patterns or designs on them.", "task": "vqa"}
+{"id": 146, "prediction": "The skirt in the picture has a front slit, which is also known as a \"front zipper\" or \"front slit.\" This design allows for ease of movement and can add a modern touch to the outfit.", "task": "vqa"}
+{"id": 147, "prediction": "The pants in the picture have a belt with a buckle as the closure mechanism.", "task": "vqa"}
+{"id": 148, "prediction": "Yes, the pants appear to have a fly opening.", "task": "vqa"}
+{"id": 149, "prediction": "The hem of the dress falls just above the model's knees.", "task": "vqa"}
+{"id": 150, "prediction": "No, the hem of the dress is not floor-length. It appears to be slightly above the knee, as indicated by the visible leg of the model.", "task": "vqa"}
+{"id": 151, "prediction": "The coat in the picture has long sleeves.", "task": "vqa"}
+{"id": 152, "prediction": "Yes, the outfit has a shirt collar. The model is wearing a white shirt with a collar, which is part of the ensemble.", "task": "vqa"}
+{"id": 153, "prediction": "Yes, the dress in the picture appears to be a wrap dress. It features a flowing, draped design that can be wrapped around the body, creating a unique and elegant look. The dress also has a belt that adds structure and definition to the silhouette.", "task": "vqa"}
+{"id": 154, "prediction": "Yes, the shirt in the picture is cut asymmetrically. The left side of the shirt is longer than the right side, creating an asymmetrical design.", "task": "vqa"}
+{"id": 155, "prediction": "The shirt in the picture is white and appears to be plain, without any visible patterns or designs.", "task": "vqa"}
+{"id": 156, "prediction": "Yes, the pants appear to have a washed finish, giving them a slightly faded and worn look.", "task": "vqa"}
+{"id": 157, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 158, "prediction": "No, the coat does not have a checked pattern. It appears to be a solid color, likely white or light beige.", "task": "vqa"}
+{"id": 159, "prediction": "The coat has long sleeves.", "task": "vqa"}
+{"id": 160, "prediction": "Yes, the top appears to be plain.", "task": "vqa"}
+{"id": 161, "prediction": "Yes, the hem of the shorts is below the knee length.", "task": "vqa"}
+{"id": 162, "prediction": "The vest in the picture has a buttoned front, which means it can be fastened with buttons.", "task": "vqa"}
+{"id": 163, "prediction": "The dress has a round neckline.", "task": "vqa"}
+{"id": 164, "prediction": "The skirt has a zipper closure on the side.", "task": "vqa"}
+{"id": 165, "prediction": "The top in the picture is not checked. It appears to be a solid color with a pattern, but it does not have a checkered or grid-like design.", "task": "vqa"}
+{"id": 166, "prediction": "The dress in the picture is sleeveless and has a knee-length hem. It appears to be made of a lightweight, possibly sheer fabric, which gives it a delicate and elegant look. The dress fits closely to the body, accentuating the wearer's figure.", "task": "vqa"}
+{"id": 167, "prediction": "The dress in the picture appears to be sleeveless and has a simple, elegant design. The pattern on the dress is not clearly visible from this angle, but it seems to be a solid color or a subtle, possibly floral or geometric pattern that is not too distracting.", "task": "vqa"}
+{"id": 168, "prediction": "The dress has a halter neckline, which means it features thin straps that go around the neck and shoulders.", "task": "vqa"}
+{"id": 169, "prediction": "Yes, the top is collarless.", "task": "vqa"}
+{"id": 170, "prediction": "The pants in the picture have a high-waisted design, which means they sit above the natural waistline and cover a significant portion of the legs. The high-waist style can provide a more fitted look and may also be more comfortable for some individuals.", "task": "vqa"}
+{"id": 171, "prediction": "Yes, the top appears to be cut asymmetrically. The left side of the top is longer and more extended compared to the right side, creating an asymmetrical design.", "task": "vqa"}
+{"id": 172, "prediction": "The hem of the shirt falls just above the knee, creating a high-low silhouette that adds a dramatic touch to the outfit.", "task": "vqa"}
+{"id": 173, "prediction": "The sweater appears to be loose-fitting, allowing for some movement and flexibility.", "task": "vqa"}
+{"id": 174, "prediction": "The top has short sleeves with a lace trim at the edges.", "task": "vqa"}
+{"id": 175, "prediction": "Yes, the hem of the shorts in the picture is mini length.", "task": "vqa"}
+{"id": 176, "prediction": "The dress in the picture has a gradient color pattern, transitioning from a darker blue at the top to a lighter blue towards the bottom. The design also features a zipper detail on the back.", "task": "vqa"}
+{"id": 177, "prediction": "The dress has a one-shoulder silhouette, which means it is designed with only one shoulder strap and no straps on the other side. This creates a more elegant and sophisticated look.", "task": "vqa"}
+{"id": 178, "prediction": "Yes, the top appears to have a loose fit. The long sleeves and the overall silhouette suggest that it is not fitted or tight around the body.", "task": "vqa"}
+{"id": 179, "prediction": "Yes, the dress has a boat neck.", "task": "vqa"}
+{"id": 180, "prediction": "No, the sleeves of the dress are not wrist-length. The dress has short sleeves that end just above the elbows.", "task": "vqa"}
+{"id": 181, "prediction": "The pants in the picture appear to be solid blue with no visible patterns or designs. They are simple and straightforward in their appearance.", "task": "vqa"}
+{"id": 182, "prediction": "The pants in the picture are wide-legged trousers, also known as \"flare pants\" or \"baggy pants.\" They have a loose, flowing fit that flares out at the bottom, giving them a distinctive and casual look.", "task": "vqa"}
+{"id": 183, "prediction": "The woman in the picture is wearing red leggings.", "task": "vqa"}
+{"id": 184, "prediction": "The coat in the picture appears to be mid-length, reaching just above the knees. It has a classic design with buttons down the front and a slightly tailored fit.", "task": "vqa"}
+{"id": 185, "prediction": "The collar of the outfit appears to be a high, structured collar that is part of the maroon leather jacket. The collar is likely made of the same material as the jacket and adds a defined shape to the upper part of the outfit.", "task": "vqa"}
+{"id": 186, "prediction": "Yes, the shirt appears to be plain and without any patterns.", "task": "vqa"}
+{"id": 187, "prediction": "Yes, the top has a surplice neckline.", "task": "vqa"}
+{"id": 188, "prediction": "The image does not provide enough detail to determine if the waistline of the top is normal or not. The focus is on the upper part of the body, and there isn't a clear view of the waist area.", "task": "vqa"}
+{"id": 189, "prediction": "Yes, the pants in the picture appear to have a fly opening.", "task": "vqa"}
+{"id": 190, "prediction": "The vest in the picture appears to be short, reaching just above the waistline. It has a halter neck design and is worn over a leopard print dress.", "task": "vqa"}
+{"id": 191, "prediction": "No, the coat does not appear to have fraying. It looks like it is well-fitted and neatly made.", "task": "vqa"}
+{"id": 192, "prediction": "The dress appears to be slightly oversized, with a loose fit that falls just above the knee. The long sleeves and the overall silhouette give it a more relaxed and casual look.", "task": "vqa"}
+{"id": 193, "prediction": "The top appears to be fitted, with a high neckline and long sleeves. The material looks lightweight and flowy, suitable for dance or performance attire.", "task": "vqa"}
+{"id": 194, "prediction": "The fabric of the top appears to be patterned with a geometric design, featuring a combination of straight lines and possibly some curved elements. The pattern seems to be subtle and not overly complex, creating a modern and stylish look for the garment.", "task": "vqa"}
+{"id": 195, "prediction": "The top appears to be fitted, with a deep V-neckline that accentuates the neckline and shoulders. The material looks to be a sparkly, possibly sequined or metallic fabric, which adds a touch of glamour and movement to the outfit.", "task": "vqa"}
+{"id": 196, "prediction": "Yes, the dress appears to be a halter dress. The neckline is low and the straps are thin, which are characteristic features of a halter dress.", "task": "vqa"}
+{"id": 197, "prediction": "The pants in the image appear to be tight-fitting. The model's legs are visible, and the fabric seems to hug her body closely, indicating a snug fit.", "task": "vqa"}
+{"id": 198, "prediction": "The dress appears to have a fitted waist, which is typical for many modern fashion styles. The fit suggests that it might be designed to accentuate the wearer's figure.", "task": "vqa"}
+{"id": 199, "prediction": "No, the dress in the picture has short sleeves.", "task": "vqa"}
+{"id": 200, "prediction": "The top appears to be fitted, as it accentuates the wearer's figure and fits closely to the body.", "task": "vqa"}
+{"id": 201, "prediction": "The dress appears to be knee-length, as it reaches just above the knees.", "task": "vqa"}
+{"id": 202, "prediction": "The jacket has large pockets on the front, which are likely designed for carrying small items or accessories. These pockets can be easily accessed and provide a convenient storage option while wearing the jacket.", "task": "vqa"}
+{"id": 203, "prediction": "The image shows a model wearing a black and white dress with a belt. The dress does not appear to have any visible prints on it.", "task": "vqa"}
+{"id": 204, "prediction": "The top appears to be a sleeveless, short-sleeved top that reaches just above the waist.", "task": "vqa"}
+{"id": 205, "prediction": "The dress in the picture is not circular in cut. It appears to be a form-fitting, sleeveless dress with a flared skirt that extends slightly above the knee. The dress has a lace-up front and a fitted bodice, which gives it a more structured and tailored look rather than a circular shape.", "task": "vqa"}
+{"id": 206, "prediction": "The dress has a patterned fabric with a combination of solid and textured elements. The main body of the dress appears to be made of a solid black material, while the hemline features a fringed or ruffled texture. This creates a contrast between the smooth, solid fabric and the more intricate, layered look at the bottom of the dress.", "task": "vqa"}
+{"id": 207, "prediction": "The dress has a black and white striped pattern.", "task": "vqa"}
+{"id": 208, "prediction": "The jacket in the picture has several finishing details:\n\n1. **Cuffed Sleeves**: The sleeves of the jacket are cuffed, which adds a stylish and modern touch to the garment.\n2. **Denim Material**: The jacket is made of denim fabric, giving it a classic and rugged look.\n3. **Collar**: The jacket features a collar, which adds structure and definition to the neckline.\n4. **Buttons**: There are buttons on the front of the jacket, likely for closure.\n\nThese details contribute to the overall design and aesthetic of the jacket.", "task": "vqa"}
+{"id": 209, "prediction": "The dress has a fitted silhouette, which means it is designed to hug the body closely and accentuate the wearer's figure.", "task": "vqa"}
+{"id": 210, "prediction": "The dress in the image showcases several fabric treatments and details:\n\n1. **Sequins**: The bodice of the dress is adorned with sequins, which add a shimmering effect to the outfit.\n2. **Layered Skirt**: The skirt of the dress is layered, creating a voluminous and flowing appearance.\n3. **Color Gradient**: The dress features a gradient color from a lighter shade at the top to a darker shade at the bottom, adding depth and visual interest.\n4. **High Neckline**: The dress has a high neckline, which adds elegance and sophistication to the overall look.\n\nThese elements combine to create a", "task": "vqa"}
+{"id": 211, "prediction": "No, the waistline of the shorts is not low. The shorts appear to have a high waist, which is typical for high-waisted shorts that sit above the natural waistline.", "task": "vqa"}
+{"id": 212, "prediction": "No, the top is not above-the-hip length. It appears to be a sleeveless tank top that reaches just below the bust area.", "task": "vqa"}
+{"id": 213, "prediction": "No, the dress is not a bodycon dress. It appears to be a sleeveless, knee-length dress with a fitted bodice and a flared skirt. The dress has a unique design with ruffles or layered fabric that adds volume and texture to the skirt.", "task": "vqa"}
+{"id": 214, "prediction": "Yes, the dress has a high waist.", "task": "vqa"}
+{"id": 215, "prediction": "The dress in the picture appears to be a sleeveless, knee-length dress with a fitted bodice and a flared skirt. It is made of a dark blue fabric and has a high neckline. The dress is accessorized with a fur collar around the neck and a bracelet on the wrist. There is no visible button or zipper closure in the image provided.", "task": "vqa"}
+{"id": 216, "prediction": "Yes, the dress in the picture is described as a sweater dress. It appears to be a long, black dress that is made of a textured fabric and has a high neckline. The dress is paired with a bright blue coat, creating a striking contrast between the two colors.", "task": "vqa"}
+{"id": 217, "prediction": "The dress in the picture appears to be knee-length.", "task": "vqa"}
+{"id": 218, "prediction": "The pants in the image have a unique design with a combination of blue and white patterns, giving them a modern and stylish appearance. The pants also feature a high waist and a loose fit, which adds to their contemporary look. Additionally, the pants appear to be made from a lightweight fabric, suitable for a fashion show setting.", "task": "vqa"}
+{"id": 219, "prediction": "The pants have a patchwork design, featuring a combination of different colored patches sewn together.", "task": "vqa"}
+{"id": 220, "prediction": "The hem of the jacket falls just above the model's waist, creating a sleek and modern look.", "task": "vqa"}
+{"id": 221, "prediction": "The hem of the dress falls just above the woman's ankles, creating a sleek and elegant look.", "task": "vqa"}
+{"id": 222, "prediction": "The dress in the picture is fastened with a zipper down the back.", "task": "vqa"}
+{"id": 223, "prediction": "The dress has short sleeves.", "task": "vqa"}
+{"id": 224, "prediction": "The dress has a fitted waist.", "task": "vqa"}
+{"id": 225, "prediction": "The dress has a one-shoulder silhouette, which means it is designed with only one shoulder strap and no sleeves. This style is often referred to as a \"one-shoulder dress\" or \"shoulderless dress.\"", "task": "vqa"}
+{"id": 226, "prediction": "No, the top in the picture is cropped, revealing part of the midriff.", "task": "vqa"}
+{"id": 227, "prediction": "There is no existence of a high waist in the image description, so this instruction is misleading as it asks about a feature that does not exist in the image.", "task": "vqa"}
+{"id": 228, "prediction": "The dress has a halter neckline, which is a type of neckline that is tied or wrapped around the neck and shoulders.", "task": "vqa"}
+{"id": 229, "prediction": "The pants appear to be closed with a button and zipper.", "task": "vqa"}
+{"id": 230, "prediction": "No, the top does not appear to have crocodile leather on it. The top seems to be made of a smooth, possibly silk-like material.", "task": "vqa"}
+{"id": 231, "prediction": "The dress in the picture appears to be sleeveless and has a fitted silhouette, which means it likely has a slim waist. However, without seeing the full design or having more specific details about the fit, I cannot definitively say whether it has a \"normal\" waist or not. A \"normal\" waist typically refers to a waist measurement that is neither too narrow nor too wide for the individual's body type.", "task": "vqa"}
+{"id": 232, "prediction": "The waistline of the shirt appears to be high, as it is tucked into the jeans.", "task": "vqa"}
+{"id": 233, "prediction": "The waistline of the top in the image appears to be high, accentuating the model's figure. The top has a fitted design that narrows down to a smaller waist area, which is typical for fashion trends that emphasize a defined waistline.", "task": "vqa"}
+{"id": 234, "prediction": "The shirt in the picture has a zipper fastening. The zipper runs down the front of the shirt, allowing it to be opened and closed.", "task": "vqa"}
+{"id": 235, "prediction": "The skirt in the image is not cut asymmetrically. It appears to be a straight, full-length skirt that flows down from the waist to the floor. The design is elegant and maintains a symmetrical shape throughout.", "task": "vqa"}
+{"id": 236, "prediction": "The shirt in the picture does not appear to have a normal waist. It seems to be designed with a fitted, possibly high-waisted silhouette that extends down to the floor, creating an elongated and streamlined look.", "task": "vqa"}
+{"id": 237, "prediction": "The sweater in the picture appears to be a loose-fitting style, which is often referred to as a \"regular fit\" or \"relaxed fit.\" This type of fit allows for more movement and comfort, making it suitable for casual wear or layering over other clothing items. The sweater has a ribbed texture and a pattern that gives it a unique look.", "task": "vqa"}
+{"id": 238, "prediction": "Yes, the coat in the picture has dropped-shoulder sleeves.", "task": "vqa"}
+{"id": 239, "prediction": "No, the dress in the picture is not a halter dress. It appears to be a sleeveless, knee-length dress with a fitted silhouette and a slight asymmetry at the front.", "task": "vqa"}
+{"id": 240, "prediction": "The coat has long sleeves that extend down to the wrists.", "task": "vqa"}
+{"id": 241, "prediction": "The dress in the picture is not a pencil skirt. It has a more flowing and draped design, with a deep V-neckline and a fitted waist that transitions into a flowing skirt. The skirt appears to be asymmetrical, with one side longer than the other, giving it a more relaxed and elegant look.", "task": "vqa"}
+{"id": 242, "prediction": "No, the jacket does not have a normal waist. It appears to be a loose-fitting jacket that is not cinched at the waist.", "task": "vqa"}
+{"id": 243, "prediction": "No, the jacket in the picture appears to be long-sleeved.", "task": "vqa"}
+{"id": 244, "prediction": "The jumpsuit in the picture has a wide, loose silhouette. It features long sleeves and pants that cover most of the legs, giving it a relaxed and comfortable fit. The overall design is casual and practical, suitable for everyday wear or possibly for outdoor activities.", "task": "vqa"}
+{"id": 245, "prediction": "No, the jumpsuit does not have a high waist. It appears to be a standard fit that sits comfortably on the body.", "task": "vqa"}
+{"id": 246, "prediction": "The dress in the picture is fastened with a belt that has a buckle. The belt is wrapped around the waist and secured with a buckle, which is typically located at the front of the belt. This type of fastening is common for formal or semi-formal dresses to provide a structured look and add an element of elegance.", "task": "vqa"}
+{"id": 247, "prediction": "The skirt in the picture has feathers as an additional material, adding texture and visual interest to the design.", "task": "vqa"}
+{"id": 248, "prediction": "The skirt has a zipper closure at the back.", "task": "vqa"}
+{"id": 249, "prediction": "The jacket has long sleeves.", "task": "vqa"}
+{"id": 250, "prediction": "The dress has a halter neckline, which is a style that features a low-cut front with straps that go over the shoulders and around the neck.", "task": "vqa"}
+{"id": 251, "prediction": "The dress in the picture has an open front, which means it features a front closure that allows the wearer to pull the fabric up or down. This style is often seen in formal or semi-formal attire and can be paired with various accessories and footwear for a stylish look.", "task": "vqa"}
+{"id": 252, "prediction": "Yes, the dress in the picture has set-in sleeves. Set-in sleeves are a type of sleeve that is sewn directly into the bodice of the garment, rather than being attached separately. This style of sleeve is often used in casual or semi-casual clothing and can be seen on the dress in the image.", "task": "vqa"}
+{"id": 253, "prediction": "The jacket in the picture has a fluffy, fur-like texture.", "task": "vqa"}
+{"id": 254, "prediction": "No, the sleeves of the top are short sleeves.", "task": "vqa"}
+{"id": 255, "prediction": "The person in the picture is wearing a white, sleeveless dress with a lace trim around the neckline and sleeves. The dress appears to be short, ending just above the knee. The overall style is elegant and suitable for casual outings or special occasions.", "task": "vqa"}
+{"id": 256, "prediction": "The sweater appears to be loose-fitting, as it hangs loosely around the woman's body without being too tight or constricting. The material looks soft and comfortable, suitable for casual wear.", "task": "vqa"}
+{"id": 257, "prediction": "There is no existence of any appliques on the dress in the image description.", "task": "vqa"}
+{"id": 258, "prediction": "The waistline of the top appears to be high, creating a slimming effect around the model's waist.", "task": "vqa"}
+{"id": 259, "prediction": "Yes, the dress appears to be asymmetrical. The pattern on the dress is not symmetrical; it has different designs on each side of the body.", "task": "vqa"}
+{"id": 260, "prediction": "The shorts have a high waistline, which means they sit above the natural waist and cover a significant portion of the upper thighs.", "task": "vqa"}
+{"id": 261, "prediction": "Yes, the dress in the picture appears to be a sheath dress. A sheath dress is characterized by its fitted bodice and skirt that extends straight down without any pleats or flounces, creating a smooth, uninterrupted line from the waist to the hem. The design of the dress in the image fits this description well.", "task": "vqa"}
+{"id": 262, "prediction": "The dress has a floral pattern.", "task": "vqa"}
+{"id": 263, "prediction": "The waistline of the jumpsuit sits just above the hips, creating a fitted look that accentuates the figure.", "task": "vqa"}
+{"id": 264, "prediction": "The dress has a high waist.", "task": "vqa"}
+{"id": 265, "prediction": "Yes, the dress appears to be a skater dress. Skater dresses are characterized by their fitted bodice and flared skirt, which creates a flowing, elegant look. The image shows a model wearing such a dress, with the skirt flaring out from the waist.", "task": "vqa"}
+{"id": 266, "prediction": "The jacket has short sleeves.", "task": "vqa"}
+{"id": 267, "prediction": "The dress has a fitted silhouette, which means it is designed to hug the body closely and accentuate its shape. This type of silhouette is often associated with a more structured and tailored look.", "task": "vqa"}
+{"id": 268, "prediction": "The coat in the picture appears to be of medium length, reaching just above the knees. It has a classic design with a long, straight silhouette that falls just past the hips.", "task": "vqa"}
+{"id": 269, "prediction": "Yes, the waistline of the dress appears to be high. The dress is fitted and accentuates the waist area, which is typical for high-waisted designs.", "task": "vqa"}
+{"id": 270, "prediction": "No, the dress does not have a normal waist. It appears to be a strapless dress with a fitted bodice and a flowing skirt. The fit is more fitted around the waist compared to a typical dress that would have a natural waistline.", "task": "vqa"}
+{"id": 271, "prediction": "The dress has a black ribbon tied around the waist, adding a decorative and structured element to the otherwise flowing fabric.", "task": "vqa"}
+{"id": 272, "prediction": "The jacket has a black leather pattern with gold accents.", "task": "vqa"}
+{"id": 273, "prediction": "The dress has a zipper closure at the back.", "task": "vqa"}
+{"id": 274, "prediction": "The dress appears to be a one-shoulder gown with a long, flowing skirt. It is likely that the dress fastens at the back, possibly with a zipper or buttons. The design of the dress suggests it may have a modest back, which would allow for easy access to the back while still maintaining modesty.", "task": "vqa"}
+{"id": 275, "prediction": "No, the dress does not have a high waist. It appears to be a sleeveless, knee-length dress with a fitted bodice and a flared skirt.", "task": "vqa"}
+{"id": 276, "prediction": "Yes, the jacket in the picture has set-in sleeves. Set-in sleeves are a type of sleeve that is sewn directly into the fabric of the garment, rather than being attached with buttons or zippers. This style is often seen in formal or business attire.", "task": "vqa"}
+{"id": 277, "prediction": "The dress has a round neckline.", "task": "vqa"}
+{"id": 278, "prediction": "Yes, the shorts appear to have a washed finish. The fabric looks slightly faded and has a soft, worn-in appearance, which is characteristic of washed denim or similar materials.", "task": "vqa"}
+{"id": 279, "prediction": "The jacket has a fur collar.", "task": "vqa"}
+{"id": 280, "prediction": "The fit of the coat appears to be quite loose and comfortable. The sleeves are long, and the coat is cinched at the waist with a belt, which helps to define the silhouette. The overall fit seems to be flattering and not too tight, allowing for ease of movement.", "task": "vqa"}
+{"id": 281, "prediction": "Yes, the dress in the picture is mini length. It reaches just above the knee and has a fitted silhouette.", "task": "vqa"}
+{"id": 282, "prediction": "No, the pants in the picture do not appear to be jeans. They look like a patterned skirt or dress with a white and black design.", "task": "vqa"}
+{"id": 283, "prediction": "Yes, the top appears to be plain.", "task": "vqa"}
+{"id": 284, "prediction": "The dress has long sleeves.", "task": "vqa"}
+{"id": 285, "prediction": "The dress in the picture appears to be a form-fitting, knee-length dress with a high neckline and long sleeves. The design is sleek and modern, suggesting it could be part of a contemporary fashion collection. The color is a muted gray, which adds to its sophisticated and elegant appearance. This type of dress is often seen in high-fashion runway shows and can be suitable for various occasions, from formal events to professional settings.", "task": "vqa"}
+{"id": 286, "prediction": "The pants in the picture have a tie-dye pattern.", "task": "vqa"}
+{"id": 287, "prediction": "The image shows a woman walking down a runway in a light green dress with a high neckline and a fitted bodice. The dress appears to have a normal waistline, which is typical for many fashion styles.", "task": "vqa"}
+{"id": 288, "prediction": "Yes, the dress appears to be a sheath dress. Sheath dresses are characterized by their fitted bodice and skirt that extends straight down from the waist without any pleats or flounces. The dress in the image fits closely to the body and has a straight hemline, which are typical features of a sheath dress.", "task": "vqa"}
+{"id": 289, "prediction": "The sleeves of the top are short, ending just above the elbow.", "task": "vqa"}
+{"id": 290, "prediction": "The dress has a V-neckline.", "task": "vqa"}
+{"id": 291, "prediction": "The dress has a slit on one side, which adds a stylish and modern touch to the overall look.", "task": "vqa"}
+{"id": 292, "prediction": "No, the waistline of the jumpsuit is not high. It appears to be a deep V-neck design that accentuates the bust area.", "task": "vqa"}
+{"id": 293, "prediction": "The dress in the picture appears to be a long, flowing red dress with a fitted bodice and a flared skirt. The design suggests it could be a formal or evening gown, possibly with a lace or embroidered pattern. The dress has a dramatic effect due to its length and the way it billows as the person moves.", "task": "vqa"}
+{"id": 294, "prediction": "No, the pants in the picture do not appear to be geometric. They look like regular, straight-legged jeans.", "task": "vqa"}
+{"id": 295, "prediction": "The dress in the picture is not zip-up. It appears to be a sheer, flowing black dress with a high-low hemline and a belt around the waist. The design does not have any visible zippers or buttons.", "task": "vqa"}
+{"id": 296, "prediction": "Yes, the sleeves of the shirt appear to be set-in sleeves. Set-in sleeves are a type of sleeve that is sewn directly into the fabric of the shirt, rather than being attached separately. This style is often used in casual or semi-casual shirts and can give the shirt a more fitted look.", "task": "vqa"}
+{"id": 297, "prediction": "No, the skirt does not have a pencil silhouette. The skirt is described as having an asymmetrical design with a high-low hemline, which means it has a different length at the front and back or sides. This type of skirt is often referred to as an \"asymmetrical\" or \"不对称\" skirt in Chinese.", "task": "vqa"}
+{"id": 298, "prediction": "The shirt appears to be worn loosely, with the sleeves hanging down naturally and the collar slightly open.", "task": "vqa"}
+{"id": 299, "prediction": "The jacket has long sleeves.", "task": "vqa"}
+{"id": 300, "prediction": "The shirt has long sleeves.", "task": "vqa"}
+{"id": 301, "prediction": "The shorts in the picture appear to be above the knee, so they are not micro length. They are cut off at about mid-thigh.", "task": "vqa"}
+{"id": 302, "prediction": "No, the top does not have fur on it. It appears to be made of a smooth, likely synthetic material.", "task": "vqa"}
+{"id": 303, "prediction": "The fabric of the jacket appears to be plain and solid-colored, without any visible patterns or designs.", "task": "vqa"}
+{"id": 304, "prediction": "No, the pants in the picture do not appear to be double-breasted. They look like regular trousers without any visible buttons or closures on the front.", "task": "vqa"}
+{"id": 305, "prediction": "Yes, the skirt in the picture appears to be made of plastic. The design and texture suggest that it is not a traditional fabric but rather something more modern or futuristic in nature.", "task": "vqa"}
+{"id": 306, "prediction": "No, the shirt does not have a regular collar. It is an off-the-shoulder style with ruffled sleeves.", "task": "vqa"}
+{"id": 307, "prediction": "The shirt in the picture has a long sleeve, reaching down to the wrists.", "task": "vqa"}
+{"id": 308, "prediction": "Yes, the top appears to be fitted and has a regular fit.", "task": "vqa"}
+{"id": 309, "prediction": "The jacket in the picture appears to be a black leather jacket. It has a quilted or padded design, which is characteristic of leather jackets. The jacket also features a belt with a silver buckle, adding to its stylish appearance.", "task": "vqa"}
+{"id": 310, "prediction": "Yes, the dress appears to be a slip dress. It is sleeveless and has a fitted silhouette with a unique design on the front.", "task": "vqa"}
+{"id": 311, "prediction": "The dress in the picture is not zip-up. It appears to be a sleeveless, knee-length dress with a unique design featuring black tribal-like patterns on a white background. The dress has a fitted silhouette and is likely made of a lightweight fabric suitable for a runway show.", "task": "vqa"}
+{"id": 312, "prediction": "Yes, the dress appears to be a gown. It is a long, elegant piece of clothing that typically has a fitted bodice and a flowing skirt, which is characteristic of gowns.", "task": "vqa"}
+{"id": 313, "prediction": "No, the dress in the picture does not have short sleeves. It appears to be a long-sleeved dress.", "task": "vqa"}
+{"id": 314, "prediction": "The top in the picture appears to be a sleeveless, black top with a unique design. The design features circular patterns and possibly some embellishments or embroidery on the front. This type of top could be described as a casual or semi-casual style, suitable for everyday wear or events where a more relaxed look is desired.", "task": "vqa"}
+{"id": 315, "prediction": "The pants in the image have a wide, loose fit with a high waist and a straight leg. They appear to be made of a shiny, possibly leather-like material. The pants are paired with a black top that has a fitted bodice and long sleeves. The overall look is modern and stylish, with a focus on form-fitting elements at the top and loose, flowing下半部分.", "task": "vqa"}
+{"id": 316, "prediction": "The shirt in the picture has a high, pointed collar.", "task": "vqa"}
+{"id": 317, "prediction": "The dress has a belt around the waist, which adds a structured and defined look to the outfit. The dress also features a short hemline, which is a common style choice for both casual and semi-formal occasions. Additionally, the dress appears to be made of a denim-like material, giving it a modern and trendy appearance.", "task": "vqa"}
+{"id": 318, "prediction": "The dress in the picture appears to be a denim mini dress. It features a fitted bodice and a knee-length skirt, with a belt around the waist for added definition. The dress is paired with thigh-high boots, giving it a stylish and modern look.", "task": "vqa"}
+{"id": 319, "prediction": "The dress in the picture does not have any visible gems or decorations. It is a simple yellow dress with a belt and short sleeves.", "task": "vqa"}
+{"id": 320, "prediction": "The shirt in the picture appears to be fitted, with a close-fitting design that accentuates the wearer's figure.", "task": "vqa"}
+{"id": 321, "prediction": "The shirt has a fitted waist.", "task": "vqa"}
+{"id": 322, "prediction": "The fabric of the dress appears to be patterned with a mix of colors and possibly some abstract designs or patterns. The skirt has a shimmering, metallic look, which suggests it might have a reflective quality. The top part of the dress seems to have a more solid color with a subtle pattern.", "task": "vqa"}
+{"id": 323, "prediction": "No, the dress is not maxi length. It appears to be a short or mini dress.", "task": "vqa"}
+{"id": 324, "prediction": "The coat appears to be well-fitted, with no visible wrinkles or sagging in the fabric. The sleeves and waist seem to be properly adjusted, indicating a good fit overall.", "task": "vqa"}
+{"id": 325, "prediction": "Yes, the pants in the image appear to have a washed finish. This is indicated by the slightly distressed and worn look of the fabric, which is characteristic of a washed or distressed finish.", "task": "vqa"}
+{"id": 326, "prediction": "Yes, the hem of the dress is below the knee length.", "task": "vqa"}
+{"id": 327, "prediction": "The image shows a model wearing a dress with a sheer, floral-patterned top and a black skirt. The fit of the top appears to be loose and flowy, allowing for movement and a comfortable fit. The sheer fabric and intricate lace details suggest a design that is both elegant and fluid.", "task": "vqa"}
+{"id": 328, "prediction": "The person in the picture is wearing a red coat. The coat appears to be a long, tailored design with a high collar and a fitted silhouette. It looks like it might be made of a smooth, possibly wool or wool-blend fabric.", "task": "vqa"}
+{"id": 329, "prediction": "Yes, the dress appears to have a normal waist. The image shows a woman wearing a white dress with a fitted bodice and a flowing skirt, which is typical of dresses that have a natural waistline.", "task": "vqa"}
+{"id": 330, "prediction": "The dress in the picture appears to be a strapless, form-fitting dress with a yellow and red color scheme. The design includes a bow at the waist, which adds a decorative element to the outfit. This type of dress is often associated with fashion shows or formal events where the focus is on the model's figure and the dress itself.", "task": "vqa"}
+{"id": 331, "prediction": "No, the pants in the picture are not jeans. They appear to be white trousers with a fitted, form-fitting design.", "task": "vqa"}
+{"id": 332, "prediction": "Yes, the collar of the dress is a shirt collar. The dress features a classic shirt collar with buttons down the front, which is typical of a shirt-style dress.", "task": "vqa"}
+{"id": 333, "prediction": "No, the hem of the dress is not mini length. It appears to be a knee-length dress with an asymmetrical hemline that extends slightly past the knee.", "task": "vqa"}
+{"id": 334, "prediction": "The neckline of the dress appears to be a high, fitted neckline that accentuates the shoulders and upper chest area. The dress has a fitted bodice with a slight flare at the shoulders, which adds a touch of elegance and sophistication to the overall look.", "task": "vqa"}
+{"id": 335, "prediction": "The cardigan has long sleeves that extend down to the wrists.", "task": "vqa"}
+{"id": 336, "prediction": "The shirt in the picture has a peplum silhouette, which is characterized by a fitted waist and flared or gathered skirt or bottom part. The shirt appears to be sleeveless with a belt around the waist, adding to its structured and stylish look.", "task": "vqa"}
+{"id": 337, "prediction": "The shirt has a belt-like closure around the waist, which is likely used to cinch the waist and add a stylish touch to the outfit.", "task": "vqa"}
+{"id": 338, "prediction": "Yes, the dress appears to be single-breasted.", "task": "vqa"}
+{"id": 339, "prediction": "The pants in the picture appear to be fastened with buttons.", "task": "vqa"}
+{"id": 340, "prediction": "Yes, the dress appears to be a shift dress. A shift dress is a type of dress that fits loosely and moves freely with the body, often without a defined waistline. The design in the image seems to fit this description, as it flows naturally around the model's body.", "task": "vqa"}
+{"id": 341, "prediction": "The dress in the picture is a strapless dress with a high slit on one side.", "task": "vqa"}
+{"id": 342, "prediction": "Yes, the dress has a high waist.", "task": "vqa"}
+{"id": 343, "prediction": "The dress has a black and white polka dot pattern.", "task": "vqa"}
+{"id": 344, "prediction": "Yes, the pants in the image appear to have a fly opening. The design of the pants suggests that they are meant to be worn with a fly, allowing for easy access to the zipper or button closure at the front.", "task": "vqa"}
+{"id": 345, "prediction": "The hem of the dress falls just above the model's knees, creating a fitted silhouette that accentuates her figure.", "task": "vqa"}
+{"id": 346, "prediction": "The image does not provide enough detail to determine if the waistline of the dress is normal or not. To accurately assess this, one would need to see the full front view of the dress and compare it to typical measurements for a normal waistline.", "task": "vqa"}
+{"id": 347, "prediction": "No, the top does not have a striped pattern. It appears to be solid red with some decorative elements on the front.", "task": "vqa"}
+{"id": 348, "prediction": "No, the dress does not appear to have any plastic on it. It looks like a solid red fabric.", "task": "vqa"}
+{"id": 349, "prediction": "The pants in the picture are capri pants. They are mid-calf length and have a fitted, cropped style.", "task": "vqa"}
+{"id": 350, "prediction": "Yes, the coat is plain. It features a simple design with no visible patterns or embellishments.", "task": "vqa"}
+{"id": 351, "prediction": "The hem of the pants falls just above the ankles, creating a stylish and modern look.", "task": "vqa"}
+{"id": 352, "prediction": "The dress has a halter neckline, which is a type of neckline that is tied or wrapped around the neck and shoulders, often featuring thin straps.", "task": "vqa"}
+{"id": 353, "prediction": "No, the hem of the pants is not maxi length. The pants appear to be mid-length, ending just above the ankle.", "task": "vqa"}
+{"id": 354, "prediction": "The dress in the picture has a long skirt that reaches down to the floor, giving it a flowing and elegant appearance. The top part of the dress is sleeveless with a high neckline, and the bottom part features a sheer tulle overlay that adds a touch of sophistication and texture to the overall look.", "task": "vqa"}
+{"id": 355, "prediction": "Yes, the hem of the dress appears to be mini length.", "task": "vqa"}
+{"id": 356, "prediction": "The dress has a one-shoulder neckline.", "task": "vqa"}
+{"id": 357, "prediction": "The jacket in the picture has a zipper closure.", "task": "vqa"}
+{"id": 358, "prediction": "No, the dress is not mini length. It appears to be a long dress that reaches down to the floor.", "task": "vqa"}
+{"id": 359, "prediction": "Yes, the cardigan has a wrap opening.", "task": "vqa"}
+{"id": 360, "prediction": "The dress has a zipper closure at the back.", "task": "vqa"}
+{"id": 361, "prediction": "The dress in the picture is not floral; it has a ruffled, lace-like design with a combination of white and light-colored fabric.", "task": "vqa"}
+{"id": 362, "prediction": "The dress in the picture appears to be knee-length, reaching just above the knees.", "task": "vqa"}
+{"id": 363, "prediction": "Yes, the neckline of the top appears to be a surplice neck.", "task": "vqa"}
+{"id": 364, "prediction": "Yes, the dress appears to be a sheath dress. A sheath dress is characterized by its fitted, one-piece design that extends from the shoulders down to the hem without any sleeves or additional pieces. The model in the image is wearing a form-fitting dress with a high neckline and a zipper detail, which are typical features of a sheath dress.", "task": "vqa"}
+{"id": 365, "prediction": "The dress in the picture appears to be knee-length.", "task": "vqa"}
+{"id": 366, "prediction": "No, the dress in the picture is not floral. It features a solid color with a contrasting bodice and sleeves.", "task": "vqa"}
+{"id": 367, "prediction": "Yes, the jacket appears to be single-breasted.", "task": "vqa"}
+{"id": 368, "prediction": "The skirt in the picture has a high waist.", "task": "vqa"}
+{"id": 369, "prediction": "No, the skirt in the picture is not mini length. It appears to be a knee-length or slightly above-knee length skirt.", "task": "vqa"}
+{"id": 370, "prediction": "The dress has a fitted waist, which is accentuated by the sequined material and the long sleeves.", "task": "vqa"}
+{"id": 371, "prediction": "The dress has long sleeves.", "task": "vqa"}
+{"id": 372, "prediction": "The top in the picture is sleeveless and has a halter neck design. It appears to be a mid-length top, reaching just above the waist.", "task": "vqa"}
+{"id": 373, "prediction": "Yes, the top appears to be a tunic top. It is sleeveless and has a flowing, loose fit that drapes over the body, which is characteristic of a tunic style.", "task": "vqa"}
+{"id": 374, "prediction": "Yes, the dress appears to be asymmetrical. The hemline of the dress is not straight and has a slight curve or angle, which gives it an asymmetrical look.", "task": "vqa"}
+{"id": 375, "prediction": "The pants have a back pocket.", "task": "vqa"}
+{"id": 376, "prediction": "No, the pants in the picture are not jeans. They appear to be black lace pants.", "task": "vqa"}
+{"id": 377, "prediction": "The shorts in the picture do not appear to have any visible appliques or decorative elements. They seem to be plain shorts with a simple design.", "task": "vqa"}
+{"id": 378, "prediction": "The jacket has long sleeves.", "task": "vqa"}
+{"id": 379, "prediction": "The pants in the picture appear to be black high-waisted trousers with a fitted, slightly flared leg style. They have a classic, tailored look and seem to be made from a smooth, possibly wool or wool-blend fabric. The high waist and fitted silhouette suggest they might be designed for a more formal or chic fashion statement.", "task": "vqa"}
+{"id": 380, "prediction": "Yes, the hem of the dress appears to be mini length.", "task": "vqa"}
+{"id": 381, "prediction": "Yes, the hem of the dress is floor length.", "task": "vqa"}
+{"id": 382, "prediction": "The waistline of the pants appears to be high, as they sit above the natural waistline and cover a significant portion of the upper thigh.", "task": "vqa"}
+{"id": 383, "prediction": "The shirt in the picture has a button-down collar.", "task": "vqa"}
+{"id": 384, "prediction": "The dress has a strapless neckline.", "task": "vqa"}
+{"id": 385, "prediction": "The dress in the picture has a fitted bodice and a flowing skirt. The bodice is strapless, which adds to its elegance and sophistication. The skirt is long and elegant, with a draped or flowing design that adds movement and fluidity to the overall look. The combination of the fitted bodice and the flowing skirt creates a balanced and stylish silhouette.", "task": "vqa"}
+{"id": 386, "prediction": "Yes, the skirt in the image is an A-line cut. This type of skirt has a flared shape that widens from the waist to the hem, creating a graceful and flowing silhouette.", "task": "vqa"}
+{"id": 387, "prediction": "Yes, the dress has a tent silhouette. The dress is sleeveless and features a fitted bodice that flares out at the waist, creating a tent-like shape.", "task": "vqa"}
+{"id": 388, "prediction": "The dress appears to be a form-fitting, knee-length dress with long sleeves and a fitted bodice. The dress is likely fastened at the front with buttons or zippers, which are common methods for such garments. However, without more specific details about the design, it's not possible to determine the exact method of fastening from the image alone.", "task": "vqa"}
+{"id": 389, "prediction": "The pants in the picture appear to be a pair of black, high-waisted trousers. They have a fitted silhouette and are likely made from a stretchy fabric, which is common for such styles. The trousers are paired with a long coat that features a colorful, patchwork design, adding a bold and stylish touch to the outfit.", "task": "vqa"}
+{"id": 390, "prediction": "The opening type of the shirt in the picture appears to be a V-neck. The neckline is low, creating a V-shape around the neck area.", "task": "vqa"}
+{"id": 391, "prediction": "Yes, the pants appear to be asymmetrical. They have a distinctive pattern where one leg is wider and more pronounced than the other.", "task": "vqa"}
+{"id": 392, "prediction": "No, the dress does not have a striped pattern. It appears to be a solid color with a lace design on the lower part of the skirt.", "task": "vqa"}
+{"id": 393, "prediction": "The dress has a cinched waist, which is a common feature in many dresses to create a flattering silhouette.", "task": "vqa"}
+{"id": 394, "prediction": "Yes, the pants appear to have a print on them.", "task": "vqa"}
+{"id": 395, "prediction": "The dress in the picture does not appear to have any visible appliques or embellishments. It is a plain, sequined gown with a deep V-neckline and a flowing skirt.", "task": "vqa"}
+{"id": 396, "prediction": "Yes, the vest has a v-neck.", "task": "vqa"}
+{"id": 397, "prediction": "The dress has a fitted silhouette, which means it is tight and close to the body, creating a flattering shape. The lace detailing adds texture and visual interest to the design.", "task": "vqa"}
+{"id": 398, "prediction": "The pants in the picture appear to be high-waisted, wide-legged trousers with a patterned design. They have a fitted waist and flared legs, which is characteristic of wide-leg pants. The pattern on the pants includes what looks like small, possibly floral or abstract designs.", "task": "vqa"}
+{"id": 399, "prediction": "Yes, the dress in the picture has bishop sleeves. The sleeves are long and flared outwards, resembling the shape of a bishop's vestment.", "task": "vqa"}
+{"id": 400, "prediction": "Yes, the dress in the picture appears to be a sweater dress. It has a long, flowing design that resembles a sweater, and it is worn over a turtleneck top. The material looks soft and cozy, typical of a sweater dress.", "task": "vqa"}
+{"id": 401, "prediction": "Yes, the top is plain and does not have any patterns or designs on it.", "task": "vqa"}
+{"id": 402, "prediction": "Yes, the hem of the top is above-the-hip length.", "task": "vqa"}
+{"id": 403, "prediction": "No, the jacket does not appear to be made of plastic. It looks like a denim jacket with a light blue color and a pink scarf around her neck.", "task": "vqa"}
+{"id": 404, "prediction": "The dress has a short, form-fitting silhouette with a high neckline and long sleeves. The sleeves are white with red stripes on the sides. The dress features a black base color with red accents around the waist and sleeves.", "task": "vqa"}
+{"id": 405, "prediction": "The dress in the picture appears to be a strapless, knee-length cocktail dress with a yellow color and floral embellishments. The dress features ruffled layers and is accessorized with pink gloves and a matching pink necklace. This type of dress is typically worn for formal events or fashion shows.", "task": "vqa"}
+{"id": 406, "prediction": "No, the top does not have wrist-length sleeves. It appears to be a short-sleeved shirt.", "task": "vqa"}
+{"id": 407, "prediction": "Yes, there is a plastic bag on the top of the image.", "task": "vqa"}
+{"id": 408, "prediction": "The dress in the image has a fitted bodice and a flared skirt, creating a classic A-line silhouette. The bodice is sleeveless with a V-neckline, and the skirt is slightly gathered at the waist to add volume and movement. The overall cut is elegant and flattering, suitable for formal or semi-formal occasions.", "task": "vqa"}
+{"id": 409, "prediction": "The skirt in the picture appears to be knee-length.", "task": "vqa"}
+{"id": 410, "prediction": "The dress in the picture appears to be knee-length.", "task": "vqa"}
+{"id": 411, "prediction": "Yes, the shorts in the picture are plain and black.", "task": "vqa"}
+{"id": 412, "prediction": "Yes, the pants appear to have patch pockets on the knees.", "task": "vqa"}
+{"id": 413, "prediction": "The tops in the image appear to be of a regular fit. They are designed to sit comfortably on the body without being too tight or loose, providing a natural and relaxed look.", "task": "vqa"}
+{"id": 414, "prediction": "The top in the image is not a classic t-shirt. It appears to be a more modern, possibly layered or layered top with a unique design that includes a colorful scarf or accessory draped over it. The overall look is more contemporary and stylish compared to a traditional t-shirt.", "task": "vqa"}
+{"id": 415, "prediction": "No, the hem of the dress is not described as being mid-length. The description indicates that the dress is short and has an asymmetrical hemline.", "task": "vqa"}
+{"id": 416, "prediction": "No, the hem of the dress is not floor length. The dress appears to be knee-length or slightly above the knee.", "task": "vqa"}
+{"id": 417, "prediction": "The dress in the picture appears to be sleeveless and has a fitted, form-fitting design. It does not have any visible zippers or buttons on the front. The pattern on the dress is intricate and geometric, featuring a combination of orange and black colors.", "task": "vqa"}
+{"id": 418, "prediction": "The dress features intricate embroidery and sequins, adding texture and sparkle to its design. The fabric appears to be a mix of different colors and patterns, creating a vibrant and eye-catching look.", "task": "vqa"}
+{"id": 419, "prediction": "The skirt has a fitted waist, which means it is tight around the waist area and gradually flares out as it moves down to the hem. This type of waistline creates a flattering silhouette and can accentuate the wearer's figure.", "task": "vqa"}
+{"id": 420, "prediction": "No, the skirt does not have an a-line silhouette. The image shows a form-fitting dress with a high neckline and a fitted bodice that extends into a long, flowing skirt.", "task": "vqa"}
+{"id": 421, "prediction": "Yes, the dress appears to be a gown. It has a fitted bodice and a flowing skirt, which are typical features of gowns.", "task": "vqa"}
+{"id": 422, "prediction": "Yes, the dress has short set-in sleeves.", "task": "vqa"}
+{"id": 423, "prediction": "The dress has short sleeves.", "task": "vqa"}
+{"id": 424, "prediction": "The hem of the dress falls just above the woman's knees.", "task": "vqa"}
+{"id": 425, "prediction": "The dress in the picture is a sleeveless, knee-length, yellow dress with a fitted bodice and a flared skirt. It appears to be made of a lightweight, possibly chiffon or silk-like fabric. The dress has a simple yet elegant design, suitable for formal or semi-formal occasions.", "task": "vqa"}
+{"id": 426, "prediction": "No, the sleeves of the top are not wrist-length. They appear to be short sleeves.", "task": "vqa"}
+{"id": 427, "prediction": "Yes, the pants in the picture appear to be straight-cut.", "task": "vqa"}
+{"id": 428, "prediction": "The dress in the picture is not single-breasted. It appears to be a loose-fitting, short-sleeved dress with a sheer, floral pattern overlaying a solid base color. The design does not have a visible front closure or button, which would indicate it is single-breasted.", "task": "vqa"}
+{"id": 429, "prediction": "The dress in the picture appears to be a bridal gown, specifically designed for a wedding or formal event. The style is elegant and sophisticated, with a fitted bodice and a flowing skirt that drapes gracefully. The use of lace and the overall design suggest it is meant for a bride on her wedding day.", "task": "vqa"}
+{"id": 430, "prediction": "The pants in the picture appear to be fastened with a zipper. The zipper runs down the front of the pants, allowing for easy closure and adjustment.", "task": "vqa"}
+{"id": 431, "prediction": "The dress comes down lower than the coat. The dress has a high slit that exposes more of the legs, while the coat is a long, full-length piece that covers most of the body.", "task": "vqa"}
+{"id": 432, "prediction": "Yes, the coat in the image appears to have set-in sleeves. Set-in sleeves are a type of sleeve that is sewn directly into the fabric of the garment, rather than being attached with a seam or button. This style is often used for formal or business attire, as it provides a sleek and professional look.", "task": "vqa"}
+{"id": 433, "prediction": "The fabric of the skirt appears to be plain and solid-colored, without any visible patterns or designs. It looks smooth and simple in appearance.", "task": "vqa"}
+{"id": 434, "prediction": "No, the hem of the dress is not above-the-knee length. The dress appears to be knee-length or slightly above the knee.", "task": "vqa"}
+{"id": 435, "prediction": "The dress appears to be a knee-length, form-fitting dress with a fitted bodice and a flared skirt. The material looks like it could be a dark color, possibly black or navy blue, and the dress has a structured silhouette. The sleeves are long and the overall design is elegant and sophisticated.", "task": "vqa"}
+{"id": 436, "prediction": "The sleeves of the top are long and flowy, giving them a loose and relaxed fit.", "task": "vqa"}
+{"id": 437, "prediction": "The dress has a fitted silhouette, which means it is designed to hug the body closely and accentuate its curves. The one-shoulder design adds a touch of elegance and sophistication to the overall look.", "task": "vqa"}
+{"id": 438, "prediction": "The coat in the picture appears to be a classic camel-colored overcoat. It has a long, flowing silhouette and a buttoned front, which is typical of a classic or timeless design. The coat seems to be made of a wool blend, which is common for such styles due to its durability and warmth. The overall look is elegant and suitable for cooler weather.", "task": "vqa"}
+{"id": 439, "prediction": "The dress has a flared, ruffled skirt that falls just above the knee, giving it a playful and summery look. The bodice is fitted, creating a flattering silhouette that accentuates the wearer's figure.", "task": "vqa"}
+{"id": 440, "prediction": "The pants in the picture appear to be loose-fitting. They do not fit tightly around the legs, allowing for some movement and flexibility.", "task": "vqa"}
+{"id": 441, "prediction": "The dress in the picture appears to be a sleeveless, knee-length dress with a black color. It is likely that the dress fastens at the front, possibly with buttons or a zipper. The model is wearing high-heeled shoes, which may have laces or straps for securing them.", "task": "vqa"}
+{"id": 442, "prediction": "The dress has a halter neckline, which is a type of neckline that is low-cut and exposes the shoulders.", "task": "vqa"}
+{"id": 443, "prediction": "The dress has a sweetheart neckline, which is characterized by its V-shaped opening in the front that creates a delicate and elegant look.", "task": "vqa"}
+{"id": 444, "prediction": "Yes, the jacket in the picture is above-the-hip length.", "task": "vqa"}
+{"id": 445, "prediction": "The top in the picture has several notable finishing details:\n\n1. **Bralette**: The top is a bralette-style top, which is a type of undergarment that provides support and comfort.\n2. **Cami Style**: The top is cami-style, meaning it is a form-fitting top with thin straps.\n3. **Color**: The top is red, which adds a bold and vibrant touch to the outfit.\n4. **Material**: The material appears to be a lightweight, possibly stretchy fabric, suitable for casual wear.\n\nThese details contribute to a stylish and modern look.", "task": "vqa"}
+{"id": 446, "prediction": "The pants in the picture have a slim fit, which is often referred to as a \"skinny\" or \"tapered\" waist. This style of pants is designed to fit closely around the waist and taper down to the ankles, creating a more streamlined silhouette.", "task": "vqa"}
+{"id": 447, "prediction": "The waistline of the top is positioned just above the midsection of the woman's torso, slightly higher than her natural waist.", "task": "vqa"}
+{"id": 448, "prediction": "The top appears to be fitted, as it is shown with a cropped hem that reveals part of the midriff. This style suggests that the top is designed to accentuate the wearer's figure and create a flattering silhouette.", "task": "vqa"}
+{"id": 449, "prediction": "The top has a cropped hemline, which is a common style feature that creates a more revealing look and adds a trendy edge to the outfit.", "task": "vqa"}
+{"id": 450, "prediction": "Yes, the jacket appears to have appliques on it. The jacket features colorful designs that look like appliques or patches, adding a decorative element to the outfit.", "task": "vqa"}
+{"id": 451, "prediction": "The pants in the picture are gray skinny jeans. They have a fitted, high-waisted silhouette with a slim leg fit, which is characteristic of skinny jeans.", "task": "vqa"}
+{"id": 452, "prediction": "No, the top does not have puff sleeves. The image shows a person wearing a white t-shirt with a backpack.", "task": "vqa"}
+{"id": 453, "prediction": "The sleeve length of the top appears to be short, as it reaches just above the elbows.", "task": "vqa"}
+{"id": 454, "prediction": "There is no existence of a metal jacket in the image description.", "task": "vqa"}
+{"id": 455, "prediction": "The pants in the picture have a solid color without any visible patterns or designs.", "task": "vqa"}
+{"id": 456, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 457, "prediction": "The dress has a silhouette that features a tree and a landscape, with a mix of colors including blue, green, and black. The design appears to be abstract and artistic, giving it a unique and eye-catching look.", "task": "vqa"}
+{"id": 458, "prediction": "The waistline of the dress appears to be slightly cinched, creating a fitted look that accentuates the figure.", "task": "vqa"}

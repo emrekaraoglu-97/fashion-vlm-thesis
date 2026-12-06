@@ -10,8 +10,10 @@
 # files are used as soon as they exist and the rating-only or templated
 # files otherwise. Its own CONFIG keeps the teacher entries at cap 0; the
 # mix files under training/ raise them (training/README.md says which to
-# use when). The image archive goes to the scratch disk, where push_data.sh
-# picks it up.
+# use when). With IMAGE_ARCHIVE=1 the images the rows need are also put in
+# a tar on the scratch disk, where push_data.sh picks it up. That is off by
+# default: prepare_data.sh rebuilds the image folders in about half an hour
+# at the start of a session, which has been simpler than moving the archive.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$REPO"
@@ -30,7 +32,9 @@ python3 data_prep/validate_jsonl.py --root "$PROC" "$PROC/final/train.jsonl" "$P
 echo "== evaluation files ($(stamp))"
 bash training/kaggle/eval_sets.sh
 
-echo "== image archive ($(stamp))"
-python3 training/kaggle/collect_images.py --root "$PROC" --out "$SCRATCH/$DS_IMAGES.tar" \
-    "$PROC/final/train.jsonl" "$PROC/final/val.jsonl" "$PROC"/eval/*.jsonl
-ls -lh "$SCRATCH/$DS_IMAGES.tar"
+if [ "${IMAGE_ARCHIVE:-0}" = 1 ]; then
+    echo "== image archive ($(stamp))"
+    python3 training/kaggle/collect_images.py --root "$PROC" --out "$SCRATCH/$DS_IMAGES.tar" \
+        "$PROC/final/train.jsonl" "$PROC/final/val.jsonl" "$PROC"/eval/*.jsonl
+    ls -lh "$SCRATCH/$DS_IMAGES.tar"
+fi

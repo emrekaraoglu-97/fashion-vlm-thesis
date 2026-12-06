@@ -93,17 +93,17 @@ NOTEBOOKS["01_data_and_teacher"] = [
 ]
 
 NOTEBOOKS["02_baseline"] = [
-    ("markdown", '# 02. Baseline evaluation\n\nEvaluates the untuned `Qwen2.5-VL-3B-Instruct` on the fixed evaluation files: size and fit (all), the official Fashionpedia test (all), and 2,000-row samples of the Fashionpedia test, Polyvore compatibility and fill-in-the-blank. Metrics from `evaluation/metrics/report.py` with 500 bootstrap resamples.\n\nRequires GPU T4 x2, internet, the four secrets, and the datasets `thesis-data` and `thesis-images` as inputs.'),
+    ("markdown", '# 02. Baseline evaluation\n\nPackages the training file and evaluates the untuned `Qwen2.5-VL-3B-Instruct` on the fixed evaluation files: size and fit (all), the official Fashionpedia test (all), and 2,000-row samples of the Fashionpedia test, Polyvore compatibility and fill-in-the-blank. Metrics from `evaluation/metrics/report.py` with 500 bootstrap resamples.\n\nRequires GPU T4 x2, internet and the four secrets.'),
     ("code", first_cell({})),
-    ("markdown", '## 1. Environment and data'),
-    ("code", sh("bash training/kaggle/install.sh\nbash training/kaggle/restore_data.sh --images", "02_setup")),
-    ("markdown", '## 2. Predictions\n\nBase model, fp16, greedy decoding, images capped at 448 x 448 as in training. About 11,000 rows; resumable.'),
-    ("code", sh('bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/predict_all.sh base', "02_predict")),
+    ("markdown", '## 1. Data and packaging\n\nRestores the generated data, rebuilds the image folders, packages the training file (`training/mix_kaggle.json`) and writes the evaluation files.'),
+    ("code", sh("bash training/kaggle/restore_data.sh\nbash training/kaggle/prepare_data.sh\n"
+               "bash training/kaggle/package_data.sh training/mix_kaggle.json\nbash training/kaggle/push_data.sh", "02_package")),
+    ("markdown", '## 2. Predictions\n\nBase model, fp16, greedy decoding, images capped at 448 x 448 as in training, one process per GPU. Resumable; predictions are saved every 30 minutes to `thesis-results` and to `results/02_baseline/`.'),
+    ("code", sh("bash training/kaggle/install.sh\n"
+               'bash training/kaggle/kaggle_ds.sh pull thesis-results "$RUNS_DIR/predictions"\n'
+               'bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/predict_all.sh base', "02_predict")),
     ("markdown", '## 3. Metrics\n\nClosed-form metrics with bootstrap intervals, as a table and as JSON.'),
-    ("code", sh("bash training/kaggle/report.sh base", "02_report")),
-    ("markdown", '## 4. Save outputs\n\nPredictions and report to the Kaggle dataset `thesis-results` (used by notebook 03 for the paired comparison) and to `results/02_baseline/` in the repository.'),
-    ("code", sh('bash training/kaggle/kaggle_ds.sh push thesis-results "$RUNS_DIR/predictions" "thesis results"\n'
-               "bash training/kaggle/push_results.sh 02_baseline", "02_push")),
+    ("code", sh("bash training/kaggle/report.sh base\nbash training/kaggle/push_results.sh 02_baseline", "02_report")),
 ]
 
 NOTEBOOKS["03_train"] = [

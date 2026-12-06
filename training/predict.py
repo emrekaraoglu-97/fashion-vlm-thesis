@@ -42,6 +42,12 @@ def read_rows(path, limit=0):
 def ids_done(path):
     done = set()
     if os.path.exists(path):
+        # A copy saved while the file was being written can end in half a
+        # line. Cut it off, or the next row would be glued onto it.
+        with open(path, "rb+") as f:
+            data = f.read()
+            if data and not data.endswith(b"\n"):
+                f.truncate(data.rfind(b"\n") + 1)
         with open(path, encoding="utf-8") as f:
             for line in f:
                 if line.strip():

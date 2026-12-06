@@ -10,8 +10,12 @@
 #   --limit N   first N rows of every file, for a quick check
 #
 # predict.py appends and resumes, so a cut-off session is continued by the
-# same command. The files and their order (text first, the big multi-image
-# ones last) are fixed here so every model is scored on the same rows.
+# same command. The files are fixed here so every model is scored on the
+# same rows. They are split over the two T4s, one process per card: the
+# text and single-image sets on the first, the multi-image Polyvore sets on
+# the second. The predictions are saved to thesis-results and to the repo
+# every SAVE_MINUTES (30) while this runs and once more when it ends or is
+# stopped by the time box, because a session can die without warning.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 cd "$REPO"
@@ -22,18 +26,53 @@ mkdir -p "$out"
 [ -f "$PROC/eval/sizefit_test.jsonl" ] || bash training/kaggle/eval_sets.sh
 
 # file                 max new tokens
-SETS=(
+FIRST_GPU=(
 "sizefit_test          256"
 "sizefit_edge          256"
 "vqa_test_official     128"
 "vqa_test_2000         128"
+)
+SECOND_GPU=(
 "compat_test_2000      128"
 "fitb_test_2000         32"
 )
-for line in "${SETS[@]}"; do
-    read -r set tokens <<< "$line"
-    echo "== $name on $set ($(stamp))"
-    python3 training/predict.py --test "$PROC/eval/$set.jsonl" --out "$out/$set.jsonl" \
-        --image-root "$PROC" --max-pixels 200704 --max-new-tokens "$tokens" "${extra[@]}"
-done
-wc -l "$out"/*.jsonl
+
+save() {
+    bash training/kaggle/kaggle_ds.sh push "$DS_RESULTS" "$RUNS_DIR/predictions" "thesis results" \
+        || echo "save to $DS_RESULTS failed, continuing"
+    bash training/kaggle/push_results.sh "${RESULTS_NAME:-02_baseline}" || echo "results push failed, continuing"
+}
+
+predict_sets() {
+    local gpu=$1; shift
+    local line set tokens
+    for line in "$@"; do
+        read -r set tokens <<< "$line"
+        echo "== $name on $set, gpu $gpu ($(stamp))"
+        CUDA_VISIBLE_DEVICES=$gpu python3 training/predict.py --test "$PROC/eval/$set.jsonl" --out "$out/$set.jsonl" \
+            --image-root "$PROC" --max-pixels 200704 --max-new-tokens "$tokens" "${extra[@]}" 2>&1 | sed -u "s/^/[$set] /"
+    done
+}
+
+gpus=$(nvidia-smi -L 2>/dev/null | wc -l || true)
+pids=()
+if [ "$gpus" -ge 2 ]; then
+    predict_sets 0 "${FIRST_GPU[@]}" & pids+=($!)
+    predict_sets 1 "${SECOND_GPU[@]}" & pids+=($!)
+else
+    predict_sets 0 "${FIRST_GPU[@]}" "${SECOND_GPU[@]}" & pids+=($!)
+fi
+( while sleep $(( ${SAVE_MINUTES:-30} * 60 )); do save; done ) & saver=$!
+
+finish() {
+    kill "$saver" 2>/dev/null || true
+    echo "---- saving predictions ($(stamp))"
+    save
+    wc -l "$out"/*.jsonl 2>/dev/null || true
+}
+trap finish EXIT
+trap 'echo "---- stopped by the time box ($(stamp))"; exit 143' TERM
+
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=$?; done
+exit "$status"

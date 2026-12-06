@@ -368,3 +368,32 @@ then advice with the new prompt. The first 60 advice dialogues of each
 file come early in the session; that is the first time the new prompt
 meets the model.
 
+## 6 Dec 2026
+
+Second session (5 Dec) finished the compatibility explanations, 3,500
+train and 250 val with no reply rejected, and wrote 1,178 advice dialogues
+from the first 1,400 scenarios with the new prompt before the session
+died around 22:20 UTC, the second time that day. Both times the last save
+was under an hour old and the restart continued from it.
+
+The new advice prompt on the real model: 105 of the first 120 replies
+kept, against 73 of 120 with the old one, and 84 percent over the run. In
+the forty or so I read the stylist uses only what the customer wrote, and
+a customer who says little gets general advice or one question. What is
+left is detail the teacher knows and the customer did not give: "loafers"
+becomes "brown loafers".
+
+Compatibility explanations read well but repeat themselves (clash,
+jarring, cohesive) and some reasons are forced; the teacher is given the
+label and argues for it. To say so in the data chapter.
+
+Advice stops here: 1,178 train and 56 val dialogues are enough for the
+first mix. The hallucination check with the second model is still to do.
+
+For the baseline, `predict_all.sh` now runs one process per T4 and saves
+the predictions every 30 minutes and when the time box stops it, after
+two sessions lost to timeouts. The image archive is no longer built by
+default; `prepare_data.sh` restores the images in half an hour at the
+start of a session and that path has worked four times. Notebook 02
+packages first and then predicts, in one session.
+

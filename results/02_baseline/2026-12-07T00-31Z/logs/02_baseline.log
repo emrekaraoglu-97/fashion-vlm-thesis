@@ -482,3 +482,21 @@ pushed results/02_baseline/2026-12-07T00-15Z to emrekaraoglu-97/fashion-vlm-thes
 Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
 Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
 pushed emrekaraoglu00/thesis-results (548K) at 2026-12-07T00:31:01Z
+42 files in /kaggle/tmp/results_out/02_baseline/2026-12-07T00-31Z (4.9M)
+pushed results/02_baseline/2026-12-07T00-31Z to emrekaraoglu-97/fashion-vlm-thesis
+   2000 /kaggle/working/runs/predictions/base/compat_test_2000.jsonl
+   2000 /kaggle/working/runs/predictions/base/fitb_test_2000.jsonl
+    400 /kaggle/working/runs/predictions/base/sizefit_edge.jsonl
+    600 /kaggle/working/runs/predictions/base/sizefit_test.jsonl
+   2000 /kaggle/working/runs/predictions/base/vqa_test_2000.jsonl
+   4632 /kaggle/working/runs/predictions/base/vqa_test_official.jsonl
+  11632 total
+task     predictions                 n  metric         value          95% CI  also                                                           
+-------  -----------------------  ----  -------------  -----  --------------  ---------------------------------------------------------------
+sizefit  sizefit_test.jsonl        600  row_accuracy   36.3%  [32.7%, 39.8%]  exact size 45.4%, abstain ok 24.0%, halluc. 7.3%               
+sizefit  sizefit_edge.jsonl        400  row_accuracy   29.2%  [24.8%, 34.2%]  exact size 42.4%, abstain ok 22.0%, halluc. 8.0%               
+vqa      vqa_test_official.jsonl  4632  accuracy       24.3%  [22.9%, 25.5%]  closed all 7.2%, yes/no F1 62.0%, yes rate 52.0%, compar. 55.6%
+vqa      vqa_test_2000.jsonl      2000  accuracy       28.3%  [26.0%, 30.2%]  closed all 8.5%, yes/no F1 65.0%, yes rate 49.1%, compar. 80.0%
+compat   compat_test_2000.jsonl   2000  auc            0.551  [0.528, 0.572]  acc@3.5 55.5%                                                  
+compat   fitb_test_2000.jsonl     2000  fitb_accuracy  47.1%  [44.9%, 49.1%]  FITB acc 47.1%                                                 
+wrote /kaggle/working/runs/predictions/base/report.json

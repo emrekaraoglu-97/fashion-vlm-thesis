@@ -477,6 +477,611 @@
       "pred": "/kaggle/working/runs/predictions/base/sizefit_edge.jsonl",
       "n": 400,
       "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 4632,
+        "accuracy": 0.24309153713298792,
+        "closed": {
+          "n": 2663,
+          "any_match": 0.07360120165227188,
+          "all_match": 0.07209913631242959,
+          "strict": 0.06947052196770559
+        },
+        "yes_no": {
+          "n": 1951,
+          "accuracy": 0.47360328036904153,
+          "precision": 0.6078817733990147,
+          "recall": 0.632172131147541,
+          "f1": 0.6197890507282773,
+          "yes_rate": 0.5202460276781138,
+          "unparsed": 507
+        },
+        "comparative": {
+          "n": 18,
+          "accuracy": 0.5555555555555556,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 2663,
+            "accuracy": 0.07209913631242959
+          },
+          "comparative": {
+            "n": 18,
+            "accuracy": 0.5555555555555556
+          },
+          "yesno_neg": {
+            "n": 975,
+            "accuracy": 0.3148717948717949
+          },
+          "yesno_pos": {
+            "n": 976,
+            "accuracy": 0.632172131147541
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 56,
+            "accuracy": 0.375,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.41379310344827586,
+              "precision": 0.5333333333333333,
+              "recall": 0.5,
+              "f1": 0.5161290322580646,
+              "yes_rate": 0.5172413793103449,
+              "unparsed": 4
+            }
+          },
+          "finishing": {
+            "n": 303,
+            "accuracy": 0.21782178217821782,
+            "yes_no": {
+              "n": 156,
+              "accuracy": 0.3974358974358974,
+              "precision": 0.45098039215686275,
+              "recall": 0.8846153846153846,
+              "f1": 0.5974025974025974,
+              "yes_rate": 0.6538461538461539,
+              "unparsed": 36
+            }
+          },
+          "fit": {
+            "n": 371,
+            "accuracy": 0.1293800539083558,
+            "yes_no": {
+              "n": 151,
+              "accuracy": 0.2781456953642384,
+              "precision": 0.7555555555555555,
+              "recall": 0.3541666666666667,
+              "f1": 0.48226950354609927,
+              "yes_rate": 0.2980132450331126,
+              "unparsed": 93
+            }
+          },
+          "hem_length": {
+            "n": 583,
+            "accuracy": 0.24528301886792453,
+            "yes_no": {
+              "n": 199,
+              "accuracy": 0.5979899497487438,
+              "precision": 0.797979797979798,
+              "recall": 0.632,
+              "f1": 0.7053571428571429,
+              "yes_rate": 0.49748743718592964,
+              "unparsed": 38
+            }
+          },
+          "lapel_type": {
+            "n": 29,
+            "accuracy": 0.2413793103448276,
+            "yes_no": {
+              "n": 15,
+              "accuracy": 0.4666666666666667,
+              "precision": 0.5384615384615384,
+              "recall": 0.7777777777777778,
+              "f1": 0.6363636363636364,
+              "yes_rate": 0.8666666666666667,
+              "unparsed": 1
+            }
+          },
+          "material": {
+            "n": 160,
+            "accuracy": 0.3375,
+            "yes_no": {
+              "n": 129,
+              "accuracy": 0.37209302325581395,
+              "precision": 0.14814814814814814,
+              "recall": 0.26666666666666666,
+              "f1": 0.19047619047619047,
+              "yes_rate": 0.20930232558139536,
+              "unparsed": 56
+            }
+          },
+          "neckline": {
+            "n": 333,
+            "accuracy": 0.29429429429429427,
+            "yes_no": {
+              "n": 121,
+              "accuracy": 0.6776859504132231,
+              "precision": 0.7096774193548387,
+              "recall": 0.868421052631579,
+              "f1": 0.7810650887573964,
+              "yes_rate": 0.768595041322314,
+              "unparsed": 2
+            }
+          },
+          "nickname": {
+            "n": 479,
+            "accuracy": 0.22964509394572025,
+            "yes_no": {
+              "n": 168,
+              "accuracy": 0.5892857142857143,
+              "precision": 0.7924528301886793,
+              "recall": 0.7636363636363637,
+              "f1": 0.7777777777777778,
+              "yes_rate": 0.6309523809523809,
+              "unparsed": 42
+            }
+          },
+          "opening": {
+            "n": 324,
+            "accuracy": 0.11728395061728394,
+            "yes_no": {
+              "n": 119,
+              "accuracy": 0.24369747899159663,
+              "precision": 0.4375,
+              "recall": 0.3442622950819672,
+              "f1": 0.3853211009174312,
+              "yes_rate": 0.40336134453781514,
+              "unparsed": 55
+            }
+          },
+          "pattern": {
+            "n": 624,
+            "accuracy": 0.3942307692307692,
+            "yes_no": {
+              "n": 238,
+              "accuracy": 0.7521008403361344,
+              "precision": 0.9574468085106383,
+              "recall": 0.7142857142857143,
+              "f1": 0.8181818181818182,
+              "yes_rate": 0.3949579831932773,
+              "unparsed": 31
+            }
+          },
+          "pocket_type": {
+            "n": 63,
+            "accuracy": 0.23809523809523808,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.4482758620689655,
+              "precision": 0.5652173913043478,
+              "recall": 0.8125,
+              "f1": 0.6666666666666667,
+              "yes_rate": 0.7931034482758621,
+              "unparsed": 6
+            }
+          },
+          "silhouette": {
+            "n": 331,
+            "accuracy": 0.17522658610271905,
+            "yes_no": {
+              "n": 133,
+              "accuracy": 0.39097744360902253,
+              "precision": 0.5853658536585366,
+              "recall": 0.5783132530120482,
+              "f1": 0.5818181818181818,
+              "yes_rate": 0.6165413533834586,
+              "unparsed": 40
+            }
+          },
+          "sleeve_length": {
+            "n": 229,
+            "accuracy": 0.4192139737991266,
+            "yes_no": {
+              "n": 78,
+              "accuracy": 0.7564102564102564,
+              "precision": 0.85,
+              "recall": 0.7391304347826086,
+              "f1": 0.7906976744186046,
+              "yes_rate": 0.5128205128205128,
+              "unparsed": 4
+            }
+          },
+          "sleeve_type": {
+            "n": 223,
+            "accuracy": 0.27802690582959644,
+            "yes_no": {
+              "n": 96,
+              "accuracy": 0.6354166666666666,
+              "precision": 0.6623376623376623,
+              "recall": 0.864406779661017,
+              "f1": 0.75,
+              "yes_rate": 0.8020833333333334,
+              "unparsed": 1
+            }
+          },
+          "symmetry": {
+            "n": 120,
+            "accuracy": 0.15,
+            "yes_no": {
+              "n": 120,
+              "accuracy": 0.15,
+              "precision": 0.07228915662650602,
+              "recall": 0.8571428571428571,
+              "f1": 0.13333333333333333,
+              "yes_rate": 0.6916666666666667,
+              "unparsed": 25
+            }
+          },
+          "waistline": {
+            "n": 404,
+            "accuracy": 0.11386138613861387,
+            "yes_no": {
+              "n": 170,
+              "accuracy": 0.24705882352941178,
+              "precision": 0.38235294117647056,
+              "recall": 0.3291139240506329,
+              "f1": 0.35374149659863946,
+              "yes_rate": 0.4,
+              "unparsed": 73
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.24309153713298792,
+        "ci": [
+          0.22949050086355785,
+          0.2553972366148532
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base/vqa_test_official.jsonl",
+      "n": 4632,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "accuracy": 0.283,
+        "closed": {
+          "n": 1112,
+          "any_match": 0.08723021582733813,
+          "all_match": 0.08543165467625899,
+          "strict": 0.08363309352517985
+        },
+        "yes_no": {
+          "n": 878,
+          "accuracy": 0.5273348519362187,
+          "precision": 0.6566125290023201,
+          "recall": 0.6431818181818182,
+          "f1": 0.6498277841561424,
+          "yes_rate": 0.4908883826879271,
+          "unparsed": 219
+        },
+        "comparative": {
+          "n": 10,
+          "accuracy": 0.8,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 1112,
+            "accuracy": 0.08543165467625899
+          },
+          "comparative": {
+            "n": 10,
+            "accuracy": 0.8
+          },
+          "yesno_neg": {
+            "n": 438,
+            "accuracy": 0.410958904109589
+          },
+          "yesno_pos": {
+            "n": 440,
+            "accuracy": 0.6431818181818182
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 29,
+            "accuracy": 0.3448275862068966,
+            "yes_no": {
+              "n": 8,
+              "accuracy": 0.25,
+              "precision": 0.3333333333333333,
+              "recall": 0.6666666666666666,
+              "f1": 0.4444444444444444,
+              "yes_rate": 0.75,
+              "unparsed": 1
+            }
+          },
+          "finishing": {
+            "n": 127,
+            "accuracy": 0.2677165354330709,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.515625,
+              "precision": 0.47368421052631576,
+              "recall": 0.8571428571428571,
+              "f1": 0.6101694915254237,
+              "yes_rate": 0.59375,
+              "unparsed": 11
+            }
+          },
+          "fit": {
+            "n": 136,
+            "accuracy": 0.04411764705882353,
+            "yes_no": {
+              "n": 54,
+              "accuracy": 0.07407407407407407,
+              "precision": 0.36363636363636365,
+              "recall": 0.13793103448275862,
+              "f1": 0.2,
+              "yes_rate": 0.2037037037037037,
+              "unparsed": 39
+            }
+          },
+          "hem_length": {
+            "n": 258,
+            "accuracy": 0.3798449612403101,
+            "yes_no": {
+              "n": 115,
+              "accuracy": 0.6608695652173913,
+              "precision": 0.8064516129032258,
+              "recall": 0.6944444444444444,
+              "f1": 0.746268656716418,
+              "yes_rate": 0.5391304347826087,
+              "unparsed": 20
+            }
+          },
+          "lapel_type": {
+            "n": 12,
+            "accuracy": 0.3333333333333333,
+            "yes_no": {
+              "n": 6,
+              "accuracy": 0.6666666666666666,
+              "precision": 0.6666666666666666,
+              "recall": 1.0,
+              "f1": 0.8,
+              "yes_rate": 1.0,
+              "unparsed": 0
+            }
+          },
+          "material": {
+            "n": 80,
+            "accuracy": 0.475,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.5625,
+              "precision": 0.3333333333333333,
+              "recall": 0.3333333333333333,
+              "f1": 0.3333333333333333,
+              "yes_rate": 0.140625,
+              "unparsed": 20
+            }
+          },
+          "neckline": {
+            "n": 137,
+            "accuracy": 0.2846715328467153,
+            "yes_no": {
+              "n": 47,
+              "accuracy": 0.6595744680851063,
+              "precision": 0.6052631578947368,
+              "recall": 1.0,
+              "f1": 0.7540983606557378,
+              "yes_rate": 0.8085106382978723,
+              "unparsed": 1
+            }
+          },
+          "nickname": {
+            "n": 209,
+            "accuracy": 0.24401913875598086,
+            "yes_no": {
+              "n": 80,
+              "accuracy": 0.575,
+              "precision": 0.717391304347826,
+              "recall": 0.7674418604651163,
+              "f1": 0.7415730337078652,
+              "yes_rate": 0.575,
+              "unparsed": 20
+            }
+          },
+          "opening": {
+            "n": 154,
+            "accuracy": 0.18831168831168832,
+            "yes_no": {
+              "n": 58,
+              "accuracy": 0.4482758620689655,
+              "precision": 0.875,
+              "recall": 0.5526315789473685,
+              "f1": 0.6774193548387096,
+              "yes_rate": 0.41379310344827586,
+              "unparsed": 25
+            }
+          },
+          "pattern": {
+            "n": 263,
+            "accuracy": 0.40304182509505704,
+            "yes_no": {
+              "n": 114,
+              "accuracy": 0.7017543859649122,
+              "precision": 0.9591836734693877,
+              "recall": 0.6438356164383562,
+              "f1": 0.7704918032786885,
+              "yes_rate": 0.4298245614035088,
+              "unparsed": 21
+            }
+          },
+          "pocket_type": {
+            "n": 43,
+            "accuracy": 0.16279069767441862,
+            "yes_no": {
+              "n": 19,
+              "accuracy": 0.3684210526315789,
+              "precision": 0.5384615384615384,
+              "recall": 0.6363636363636364,
+              "f1": 0.5833333333333334,
+              "yes_rate": 0.6842105263157895,
+              "unparsed": 4
+            }
+          },
+          "silhouette": {
+            "n": 139,
+            "accuracy": 0.2158273381294964,
+            "yes_no": {
+              "n": 53,
+              "accuracy": 0.5283018867924528,
+              "precision": 0.75,
+              "recall": 0.7058823529411765,
+              "f1": 0.7272727272727272,
+              "yes_rate": 0.6037735849056604,
+              "unparsed": 13
+            }
+          },
+          "sleeve_length": {
+            "n": 122,
+            "accuracy": 0.4672131147540984,
+            "yes_no": {
+              "n": 46,
+              "accuracy": 0.7608695652173914,
+              "precision": 0.7619047619047619,
+              "recall": 0.7272727272727273,
+              "f1": 0.7441860465116279,
+              "yes_rate": 0.45652173913043476,
+              "unparsed": 0
+            }
+          },
+          "sleeve_type": {
+            "n": 100,
+            "accuracy": 0.28,
+            "yes_no": {
+              "n": 41,
+              "accuracy": 0.6829268292682927,
+              "precision": 0.6451612903225806,
+              "recall": 0.9090909090909091,
+              "f1": 0.7547169811320754,
+              "yes_rate": 0.7560975609756098,
+              "unparsed": 1
+            }
+          },
+          "symmetry": {
+            "n": 39,
+            "accuracy": 0.20512820512820512,
+            "yes_no": {
+              "n": 39,
+              "accuracy": 0.20512820512820512,
+              "precision": 0.043478260869565216,
+              "recall": 1.0,
+              "f1": 0.08333333333333333,
+              "yes_rate": 0.5897435897435898,
+              "unparsed": 9
+            }
+          },
+          "waistline": {
+            "n": 152,
+            "accuracy": 0.13815789473684212,
+            "yes_no": {
+              "n": 70,
+              "accuracy": 0.2714285714285714,
+              "precision": 0.45454545454545453,
+              "recall": 0.2857142857142857,
+              "f1": 0.3508771929824561,
+              "yes_rate": 0.3142857142857143,
+              "unparsed": 34
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.283,
+        "ci": [
+          0.26,
+          0.3025
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base/vqa_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "rating": {
+          "n": 2000,
+          "auc": 0.5506420642064206,
+          "accuracy_at_3.5": 0.5545,
+          "unparsed": 261,
+          "distribution_by_label": {
+            "0": {
+              "1": 276,
+              "2": 2,
+              "3": 70,
+              "4": 506,
+              "5": 4,
+              "unparsed": 132
+            },
+            "1": {
+              "1": 230,
+              "2": 2,
+              "3": 20,
+              "4": 626,
+              "5": 3,
+              "unparsed": 129
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "auc",
+        "value": 0.5506420642064206,
+        "ci": [
+          0.5278380093077791,
+          0.5723338327533456
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base/compat_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "fitb": {
+          "n": 2000,
+          "accuracy": 0.471,
+          "unparsed": 0,
+          "letter_distribution": {
+            "A": 757,
+            "B": 354,
+            "D": 605,
+            "C": 284
+          }
+        }
+      },
+      "main": {
+        "name": "fitb_accuracy",
+        "value": 0.471,
+        "ci": [
+          0.449,
+          0.4915
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base/fitb_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
     }
   ],
   "comparisons": [],

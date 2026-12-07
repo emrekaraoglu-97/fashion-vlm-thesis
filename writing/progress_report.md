@@ -4,7 +4,7 @@ Master thesis, Master in Artificial Intelligence, FIB.
 Title: Adapting a vision-language model to fashion recommendation tasks with
 LoRA: data construction, fine-tuning and evaluation of Qwen2.5-VL.
 Student: Emre Karaoglu. Supervisor: Meysam Madadi.
-Date: December 2026. Planned defence: ordinary period, 26 to 29 January 2027.
+Date: 7 December 2026. Planned defence: ordinary period, 26 to 29 January 2027.
 
 ## 1. Objectives and how far the plan has been met
 
@@ -51,10 +51,24 @@ Style and occasion labels, open-ended VQA questions, compatibility
 explanations and styling dialogues are produced by a teacher model from
 fixed label lists and seed scenarios. The label lists were revised after
 mapping the 293,105 user tags of the Street Fashion Style dataset onto them
-(vintage/retro added, two labels merged, one dropped). The generation
-pipeline is written, tested end to end with a stand-in backend, resumable,
-and runs with an open model (Gemma 3) rather than a paid API, so the whole
-pipeline is reproducible with no commercial dependency.
+(vintage/retro added, two labels merged, one dropped). The teacher is an
+open model (Gemma 3, 12B, run locally on the free Kaggle GPUs) rather than a
+paid API, so the whole pipeline is reproducible with no commercial
+dependency. The generation is finished: 3,440 style and occasion labels,
+5,000 open question and answer pairs on 2,500 images, 3,500 compatibility
+explanations, 2,841 size and fit questions with the customer message
+reworded, and 1,178 styling dialogues. Every reply goes through a parser
+that rejects wrong formats, invented prices, comments on the customer's
+body, and, for the dialogues, a stylist who uses facts the customer has not
+stated. That last check came from reading the first batch, where a third of
+the dialogues had the problem; the prompt was redesigned so that the teacher
+only sees what the customer says, and the kept rate went from 61 to 84
+percent.
+
+The packaged training file has 23,133 rows over 41,040 images (VQA 10,000,
+compatibility 6,459, style 3,000, size and fit 2,500, advice 1,174) and a
+validation file of 1,789 rows. Rows that share an image with a test file
+were removed.
 
 Evaluation. The protocol is written per task: compatibility AUC and
 fill-in-the-blank accuracy on the standard Polyvore test split, closed VQA
@@ -70,13 +84,29 @@ percent) and deliberately damaged copies (exactly the damage introduced).
 I wrote 300 styling requests and 250 open questions by hand as the held-out
 set.
 
+Baseline. The untuned Qwen2.5-VL-3B was evaluated on the six closed test
+files (11,632 rows), with 95 percent bootstrap intervals:
+
+| Test set | Rows | Metric | Baseline |
+|---|---|---|---|
+| Size and fit, held-out brands | 600 | fully correct answer | 36.3% [32.7, 39.8] |
+| Size and fit, edge cases | 400 | fully correct answer | 29.2% [24.8, 34.2] |
+| Fashionpedia VQA, official test | 4,632 | accuracy | 24.3% [22.9, 25.5] |
+| Fashionpedia VQA, sample of own test split | 2,000 | accuracy | 28.3% [26.0, 30.2] |
+| Polyvore compatibility, disjoint test | 2,000 | AUC | 0.551 [0.528, 0.572] |
+| Polyvore fill-in-the-blank, disjoint test | 2,000 | accuracy | 47.1% [44.9, 49.1] |
+
+The untuned model is close to chance on compatibility (it rates almost every
+outfit 4 out of 5), names an attribute from the Fashionpedia vocabulary
+correctly in under a tenth of the closed questions, and invents a size or
+measurement that is not in the chart in 7 percent of its size answers. These
+are the numbers the fine-tuned model will be compared against, row by row.
+
 Training. The fine-tuning route is ms-swift with LoRA on the language model
-only, rank 16, 4-bit on the free Kaggle GPUs and bf16 where an A100 is
-available, with checkpoint-and-resume because free sessions are capped. The
-run scripts and notebooks exist. The runs themselves are the part of the
-plan that is behind: as of this document the teacher generation and the
-first training run are in progress on Kaggle, and the baseline numbers for
-the untuned model are the first results to be reported.
+only, rank 16, in 4-bit on the free Kaggle GPUs, with checkpoint-and-resume
+because free sessions are capped. The run scripts exist and are tested
+offline; the first run on the GPU starts this week. This is the part of the
+plan that is behind.
 
 Reading. Notes on the seven papers the supervisor assigned and on 80 further
 references for the state of the art, with a bibliography that compiles.
@@ -107,13 +137,12 @@ start later than planned. The scope cut above is what absorbs it.
 
 ## 3. Plan to finish
 
-Until 7 December: teacher generation and packaging of the training file,
-baseline evaluation of the untuned model on every closed test set, smoke
-test and first full LoRA run.
-
-8 to 20 December: remaining seeds as free GPU quota allows, metrics for every
-run, the judge pass on the held-out advice and open VQA sets, and the human
-agreement check on 100 items.
+8 to 20 December: smoke test and the full LoRA run (the free GPU quota is 30
+hours a week, so the run is spread over two or three sessions), evaluation
+of the fine-tuned model against the baseline above, the judge pass on the
+held-out advice and open VQA sets, a second-model check on the generated
+text and the human agreement check on 100 items. Further seeds only if the
+quota allows.
 
 21 December to 8 January: writing, in the order data, method, evaluation,
 results, state of the art, introduction, sustainability and ethics,
@@ -123,6 +152,8 @@ conclusions. Full draft to the supervisor on 8 January.
 week before the defence.
 
 Risks. The free GPU quota is the main one; if it limits the runs, the thesis
-reports one seed with a bootstrap interval instead of three seeds. If the
-teacher generation runs late, the styling advice task is dropped and the
-thesis stands on the other four.
+reports one seed with a bootstrap interval instead of three seeds. The style
+labels are unbalanced (37 percent of images are labelled glamorous/evening),
+so that task will be reported per label and the training mix capped per
+label. Styling advice is fully synthetic and the hardest task to score; if
+its evaluation is not convincing it is presented as exploratory.

@@ -1,0 +1,5 @@
+task     predictions           n  metric        value          95% CI  also                                            
+-------  ------------------  ---  ------------  -----  --------------  ------------------------------------------------
+sizefit  sizefit_test.jsonl  600  row_accuracy  36.3%  [32.7%, 39.8%]  exact size 45.4%, abstain ok 24.0%, halluc. 7.3%
+sizefit  sizefit_edge.jsonl  400  row_accuracy  29.2%  [24.8%, 34.2%]  exact size 42.4%, abstain ok 22.0%, halluc. 8.0%
+wrote /kaggle/working/runs/predictions/base/report.json

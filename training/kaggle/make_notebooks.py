@@ -135,6 +135,53 @@ NOTEBOOKS["03_train"] = [
 ]
 
 
+def colab_first_cell():
+    """The first cell for Google Colab: the same four secrets, read from
+    Colab's own store, and the repo under /content."""
+    lines = [
+        f'REPO = "{GITHUB_REPO}"',
+        "SESSION_HOURS = 11      # free sessions usually end sooner; the scripts save every 30 minutes",
+        "",
+        "import os, subprocess, time",
+        "from google.colab import userdata",
+        f"for name in {SECRETS}:",
+        "    os.environ[name] = userdata.get(name)",
+        'os.environ["GITHUB_REPO"] = REPO',
+        'os.environ["SESSION_DEADLINE"] = str(int(time.time() + SESSION_HOURS * 3600))',
+        "",
+        'path = "/content/thesis"',
+        'url = f"https://{os.environ[\'GITHUB_TOKEN\']}@github.com/{REPO}.git"',
+        "if os.path.isdir(path):",
+        '    subprocess.run(["git", "-C", path, "pull", "-q", "--rebase", url, "main"], check=True)',
+        "else:",
+        '    subprocess.run(["git", "clone", "-q", url, path], check=True)',
+        '    subprocess.run(["git", "-C", path, "remote", "set-url", "origin", f"https://github.com/{REPO}.git"], check=True)',
+        "os.chdir(path)",
+        "",
+        "def run(log, script):",
+        '    """One shell step: stops the notebook if it fails, logs to scratch/logs/<log>.log."""',
+        '    body = f"source training/kaggle/env.sh\\n{{ {script}\\n}} 2>&1 | tee -a $LOGS/{log}.log"',
+        '    subprocess.run(["bash", "-eo", "pipefail", "-c", body], check=True)',
+        "",
+        'subprocess.run(["bash", "training/kaggle/setup.sh"], check=True)',
+    ]
+    return "\n".join(lines)
+
+
+DATA_STEPS = "bash training/kaggle/restore_data.sh\nbash training/kaggle/prepare_data.sh\n"
+
+NOTEBOOKS["04_colab"] = [
+    ("markdown", '# 04. Training and evaluation on Colab\n\nThe same scripts as notebooks 02 and 03, for sessions on a free Colab T4 when the weekly Kaggle GPU quota is used up. State moves through the Kaggle datasets (`thesis-data`, `thesis-runs`, `thesis-results`), so a run started on Kaggle continues here from its newest checkpoint and the other way round.\n\nRequires a T4 runtime and the four secrets (`GITHUB_TOKEN`, `HF_TOKEN`, `KAGGLE_USERNAME`, `KAGGLE_KEY`) in the Colab secrets panel with notebook access switched on.'),
+    ("code", colab_first_cell()),
+    ("markdown", '## Training\n\nRestores the data and the run folder, then continues `seed0` from its newest checkpoint.'),
+    ("code", sh(DATA_STEPS + "bash training/kaggle/install.sh --swift\n"
+               'bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/train.sh seed0 0', "03_train")),
+    ("markdown", '## Evaluation\n\nPredictions of the finished adapter on the six test files and the report paired with the baseline. Resumable.'),
+    ("code", sh(DATA_STEPS + "bash training/kaggle/install.sh\n"
+               'bash training/kaggle/timebox.sh --until "$SESSION_DEADLINE" bash training/kaggle/evaluate.sh seed0', "03_eval")),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))

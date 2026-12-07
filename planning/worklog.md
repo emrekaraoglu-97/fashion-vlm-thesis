@@ -427,3 +427,19 @@ At that speed one pass over the 23,000 rows is about ten hours, so the
 first run is one epoch, not two, and `training/kaggle/train.sh` saves the
 run folder every 30 minutes the way the prediction script does.
 
+Evening. The full run (seed0, one epoch, 22,157 rows after the style
+limits, 1,385 optimizer steps) is at step 920 after six hours, 23.9 s a
+step. Validation loss on 100 rows: 1.13 at step 50, 0.60 at 200, 0.50 at
+500, 0.45 at 900, still falling slowly. Three steps logged a nan gradient
+norm (645, 865, 890) with ordinary losses around them; the clipped update
+seems to be skipped, the loss curve shows nothing. Kaggle's weekly quota
+runs out tonight at about step 1,150.
+
+To not lose the days until the quota resets, `04_colab.ipynb` runs the
+same scripts on a free Colab T4. Nothing in the scripts is specific to
+Kaggle except the paths in `env.sh`, which already had a second branch,
+and the secrets in the first cell. The run folder travels through the
+`thesis-runs` dataset. `evaluate.sh` scores the finished adapter, and
+`predict_all.sh` now restores `thesis-results` before it saves to it, so
+one model's predictions cannot replace another's. Not tested on Colab yet.
+

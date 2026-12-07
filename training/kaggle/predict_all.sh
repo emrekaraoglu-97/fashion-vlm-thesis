@@ -22,6 +22,12 @@ cd "$REPO"
 name=${1:?NAME}; shift
 extra=("$@")
 out=$RUNS_DIR/predictions/$name
+# thesis-results holds the predictions of every model in one archive, and a
+# save replaces it. A fresh session therefore starts from what is stored,
+# or saving one model would drop the others.
+if ! ls "$RUNS_DIR"/predictions/*/*.jsonl >/dev/null 2>&1; then
+    bash training/kaggle/kaggle_ds.sh pull "$DS_RESULTS" "$RUNS_DIR/predictions"
+fi
 mkdir -p "$out"
 [ -f "$PROC/eval/sizefit_test.jsonl" ] || bash training/kaggle/eval_sets.sh
 

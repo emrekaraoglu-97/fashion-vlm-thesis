@@ -88,6 +88,10 @@
    "weight": 1,
    "exclude": {
     "confidence": "low"
+   },
+   "max_per": {
+    "style": 450,
+    "occasion": 700
    }
   },
   "advice": {

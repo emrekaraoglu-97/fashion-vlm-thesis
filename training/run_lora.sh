@@ -7,14 +7,14 @@
 #   NAME     run folder under $RUNS_DIR (default: <repo>/runs)
 #   SEED     passed to --seed
 #   smoke    30 steps on 200 training rows, grad accumulation 1, fresh folder
-#   full     2 epochs over the whole training file
+#   full     EPOCHS (default 2) passes over the whole training file
 #   --qlora  4-bit nf4 base with fp16 compute, for a 16 GB T4 or P100
 #
 # A checkpoint is written every SAVE_STEPS (default 100) and the script
 # always resumes from the newest complete checkpoint in the run folder, so a
 # session that is cut off is continued by running the same command again.
 # Environment knobs, all optional: RUNS_DIR, DATA_DIR, MODEL, SAVE_STEPS,
-# EVAL_STEPS, VAL_ROWS, MAX_PIXELS, MAX_LENGTH, CUDA_VISIBLE_DEVICES.
+# EVAL_STEPS, VAL_ROWS, EPOCHS, MAX_PIXELS, MAX_LENGTH, CUDA_VISIBLE_DEVICES.
 set -euo pipefail
 
 usage() { sed -n '2,20p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
@@ -40,6 +40,7 @@ MODEL=${MODEL:-Qwen/Qwen2.5-VL-3B-Instruct}
 SAVE_STEPS=${SAVE_STEPS:-100}
 EVAL_STEPS=${EVAL_STEPS:-$SAVE_STEPS}
 VAL_ROWS=${VAL_ROWS:-300}
+EPOCHS=${EPOCHS:-2}
 MAX_PIXELS=${MAX_PIXELS:-200704}
 MAX_LENGTH=${MAX_LENGTH:-4096}
 OUT=$RUNS_DIR/$NAME
@@ -80,7 +81,7 @@ if [ "$MODE" = smoke ]; then
           --save_steps 10 --eval_steps 10 --logging_steps 1)
 else
     data=(--dataset "$TRAIN" --val_dataset "$VAL#$VAL_ROWS"
-          --num_train_epochs 2 --gradient_accumulation_steps 16
+          --num_train_epochs "$EPOCHS" --gradient_accumulation_steps 16
           --save_steps "$SAVE_STEPS" --eval_steps "$EVAL_STEPS" --logging_steps 5)
 fi
 

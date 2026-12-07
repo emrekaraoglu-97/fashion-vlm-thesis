@@ -182,6 +182,22 @@ def collect(name, entry, split, root, test_images, drop_leaks, rng):
             seen.add(key)
             rows.append((path, n, row))
     rng.shuffle(rows)
+    # "max_per": {"style": 450} keeps at most 450 rows for any one value of
+    # meta.style. The teacher labelled 37 percent of the images
+    # glamorous/evening, and without a ceiling the easiest thing for the
+    # student to learn is to say that.
+    limits = entry.get("max_per") or {} if split == "train" else {}
+    if limits:
+        seen_values = {key: {} for key in limits}
+        under = []
+        for item in rows:
+            meta = item[2].get("meta") or {}
+            if all(seen_values[key].get(meta.get(key), 0) < limit for key, limit in limits.items()):
+                under.append(item)
+                for key in limits:
+                    seen_values[key][meta.get(key)] = seen_values[key].get(meta.get(key), 0) + 1
+        counts["over_label_limit"] = len(rows) - len(under)
+        rows = under
     rows = rows[:cap]
     counts["kept"] = len(rows)
     return rows, counts
@@ -259,7 +275,9 @@ def main():
                 continue
             print(f"{name} {split}: {', '.join(counts['files'])}: {counts['read']:,} read, "
                   f"{counts['excluded']:,} excluded, {counts['leaked']:,} in a test file, "
-                  f"{counts['duplicates']:,} duplicates, {counts['kept']:,} kept"
+                  f"{counts['duplicates']:,} duplicates, "
+                  + (f"{counts['over_label_limit']:,} over a label limit, " if "over_label_limit" in counts else "")
+                  + f"{counts['kept']:,} kept"
                   + (f" x{weight}" if weight > 1 else ""))
             for _ in range(weight):
                 bucket.extend((name, entry["task"], path, n, row) for path, n, row in rows)

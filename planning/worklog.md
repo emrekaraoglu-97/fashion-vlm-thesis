@@ -397,3 +397,33 @@ default; `prepare_data.sh` restores the images in half an hour at the
 start of a session and that path has worked four times. Notebook 02
 packages first and then predicts, in one session.
 
+## 7 Dec 2026
+
+Baseline finished overnight, 11,632 rows over six test files:
+
+    size and fit, held-out brands   36.3% fully correct [32.7, 39.8]
+    size and fit, edge cases        29.2% [24.8, 34.2]
+    Fashionpedia official test      24.3% accuracy [22.9, 25.5]
+    Fashionpedia own test sample    28.3% [26.0, 30.2]
+    Polyvore compatibility          AUC 0.551 [0.528, 0.572]
+    Polyvore fill-in-the-blank      47.1% [44.9, 49.1]
+
+The base model gives almost every outfit 4 out of 5, and on closed
+attribute questions it is right 7 to 9 percent of the time because it does
+not use the Fashionpedia vocabulary. Numbers and the progress document
+went to Meysam today.
+
+Full count of the style labels: 37 percent glamorous/evening, 47 percent
+evening/party, preppy 23 images. The mix now has `max_per` for the style
+entry (450 per style, 700 per occasion).
+
+Smoke test of the training on a T4, 4-bit: ran first time. 29.9M trainable
+parameters of 2,397M, all in the language model. Validation loss 1.66,
+1.53, 1.50 at steps 10, 20, 30. About 1.1 to 1.9 s a row, 5 GB of memory.
+One step logged a nan gradient norm with a finite loss before and after;
+to watch in the full run, fp16 with a 4-bit base is where that comes from.
+
+At that speed one pass over the 23,000 rows is about ten hours, so the
+first run is one epoch, not two, and `training/kaggle/train.sh` saves the
+run folder every 30 minutes the way the prediction script does.
+

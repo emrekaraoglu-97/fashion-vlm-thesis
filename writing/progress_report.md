@@ -4,169 +4,185 @@ Master thesis, Master in Artificial Intelligence, FIB (UPC).
 Title: Adapting a vision-language model to fashion recommendation tasks with
 LoRA: data construction, fine-tuning and evaluation of Qwen2.5-VL.
 Student: Emre Karaoglu. Supervisor: Meysam Madadi.
-Date: 10 December 2026. Planned defence: ordinary period, 26 to 29 January 2027.
+Date: 11 December 2026. Planned defence: ordinary period, 26 to 29 January 2027.
 
 ## 1. Fulfilment of the plan and objectives
 
 ### 1.1 Objectives
 
-The thesis studies how far a small open vision-language model can be adapted
-to fashion recommendation with parameter-efficient fine-tuning. The model is
-Qwen2.5-VL (3B), adapted with LoRA on the language model, on five tasks
-agreed with the supervisor:
+The objective of the thesis is to adapt an open vision-language model,
+Qwen2.5-VL with 3 billion parameters, to five fashion recommendation tasks
+and to measure the effect of the adaptation. The model is fine-tuned with
+LoRA applied to its language model. The five tasks were set by the
+supervisor:
 
 1. visual question answering about a garment;
 2. outfit compatibility, including fill-in-the-blank;
 3. style and occasion classification;
 4. styling advice in dialogue form;
-5. size and fit questions grounded in a size chart.
+5. size and fit questions answered from a size chart.
 
-The work has three parts, weighted as the supervisor proposed at the start:
-constructing the training data, which is the largest part; fine-tuning, which
-follows an established recipe; and evaluation, which needs the most
-methodological care.
+The work was planned in three parts: building the training data, fine-tuning
+the model, and evaluating it. The supervisor indicated at the start that the
+data would take most of the time and that the evaluation would need the most
+care. The work done so far has followed that order.
 
-### 1.2 Status
+### 1.2 Current status
 
-| Component | Status |
+| Part of the work | Status on 11 December |
 |---|---|
-| Literature review and bibliography | Notes on the seven assigned papers and about 80 further references |
-| Training data for the five tasks | Complete |
-| Evaluation protocol and metric scripts | Complete for the closed tasks; judge-based scoring of the open tasks pending |
-| Baseline evaluation of the untuned model | Complete (Section 1.5) |
-| LoRA fine-tuning | First full run complete (Section 1.6) |
-| Evaluation of the fine-tuned model | Pending, planned for 12 and 13 December |
-| Written report | Outline complete; writing starts 21 December |
+| Literature review | Notes written on the seven papers assigned by the supervisor and on about 80 further references |
+| Training data for the five tasks | Finished |
+| Evaluation protocol and metric scripts | Finished for the tasks with a single correct answer. The scoring of the two open-ended tasks by a judge model has not been run yet |
+| Baseline evaluation of the model before fine-tuning | Finished (Section 1.5) |
+| LoRA fine-tuning | One complete training run finished (Section 1.6) |
+| Evaluation of the fine-tuned model | Not done yet. Planned for 12 and 13 December |
+| Written report | Outline prepared. Writing starts on 21 December |
 
-### 1.3 Data construction
+### 1.3 Training data
 
-Each task has a dataset with a fixed train, validation and test split, and
-every file passes an automatic format check before use.
+Each task has its own dataset with separate training, validation and test
+parts. A script checks the format of every file before it is used.
 
-| Task | Source | How the rows are built | Training rows |
+| Task | Source | How the examples were built | Training examples |
 |---|---|---|---|
-| Visual question answering | Fashionpedia (human attribute labels, 294 attributes) | Closed, yes/no and comparative questions derived from the labels; open questions written by a teacher model | 10,000 |
-| Outfit compatibility | Polyvore Outfits, disjoint split | Compatibility ratings and fill-in-the-blank from the benchmark labels; short explanations written by a teacher model | 6,459 |
-| Style and occasion | Fashionpedia full-outfit images | Labels assigned by a teacher model from fixed lists of ten styles and seven occasions | 2,024 |
-| Size and fit | Synthetic, by design | 28 size charts for 23 invented brands; the correct answer is computed by a tested lookup rule | 2,500 |
-| Styling advice | Synthetic | Dialogues written by a teacher model from sampled scenarios | 1,174 |
+| Visual question answering | Fashionpedia, which has human labels for 294 garment attributes | Questions with one correct answer, yes/no questions and comparison questions were derived from the labels. Open questions and their answers were written by a second model | 10,000 |
+| Outfit compatibility | Polyvore Outfits, disjoint split | Compatibility ratings and fill-in-the-blank questions come from the benchmark labels. A short explanation of each rating was written by a second model | 6,459 |
+| Style and occasion | Fashionpedia images that show a full outfit | A second model assigned one of ten styles and one of seven occasions to each image | 2,024 |
+| Size and fit | Synthetic | 28 size charts were written by hand for 23 invented brands. The correct answer is computed by a rule that is covered by unit tests | 2,500 |
+| Styling advice | Synthetic | Dialogues between a customer and a stylist were written by a second model from sampled scenarios | 1,174 |
 
-The packaged training file has 22,157 rows over 40,261 images, and the
-validation file 1,789 rows. Rows that share an image with a test file were
-removed.
+The final training file contains 22,157 examples and 40,261 images. The
+validation file contains 1,789 examples. Any example that shares an image
+with a test file was removed.
 
-Polyvore. The benchmark layout was reconstructed from the current public
-mirror and verified against the published counts (16,995 / 3,000 / 15,145
-outfits in the disjoint split, 152,785 items). Outfits of up to eight items
-are kept, which retains 97 percent of the benchmark.
+Polyvore. I rebuilt the layout of the benchmark from the public copy that is
+currently available and checked the result against the published figures
+(16,995, 3,000 and 15,145 outfits in the disjoint split, and 152,785 items).
+Outfits with up to eight items are used, which covers 97 percent of the
+benchmark.
 
-Fashionpedia. The converter was adapted to the 2020 release of the ontology,
-which has no fabric labels, uses explicit absence labels in four attribute
-groups and mixes symmetry, fit and shape in one group. Yes/no questions use
-hard negatives chosen by co-occurrence, and the official validation set is
-kept as a held-out test.
+Fashionpedia. The conversion script had to be adapted to the 2020 version of
+the label set. That version has no labels for textile materials, and four of
+its attribute groups contain an explicit label for "none". For the yes/no
+questions, the wrong option is an attribute that often appears on the same
+kind of garment, so that the question cannot be answered without looking at
+the image. The official validation set of Fashionpedia is used only for
+testing.
 
-Size and fit. The customer statements were calibrated against 275,000 real
-reviews from the ModCloth and RentTheRunway datasets, so that the questions
-state the information real customers give (height and bra size more often
-than full measurements). The split is by brand, so the test brands are never
-seen in training.
+Size and fit. I compared the generated customer messages with 275,000 real
+reviews from the ModCloth and RentTheRunway datasets and changed the
+generator to match them. For example, real customers usually give their
+height and bra size and rarely give full body measurements. The brands in
+the test set do not appear in the training set.
 
-Teacher-generated text. The style labels, open questions, compatibility
-explanations and dialogues were generated with an open model (Gemma 3, 12B)
-run on free GPUs, in place of a commercial API, so that the pipeline is
-reproducible at no cost. The label lists were revised after mapping the
-293,105 user tags of the Street Fashion Style dataset onto them. Every
-generated reply passes through a parser that rejects wrong formats, invented
-prices and comments on the customer's body. For the dialogues, the first
-batch showed that the stylist often relied on facts the customer had not
-stated. The prompt was redesigned so that the teacher sees only what the
-customer says, and a check for this was added; the share of accepted
-dialogues rose from 61 to 84 percent.
+Text written by a second model. Four kinds of text were generated: the style
+and occasion labels, the open questions, the compatibility explanations and
+the advice dialogues. The wording of the size and fit questions was also
+varied in this way, without changing the computed answers. The model used is
+Gemma 3, which is openly available, and it was run on free GPUs. I chose it
+over a commercial service so that the data can be regenerated by anyone at no
+cost. Before generating the style labels I compared the label lists with the
+293,105 user tags of the Street Fashion Style dataset and revised them. All
+generated text is checked automatically. A reply is discarded if, for
+example, it has the wrong format, mentions a price or comments on the
+customer's body. In
+the first advice dialogues the stylist often used information that the
+customer had not given. I changed the generation so that the model is shown
+only the information that the customer states, and added a check for this.
+With this change the share of dialogues that pass the checks rose from 61 to
+84 percent.
 
 ### 1.4 Evaluation protocol
 
-| Task | Test data | Metric |
+| Task | Test data | Measure |
 |---|---|---|
-| Outfit compatibility | Polyvore disjoint test split | AUC; fill-in-the-blank accuracy |
-| Visual question answering (closed) | Fashionpedia official validation set | Accuracy by question type, with a balanced yes/no set |
-| Size and fit | Held-out brands and an edge-case set | Fully correct answers; rate of invented numbers |
-| Style and occasion | Held-out images | Macro-F1, reported per label |
-| Styling advice and open questions | Held-out prompts | Pairwise comparison by a judge model, with a human agreement check |
+| Outfit compatibility | Polyvore disjoint test split | AUC for compatibility, accuracy for fill-in-the-blank |
+| Visual question answering, questions with one correct answer | Official Fashionpedia validation set | Accuracy for each type of question |
+| Size and fit | Brands not seen in training, and a separate set of difficult cases | Share of fully correct answers, and share of answers that state a number that is not in the chart |
+| Style and occasion | Images not seen in training | Macro-F1, reported for each label |
+| Styling advice and open questions | Prompts not seen in training | Comparison of the two models' answers by a judge model, with a check of the judge against human judgement |
 
-Two rules shape the protocol. The teacher, the judge and the fine-tuned model
-come from three different model families. The held-out prompts for the open
-tasks, 300 styling requests and 250 open questions, were prepared
-independently of the teacher model, so that the fine-tuned model is not
-scored on imitating the teacher's phrasing. The metric scripts were verified
-on copies of the reference answers and on deliberately damaged copies. All
-results are reported with 95 percent bootstrap confidence intervals.
+The first four rows are measured against human labels or computed answers.
+For the two open-ended tasks, the model that generated the training text, the
+model that is fine-tuned and the judge model belong to three different model
+families. The test prompts for these two tasks (300 styling requests and 250
+open questions) were not produced by the model that generated the training
+text. Without this separation, the fine-tuned model could score well only by
+imitating that model. The metric scripts were tested on copies of the correct
+answers, and on copies in which a known number of answers had been changed.
+All results are reported with 95 percent confidence intervals obtained by
+bootstrap resampling.
 
 ### 1.5 Baseline results
 
-The untuned Qwen2.5-VL-3B was evaluated on the six closed test files, 11,632
-rows in total.
+The model was first evaluated without any fine-tuning on the six test files
+that have a single correct answer, 11,632 questions in total.
 
-| Test set | Rows | Metric | Baseline | 95% interval |
+| Test set | Questions | Measure | Result | 95% interval |
 |---|---|---|---|---|
-| Size and fit, held-out brands | 600 | Fully correct answer | 36.3% | 32.7 to 39.8 |
-| Size and fit, edge cases | 400 | Fully correct answer | 29.2% | 24.8 to 34.2 |
-| Fashionpedia VQA, official test | 4,632 | Accuracy | 24.3% | 22.9 to 25.5 |
-| Fashionpedia VQA, own test split (sample) | 2,000 | Accuracy | 28.3% | 26.0 to 30.2 |
-| Polyvore compatibility, disjoint test | 2,000 | AUC | 0.551 | 0.528 to 0.572 |
-| Polyvore fill-in-the-blank, disjoint test | 2,000 | Accuracy | 47.1% | 44.9 to 49.1 |
+| Size and fit, brands not seen in training | 600 | Fully correct answers | 36.3% | 32.7 to 39.8 |
+| Size and fit, difficult cases | 400 | Fully correct answers | 29.2% | 24.8 to 34.2 |
+| Fashionpedia, official validation set | 4,632 | Accuracy | 24.3% | 22.9 to 25.5 |
+| Fashionpedia, sample of my own test split | 2,000 | Accuracy | 28.3% | 26.0 to 30.2 |
+| Polyvore compatibility, disjoint test split | 2,000 | AUC | 0.551 | 0.528 to 0.572 |
+| Polyvore fill-in-the-blank, disjoint test split | 2,000 | Accuracy | 47.1% | 44.9 to 49.1 |
 
-The untuned model is close to chance on compatibility, where it rates almost
-every outfit 4 out of 5. On closed attribute questions it rarely uses the
-Fashionpedia vocabulary, and in 7 percent of its size answers it states a
-size or measurement that is not in the chart. These are the values the
-fine-tuned model will be compared against on the same rows.
+On compatibility the model performs only slightly better than chance (an AUC
+of 0.5), because it gives almost every outfit a rating of 4 out of 5. On the
+official Fashionpedia set it answers 7 percent of the questions that ask for
+an attribute correctly. In 7 percent of its size answers it states a size or
+a measurement that is not in the chart. The fine-tuned model will be
+evaluated on the same questions and compared with these results.
 
 ### 1.6 Fine-tuning
 
-The first full run was completed on 7 December on free Kaggle T4 GPUs. The
-configuration is LoRA on the language model only (rank 16, alpha 32, 29.9
-million trainable parameters, 1.25 percent of the model), with the base model
-loaded in 4-bit and the vision encoder frozen. The run made one pass over the
-22,157 training rows (1,385 optimisation steps, about nine hours). The
-validation loss fell from 1.13 to 0.44 and levelled off over the last 200
-steps. The evaluation of this adapter on the six test files, paired with the
-baseline, is the next step.
+One complete training run was carried out on 7 December on free Kaggle GPUs
+(Nvidia T4). LoRA was applied to the language model with rank 16 and alpha
+32, which gives 29.9 million trainable parameters, 1.25 percent of the
+model. The vision encoder was kept frozen and the base model was loaded with
+4-bit quantisation so that it fits in the memory of the GPU. The run made one
+pass over the 22,157 training examples, which took 1,385 optimisation steps
+and about nine hours. The loss on the validation examples fell from 1.13 to
+0.44 and had stopped decreasing by the end of the run. This model has not
+been evaluated on the test files yet.
 
 ## 2. Adjustments and their justification
 
-| Adjustment | Justification |
+| Adjustment | Reason |
 |---|---|
-| Defence moved to the January period | To complete the degree this semester |
-| Scope reduced to one multi-task adapter on the 3B model; the 7B model, per-task adapters and the vision-encoder ablation were removed | To fit the shorter calendar; the research question is unchanged |
-| Free GPUs and an open teacher model in place of a rented GPU and a commercial API | Cost and reproducibility; the two closest prior works (FashionM3 and OmniFashion) rely on GPT-written labels and evaluate against them |
-| One training pass in place of two | The weekly free GPU quota is 30 hours and one pass takes nine; the validation loss had levelled off by the end of the pass |
-| Polyvore outfit size raised from four to eight items | Four items kept less than half of the benchmark |
-| Style and occasion lists revised; training rows capped per label | The tag analysis changed the lists; 37 percent of the teacher's labels were one style, so each label is capped |
-| Size and fit generator recalibrated | To match what real customers state in reviews |
-| Advice prompt redesigned | To stop the stylist from using facts the customer had not stated |
+| The defence is planned for January, earlier than first assumed | I intend to finish the degree this semester |
+| Only the 3B model is fine-tuned, with one adapter for all five tasks. The 7B model, the separate adapter for each task and the experiment that also trains the vision encoder were removed | The shorter calendar does not leave time for them. The objective of the thesis is the same |
+| Free GPUs and an open model for text generation are used. The first plan assumed a rented GPU and a commercial model | There is no cost, and the data can be regenerated by others |
+| The model is trained for one pass over the data, and two were planned | The free GPU allowance is 30 hours a week and one pass takes nine. The validation loss had stopped decreasing by the end of the pass |
+| Polyvore outfits with up to eight items are used, and the first limit was four | A limit of four items kept less than half of the benchmark |
+| The style and occasion lists were revised, and the number of training examples for each label was limited | The comparison with real user tags showed gaps in the lists. 37 percent of the generated labels were the same style, and the limit prevents the model from learning to give that answer by default |
+| The generation of the size and fit questions was changed | To match the information that real customers give in reviews |
+| The generation of the advice dialogues was changed | In the first version the stylist used information that the customer had not given |
 
-None of these adjustments changes the objectives. They change the scale of
-the experiments and how the data is built. The experimental work started
-later than first planned, in December, and the reduction in scope absorbs
-that delay.
+These adjustments change the size of the experiments and the way the data is
+built. They do not change the objectives. The experiments started in
+December, later than planned, and the reduction of the scope compensates for
+this delay.
 
 ## 3. Plan to finish
 
 | Period | Work |
 |---|---|
-| 10 to 20 December | Evaluation of the fine-tuned model against the baseline; judge-based scoring of the advice and open-question sets; second-model check of the generated text; human agreement check on 100 items; a second seed if the GPU quota allows |
-| 21 December to 8 January | Writing, in the order data, method, evaluation, results, state of the art, introduction, sustainability and ethics, conclusions |
-| 8 January | Full draft to the supervisor |
-| 9 to 19 January | Corrections, figures and error analysis; final report uploaded one week before the defence |
+| 11 to 20 December | Evaluation of the fine-tuned model and comparison with the baseline. Scoring of the advice and open-question tasks with the judge model. Check of a sample of the generated text by a different model and by hand. A second training run with a different random seed if the GPU allowance permits |
+| 21 December to 8 January | Writing of the report |
+| 8 January | Complete draft sent to the supervisor |
+| 9 to 19 January | Corrections, figures and error analysis. Final report uploaded one week before the defence |
 | 26 to 29 January | Defence |
 
-Risks and how they are handled:
+The main risks are the following.
 
-- GPU quota. If it limits further runs, the thesis reports one seed with
-  bootstrap intervals in place of several seeds.
-- Quality of the generated text. It is measured by the second-model check and
-  the human review, and reported as a limitation.
-- Styling advice. It is the most synthetic task and the hardest to score. If
-  its evaluation is not convincing, it is presented as exploratory and the
-  conclusions rest on the other four tasks.
+- GPU time. If the free allowance does not permit further training runs, the
+  thesis will report one run with confidence intervals.
+- Quality of the generated text. Part of the training data was written by a
+  model and contains errors. Their frequency will be measured on a sample and
+  reported as a limitation.
+- Styling advice. This task depends entirely on generated data and is the
+  most difficult to evaluate. If its evaluation is not reliable, it will be
+  presented as an exploratory result, and the conclusions will be based on
+  the other four tasks.

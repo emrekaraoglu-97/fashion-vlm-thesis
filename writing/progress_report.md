@@ -103,8 +103,10 @@ With this change the share of dialogues that pass the checks rose from 61 to
 | Style and occasion | Images not seen in training | Macro-F1, reported for each label |
 | Styling advice and open questions | Prompts not seen in training | Comparison of the two models' answers by a judge model, with a check of the judge against human judgement |
 
-The first four rows are measured against human labels or computed answers.
-For the two open-ended tasks, the model that generated the training text, the
+The first three rows are measured against human labels or computed answers.
+The style and occasion labels of the test images are generated in the same
+way as the training labels, so a sample of them will be checked by hand. For
+the two open-ended tasks, the model that generated the training text, the
 model that is fine-tuned and the judge model belong to three different model
 families. The test prompts for these two tasks (300 styling requests and 250
 open questions) were not produced by the model that generated the training

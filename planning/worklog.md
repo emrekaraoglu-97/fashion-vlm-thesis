@@ -443,3 +443,36 @@ and the secrets in the first cell. The run folder travels through the
 `predict_all.sh` now restores `thesis-results` before it saves to it, so
 one model's predictions cannot replace another's. Not tested on Colab yet.
 
+## 16 Dec 2026
+
+Nothing ran from 8 to 15 December (ill). Meysam read the progress document
+and sent a review on the 14th. Its four main points are right:
+
+1. The baseline loses most of its points to format. `vqa_closed.py` gives
+   no credit to an answer over 20 words, and the untuned model answers
+   "What is the waistline?" with a paragraph. 7 percent on closed questions
+   is a parsing result, not a knowledge result, and a fine-tuned model that
+   has seen the format 20,000 times would win on formatting alone.
+2. AUC over 1 to 5 ratings is nearly all ties when the model says 4 to
+   everything.
+3. Style and occasion test labels come from the same teacher as the
+   training labels.
+4. The human agreement check on the judge is not defined.
+
+Done today for 1 and 2. `predict.py --format-hint` adds the answer format
+and one made-up example to each prompt, per task and question type; this
+run is called base_hint and is the baseline the adapter is compared with.
+The plain baseline stays in the tables as it is. The closed VQA scorer also
+reports the match with no length limit and the share of answers over the
+limit, and the report shows the unparsed rate for every task. For
+compatibility, `predict.py` stores the probabilities of the tokens 1 to 5
+(or of the candidate letters) at the first answer position; the scorer uses
+the expected rating for AUC and the most probable letter for
+fill-in-the-blank, and keeps the text-based numbers next to them.
+
+Meysam also wants qualitative results: `evaluation/qualitative.py` writes
+random rows with images, prompt, reference and each model's answer.
+
+`evaluate.sh` runs base_hint, then the adapter, in one session. Points 3
+and 4 need labelling by hand and are next.
+

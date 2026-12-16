@@ -5,9 +5,19 @@ usage: compat.py gold.jsonl predictions.jsonl [predictions_b.jsonl]
                  [--second gold_other_order.jsonl predictions_other_order.jsonl]
                  [--json out.json] [--bootstrap N] [--show-errors N]
 
-Rating rows (meta.variant "rating") get AUC against meta.label from the 1 to
-5 rating in the answer, accuracy at a 3.5 threshold and the rating
-distribution per label. Fill-in-the-blank rows get letter accuracy. With
+Rating rows (meta.variant "rating") get AUC against meta.label, accuracy at
+a 3.5 threshold and the rating distribution per label. Fill-in-the-blank
+rows get letter accuracy.
+
+When the prediction lines carry option_probs (predict.py writes the
+probabilities of the tokens 1 to 5, or of the candidate letters, at the
+first answer position), the score of a rating row is the expected rating
+under those probabilities and the pick of a fill-in-the-blank row is the
+most probable letter. An untuned model rates nearly every outfit 4, and
+AUC over a score with that many ties says little; the expected rating has
+none. The numbers read from the answer text are reported next to these, as
+auc_text and accuracy_text, together with how many answers could not be
+read. With
 --second, a run on the same questions with the candidates in another order
 gives the position sensitivity: how often the model picks the same item.
 """
@@ -108,15 +118,21 @@ def main_metric(items):
 
 def score_row(record, prediction):
     meta = record["meta"]
+    probs = getattr(prediction, "extra", {}).get("option_probs")
     if meta["variant"] == "rating":
         rating = parse_rating(prediction)
-        score = rating if rating is not None else UNPARSED_RATING
+        text_score = rating if rating is not None else UNPARSED_RATING
+        score = sum(int(k) * p for k, p in probs.items()) if probs else text_score
         return {"variant": "rating", "label": meta["label"], "rating": rating, "score": score,
+                "text_score": text_score, "from_probs": bool(probs),
                 "correct": (score > THRESHOLD) == (meta["label"] == 1), "unparsed": rating is None}
-    letter = parse_letter(prediction, "".join(c["letter"] for c in meta["candidates"]))
+    letters = "".join(c["letter"] for c in meta["candidates"])
+    text_letter = parse_letter(prediction, letters)
+    letter = max(probs, key=probs.get) if probs else text_letter
     chosen = next((c["item_id"] for c in meta["candidates"] if c["letter"] == letter), None)
     return {"variant": "fitb", "index": meta.get("index"), "gold": meta["answer_letter"], "letter": letter,
-            "item": chosen, "correct": letter == meta["answer_letter"], "unparsed": letter is None}
+            "item": chosen, "correct": letter == meta["answer_letter"], "from_probs": bool(probs),
+            "text_correct": text_letter == meta["answer_letter"], "unparsed": text_letter is None}
 
 
 def score(gold, preds):
@@ -133,15 +149,21 @@ def score(gold, preds):
         metrics["rating"] = {
             "n": len(ratings),
             "auc": auc([i["label"] for i in ratings], [i["score"] for i in ratings]),
+            "auc_text": auc([i["label"] for i in ratings], [i["text_score"] for i in ratings]),
+            "scored_from_probabilities": common.mean(i["from_probs"] for i in ratings),
             "accuracy_at_3.5": common.mean(i["correct"] for i in ratings),
             "unparsed": sum(i["unparsed"] for i in ratings),
+            "unparsed_rate": common.mean(i["unparsed"] for i in ratings),
             "distribution_by_label": distribution,
         }
     if fitb:
         metrics["fitb"] = {
             "n": len(fitb),
             "accuracy": common.mean(i["correct"] for i in fitb),
+            "accuracy_text": common.mean(i["text_correct"] for i in fitb),
+            "scored_from_probabilities": common.mean(i["from_probs"] for i in fitb),
             "unparsed": sum(i["unparsed"] for i in fitb),
+            "unparsed_rate": common.mean(i["unparsed"] for i in fitb),
             "letter_distribution": dict(Counter(i["letter"] or "unparsed" for i in fitb)),
         }
     name = "auc" if ratings else "fitb_accuracy"
@@ -167,14 +189,18 @@ def print_report(result):
     m = result["metrics"]
     if "rating" in m:
         r = m["rating"]
-        print(f"rating rows: {r['n']}, AUC {common.num(r['auc'])}, accuracy at 3.5 {common.pct(r['accuracy_at_3.5'])}, "
+        print(f"rating rows: {r['n']}, AUC {common.num(r['auc'])}"
+              + (" from option probabilities" if r["scored_from_probabilities"] else "")
+              + f", AUC from the answer text {common.num(r['auc_text'])}, "
+              f"accuracy at 3.5 {common.pct(r['accuracy_at_3.5'])}, "
               f"unparsed {r['unparsed']} (scored as {UNPARSED_RATING})")
         rows = [[f"label {label}"] + [d[k] for k in ["1", "2", "3", "4", "5", "unparsed"]]
                 for label, d in r["distribution_by_label"].items()]
         common.print_table(["rating", "1", "2", "3", "4", "5", "unparsed"], rows)
     if "fitb" in m:
         f = m["fitb"]
-        print(f"fill-in-the-blank rows: {f['n']}, accuracy {common.pct(f['accuracy'])}, unparsed {f['unparsed']}, "
+        print(f"fill-in-the-blank rows: {f['n']}, accuracy {common.pct(f['accuracy'])}, "
+              f"from the answer text {common.pct(f['accuracy_text'])}, unparsed {f['unparsed']}, "
               "letters picked: " + ", ".join(f"{k} {v}" for k, v in sorted(f["letter_distribution"].items())))
     if "position" in m:
         p = m["position"]

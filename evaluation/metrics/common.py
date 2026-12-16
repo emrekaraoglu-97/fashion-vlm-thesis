@@ -24,6 +24,19 @@ def gold_answer(record):
     return record["messages"][-1]["content"]
 
 
+class Prediction(str):
+    """The answer text of one prediction. Anything else the prediction line
+    carried (the option probabilities of a compatibility row) is in .extra,
+    so the scorers that only need the text can keep treating it as a string."""
+    extra = {}
+
+
+def prediction(line):
+    text = Prediction(line.get("prediction") or "")
+    text.extra = {k: v for k, v in line.items() if k not in ("id", "prediction", "task")}
+    return text
+
+
 def load_predictions(gold, path):
     """One prediction text per gold record, "" where the run has none.
 
@@ -48,7 +61,7 @@ def load_predictions(gold, path):
         if len(preds) > len(gold):
             raise ValueError(f"{path}: {len(preds)} predictions for {len(gold)} gold records")
         for i, p in enumerate(preds):
-            texts[i] = p.get("prediction") or ""
+            texts[i] = prediction(p)
     else:
         index = {}
         for i, r in enumerate(gold):
@@ -64,7 +77,7 @@ def load_predictions(gold, path):
             if index[key] in seen:
                 raise ValueError(f"{path}: duplicate prediction id {key!r}")
             seen.add(index[key])
-            texts[index[key]] = p.get("prediction") or ""
+            texts[index[key]] = prediction(p)
     missing = len(gold) - min(len(preds), len(gold))
     return texts, missing
 

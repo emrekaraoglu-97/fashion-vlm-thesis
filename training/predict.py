@@ -83,6 +83,66 @@ def to_chat(record, image_root, max_pixels):
     return chat
 
 
+# With --format-hint the answer format of each task is spelled out in the
+# prompt, with one example. The untuned model otherwise loses points for
+# answering in long sentences that the scorers cannot read, and the
+# comparison with the fine-tuned model, which has seen the format 20,000
+# times, would measure formatting. The examples are made up and are not
+# test rows. Which hint applies is read from the row's task and question
+# type, never from its answer.
+FORMAT_HINTS = {
+    ("vqa", "closed"): 'Answer with the attribute name only, in a few words. Example: "High waist."',
+    ("vqa", "yes_no"): 'Answer "Yes" or "No" first, then one short sentence. '
+                       'Example: "No, the dress has an a-line silhouette."',
+    ("vqa", "comparative"): 'Name the garment first, then one short sentence. Example: "The jumpsuit. It is maxi length."',
+    ("compat", "rating"): 'Give the rating first in the form "N/5", then one or two sentences. '
+                          'Example: "2/5. The neon trainers clash with the formal blazer."',
+    ("compat", "fitb"): 'Answer with the letter only. Example: "B"',
+    ("sizefit", None): 'Start with the size you recommend. Example: "Go with the M." If the measurements are '
+                       "outside the chart, say that no size in the chart fits. If the measurements needed are "
+                       "missing, ask for them and do not recommend a size. Use only numbers from the chart "
+                       "and from the customer's message.",
+}
+
+
+def format_hint(record):
+    task, meta = record.get("task"), record.get("meta") or {}
+    kind = meta.get("variant") or meta.get("question_type")
+    if kind and kind.startswith("yesno"):
+        kind = "yes_no"
+    return FORMAT_HINTS.get((task, kind)) or FORMAT_HINTS.get((task, None))
+
+
+def with_hint(record):
+    hint = format_hint(record)
+    if not hint:
+        return record
+    turns = [dict(t) for t in record["messages"]]
+    last_user = max(i for i, t in enumerate(turns[:-1]) if t["role"] == "user")
+    turns[last_user]["content"] += "\n" + hint
+    return dict(record, messages=turns)
+
+
+def option_tokens(record, tokenizer):
+    """The answer options of a compatibility row as single tokens: the ratings
+    1 to 5, or the candidate letters. Their probabilities at the first
+    answer position give a score that does not depend on how the model words
+    its answer, and has no ties."""
+    meta = record.get("meta") or {}
+    if record.get("task") != "compat":
+        return None
+    if meta.get("variant") == "rating":
+        options = ["1", "2", "3", "4", "5"]
+    elif meta.get("variant") == "fitb":
+        options = [c["letter"] for c in meta["candidates"]]
+    else:
+        return None
+    ids = [tokenizer.encode(o, add_special_tokens=False) for o in options]
+    if any(len(i) != 1 for i in ids):
+        return None
+    return options, [i[0] for i in ids]
+
+
 def show(idx, chat):
     print(f"--- row {idx} ---")
     for turn in chat:
@@ -130,11 +190,15 @@ def main():
     ap.add_argument("--max-new-tokens", type=int, default=256)
     ap.add_argument("--dtype", choices=["float16", "bfloat16"], default="float16", help="float16 on T4 and P100")
     ap.add_argument("--load-4bit", action="store_true", help="nf4 base through bitsandbytes")
+    ap.add_argument("--format-hint", action="store_true",
+                    help="add the answer format and one example to each prompt (the instructed baseline)")
     ap.add_argument("--limit", type=int, default=0, help="only the first N rows")
     ap.add_argument("--dry-run", type=int, default=0, metavar="N", help="print N converted prompts and exit")
     args = ap.parse_args()
 
     rows = read_rows(args.test, args.limit)
+    if args.format_hint:
+        rows = [with_hint(r) for r in rows]
     if args.dry_run:
         for idx, record in enumerate(rows[: args.dry_run]):
             show(idx, to_chat(record, args.image_root, args.max_pixels))
@@ -160,13 +224,19 @@ def main():
             images, videos = process_vision_info(chat)
             inputs = processor(text=[text], images=images, videos=videos, padding=True,
                                return_tensors="pt").to(model.device)
+            options = option_tokens(record, processor.tokenizer)
             with torch.inference_mode():
-                generated = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False)
-            new_tokens = generated[0, inputs["input_ids"].shape[1]:]
+                generated = model.generate(**inputs, max_new_tokens=args.max_new_tokens, do_sample=False,
+                                           output_scores=options is not None, return_dict_in_generate=True)
+            new_tokens = generated.sequences[0, inputs["input_ids"].shape[1]:]
             prediction = processor.batch_decode([new_tokens], skip_special_tokens=True,
                                                 clean_up_tokenization_spaces=False)[0].strip()
-            out.write(json.dumps({"id": idx, "prediction": prediction, "task": record.get("task")},
-                                 ensure_ascii=False) + "\n")
+            row = {"id": idx, "prediction": prediction, "task": record.get("task")}
+            if options is not None:
+                names, ids = options
+                probs = torch.softmax(generated.scores[0][0, ids].float(), dim=-1).tolist()
+                row["option_probs"] = {name: round(p, 5) for name, p in zip(names, probs)}
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
             out.flush()
             if n % 50 == 0 or n == len(todo):
                 rate = (time.time() - started) / n

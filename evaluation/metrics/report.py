@@ -27,10 +27,13 @@ SCORERS = {"sizefit": sizefit, "vqa": vqa_closed, "compat": compat, "style": sty
 # The numbers worth a column next to the main metric, per task.
 HEADLINE = {
     "sizefit": [("exact size", "exact_size_accuracy"), ("abstain ok", "abstention_rate"),
-                ("halluc.", "hallucination_rate")],
-    "vqa": [("closed all", ("closed", "all_match")), ("yes/no F1", ("yes_no", "f1")),
+                ("halluc.", "hallucination_rate"), ("unparsed", "unparsed_rate")],
+    "vqa": [("closed", ("closed", "all_match")), ("closed any length", ("closed", "lenient")),
+            ("closed too long", ("closed", "too_long")), ("yes/no F1", ("yes_no", "f1")),
             ("yes rate", ("yes_no", "yes_rate")), ("compar.", ("comparative", "accuracy"))],
-    "compat": [("acc@3.5", ("rating", "accuracy_at_3.5")), ("FITB acc", ("fitb", "accuracy"))],
+    "compat": [("AUC from text", ("rating", "auc_text")), ("acc@3.5", ("rating", "accuracy_at_3.5")),
+               ("unparsed", ("rating", "unparsed_rate")), ("from text", ("fitb", "accuracy_text")),
+               ("unparsed", ("fitb", "unparsed_rate"))],
     "style": [("style F1", ("style", "macro_f1")), ("occasion acc", ("occasion", "accuracy")),
               ("occasion F1", ("occasion", "macro_f1"))],
 }
@@ -110,7 +113,8 @@ def main():
     rows = []
     for r in runs:
         ci = r["main"].get("ci")
-        also = ", ".join(f"{label} {fmt(lookup(r['metrics'], key), '')}" for label, key in HEADLINE[r["task"]]
+        also = ", ".join(f"{label} {fmt(lookup(r['metrics'], key), 'auc' if 'auc' in str(key) else '')}"
+                         for label, key in HEADLINE[r["task"]]
                          if lookup(r["metrics"], key) is not None)
         rows.append([r["task"], os.path.basename(r["pred"]), r["n"], r["main"]["name"],
                      fmt(r["main"]["value"], r["main"]["name"]),

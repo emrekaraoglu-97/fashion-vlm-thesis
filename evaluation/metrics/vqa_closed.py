@@ -115,9 +115,18 @@ def score_closed(meta, prediction, vocab, max_words):
         hits.append(exact or bool(found & accepted))
     same_group = {t for t in found if meta.get("group") in vocab.get(t, set())}
     extra = same_group - set().union(*values)
+    # The same match with no limit on the length of the answer. An answer
+    # that buries the right term in a paragraph is not usable as an
+    # attribute, so it stays wrong in the main number, but the gap between
+    # the two shows how much of a low score is format and how much is not
+    # knowing.
+    anywhere = terms_in(text, vocab)
+    lenient = all(text in accepted or bool(anywhere & accepted) for accepted in values)
     return {
         "any_match": any(hits),
         "all_match": all(hits),
+        "lenient": lenient,
+        "too_long": not short,
         "strict": all(hits) and not extra,
         "correct": all(hits),
         "parsed": sorted(found) or (text if text in set().union(*values) else None),
@@ -212,6 +221,8 @@ def score(gold, preds, max_words=None):
             "any_match": common.mean(i["any_match"] for i in closed),
             "all_match": common.mean(i["all_match"] for i in closed),
             "strict": common.mean(i["strict"] for i in closed),
+            "lenient": common.mean(i["lenient"] for i in closed),
+            "too_long": common.mean(i["too_long"] for i in closed),
         },
         "yes_no": f1_block(yes_no),
         "comparative": {

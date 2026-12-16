@@ -9,7 +9,8 @@
 #
 # What is copied, when it exists: the logs of this session, teacher previews
 # and failure files, stats.json and test_manifest.json from packaging,
-# prediction JSONL with report.json and report.txt, and for a training run
+# prediction JSONL with report.json and report.txt, the qualitative pages
+# with their scaled-down images, and for a training run
 # its log, args.json, logging.jsonl and the trainer_state.json of the newest
 # checkpoint. Files over 50 MB are skipped and named. The commit is made as
 # me, pulled with --rebase first so two sessions pushing on the same day do
@@ -51,6 +52,8 @@ for dir in "$RUNS_DIR"/predictions/*/; do
     name=$(basename "$dir")
     for f in "$dir"/*.jsonl "$dir"/report.json "$dir"/report.txt; do take "$f" "predictions/$name/$(basename "$f")"; done
 done
+while IFS= read -r f; do take "$f" "qualitative/${f#"$RUNS_DIR"/qualitative/}"; done \
+    < <(find "$RUNS_DIR/qualitative" -type f 2>/dev/null)
 for run in "$RUNS_DIR"/*/; do
     [ -f "$run/args.json" ] || [ -n "$(ls "$run"/train_*.log 2>/dev/null)" ] || continue
     name=$(basename "$run")

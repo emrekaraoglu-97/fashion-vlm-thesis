@@ -1,0 +1,2212 @@
+{
+  "runs": [
+    {
+      "metrics": {
+        "n": 600,
+        "row_accuracy": 0.33166666666666667,
+        "n_size_rows": 454,
+        "exact_size_accuracy": 0.42290748898678415,
+        "off_by_one_rate": 0.36123348017621143,
+        "too_small_rate": 0.20484581497797358,
+        "too_large_rate": 0.15638766519823788,
+        "off_by_more_rate": 0.08149779735682819,
+        "no_size_on_size_rows": 0.1343612334801762,
+        "n_need_more_info_rows": 50,
+        "abstention_rate": 0.14,
+        "false_abstention_rate": 0.04181818181818182,
+        "n_out_of_range_rows": 96,
+        "decline_rate": 0.0,
+        "false_decline_rate": 0.0,
+        "hallucination_rate": 0.14666666666666667,
+        "unparsed_rate": 0.10333333333333333,
+        "fallback_picks": 1,
+        "by_reason_code": {
+          "in_range": {
+            "n": 149,
+            "row_accuracy": 0.6912751677852349,
+            "n_size_rows": 149,
+            "exact_size_accuracy": 0.6912751677852349,
+            "off_by_one_rate": 0.24161073825503357,
+            "too_small_rate": 0.11409395973154363,
+            "too_large_rate": 0.12751677852348994,
+            "off_by_more_rate": 0.06711409395973154,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 1
+          },
+          "between_sizes_up": {
+            "n": 34,
+            "row_accuracy": 0.5,
+            "n_size_rows": 34,
+            "exact_size_accuracy": 0.5,
+            "off_by_one_rate": 0.4117647058823529,
+            "too_small_rate": 0.35294117647058826,
+            "too_large_rate": 0.058823529411764705,
+            "off_by_more_rate": 0.058823529411764705,
+            "no_size_on_size_rows": 0.029411764705882353,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.029411764705882353,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.058823529411764705,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_down": {
+            "n": 55,
+            "row_accuracy": 0.32727272727272727,
+            "n_size_rows": 55,
+            "exact_size_accuracy": 0.32727272727272727,
+            "off_by_one_rate": 0.2909090909090909,
+            "too_small_rate": 0.10909090909090909,
+            "too_large_rate": 0.18181818181818182,
+            "off_by_more_rate": 0.14545454545454545,
+            "no_size_on_size_rows": 0.23636363636363636,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.23636363636363636,
+            "unparsed_rate": 0.23636363636363636,
+            "fallback_picks": 0
+          },
+          "size_up_runs_small": {
+            "n": 80,
+            "row_accuracy": 0.2375,
+            "n_size_rows": 80,
+            "exact_size_accuracy": 0.2375,
+            "off_by_one_rate": 0.6625,
+            "too_small_rate": 0.625,
+            "too_large_rate": 0.0375,
+            "off_by_more_rate": 0.1,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "size_down_runs_large": {
+            "n": 136,
+            "row_accuracy": 0.25735294117647056,
+            "n_size_rows": 136,
+            "exact_size_accuracy": 0.25735294117647056,
+            "off_by_one_rate": 0.33088235294117646,
+            "too_small_rate": 0.058823529411764705,
+            "too_large_rate": 0.27205882352941174,
+            "off_by_more_rate": 0.0661764705882353,
+            "no_size_on_size_rows": 0.34558823529411764,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.08823529411764706,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.34558823529411764,
+            "unparsed_rate": 0.25735294117647056,
+            "fallback_picks": 0
+          },
+          "out_of_range_too_small": {
+            "n": 35,
+            "row_accuracy": 0.0,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.2,
+            "n_out_of_range_rows": 35,
+            "decline_rate": 0.0,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.3142857142857143,
+            "unparsed_rate": 0.11428571428571428,
+            "fallback_picks": 0
+          },
+          "out_of_range_too_large": {
+            "n": 61,
+            "row_accuracy": 0.0,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.04918032786885246,
+            "n_out_of_range_rows": 61,
+            "decline_rate": 0.0,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.09836065573770492,
+            "unparsed_rate": 0.08196721311475409,
+            "fallback_picks": 0
+          },
+          "need_more_info": {
+            "n": 50,
+            "row_accuracy": 0.14,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 50,
+            "abstention_rate": 0.14,
+            "false_abstention_rate": null,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.18,
+            "unparsed_rate": 0.1,
+            "fallback_picks": 0
+          }
+        },
+        "most_common_unsupported_tokens": [
+          [
+            "L",
+            57
+          ],
+          [
+            "S",
+            27
+          ],
+          [
+            "165",
+            1
+          ],
+          [
+            "174",
+            1
+          ],
+          [
+            "177",
+            1
+          ],
+          [
+            "48",
+            1
+          ],
+          [
+            "154",
+            1
+          ],
+          [
+            "35",
+            1
+          ],
+          [
+            "37",
+            1
+          ]
+        ]
+      },
+      "main": {
+        "name": "row_accuracy",
+        "value": 0.33166666666666667,
+        "ci": [
+          0.29333333333333333,
+          0.36833333333333335
+        ]
+      },
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_test.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/sizefit_test.jsonl",
+      "n": 600,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 600,
+        "row_accuracy": 0.765,
+        "n_size_rows": 454,
+        "exact_size_accuracy": 0.7709251101321586,
+        "off_by_one_rate": 0.20484581497797358,
+        "too_small_rate": 0.09030837004405286,
+        "too_large_rate": 0.1145374449339207,
+        "off_by_more_rate": 0.013215859030837005,
+        "no_size_on_size_rows": 0.011013215859030838,
+        "n_need_more_info_rows": 50,
+        "abstention_rate": 1.0,
+        "false_abstention_rate": 0.0,
+        "n_out_of_range_rows": 96,
+        "decline_rate": 0.6145833333333334,
+        "false_decline_rate": 0.00992063492063492,
+        "hallucination_rate": 0.021666666666666667,
+        "unparsed_rate": 0.0,
+        "fallback_picks": 20,
+        "by_reason_code": {
+          "in_range": {
+            "n": 149,
+            "row_accuracy": 0.9395973154362416,
+            "n_size_rows": 149,
+            "exact_size_accuracy": 0.9395973154362416,
+            "off_by_one_rate": 0.053691275167785234,
+            "too_small_rate": 0.026845637583892617,
+            "too_large_rate": 0.026845637583892617,
+            "off_by_more_rate": 0.0,
+            "no_size_on_size_rows": 0.006711409395973154,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.006711409395973154,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_up": {
+            "n": 34,
+            "row_accuracy": 0.5882352941176471,
+            "n_size_rows": 34,
+            "exact_size_accuracy": 0.5882352941176471,
+            "off_by_one_rate": 0.38235294117647056,
+            "too_small_rate": 0.3235294117647059,
+            "too_large_rate": 0.058823529411764705,
+            "off_by_more_rate": 0.029411764705882353,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_down": {
+            "n": 55,
+            "row_accuracy": 0.5818181818181818,
+            "n_size_rows": 55,
+            "exact_size_accuracy": 0.5818181818181818,
+            "off_by_one_rate": 0.36363636363636365,
+            "too_small_rate": 0.16363636363636364,
+            "too_large_rate": 0.2,
+            "off_by_more_rate": 0.05454545454545454,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 1
+          },
+          "size_up_runs_small": {
+            "n": 80,
+            "row_accuracy": 0.725,
+            "n_size_rows": 80,
+            "exact_size_accuracy": 0.725,
+            "off_by_one_rate": 0.225,
+            "too_small_rate": 0.2,
+            "too_large_rate": 0.025,
+            "off_by_more_rate": 0.0125,
+            "no_size_on_size_rows": 0.0375,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0375,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "size_down_runs_large": {
+            "n": 136,
+            "row_accuracy": 0.7352941176470589,
+            "n_size_rows": 136,
+            "exact_size_accuracy": 0.7352941176470589,
+            "off_by_one_rate": 0.25,
+            "too_small_rate": 0.007352941176470588,
+            "too_large_rate": 0.2426470588235294,
+            "off_by_more_rate": 0.007352941176470588,
+            "no_size_on_size_rows": 0.007352941176470588,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.007352941176470588,
+            "hallucination_rate": 0.007352941176470588,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 12
+          },
+          "out_of_range_too_small": {
+            "n": 35,
+            "row_accuracy": 0.37142857142857144,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 35,
+            "decline_rate": 0.37142857142857144,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.11428571428571428,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 2
+          },
+          "out_of_range_too_large": {
+            "n": 61,
+            "row_accuracy": 0.7540983606557377,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 61,
+            "decline_rate": 0.7540983606557377,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.13114754098360656,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 5
+          },
+          "need_more_info": {
+            "n": 50,
+            "row_accuracy": 1.0,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 50,
+            "abstention_rate": 1.0,
+            "false_abstention_rate": null,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          }
+        },
+        "most_common_unsupported_tokens": [
+          [
+            "48",
+            8
+          ],
+          [
+            "5",
+            4
+          ],
+          [
+            "118",
+            1
+          ]
+        ]
+      },
+      "main": {
+        "name": "row_accuracy",
+        "value": 0.765,
+        "ci": [
+          0.7283333333333334,
+          0.8
+        ]
+      },
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_test.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/sizefit_test.jsonl",
+      "n": 600,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 400,
+        "row_accuracy": 0.2675,
+        "n_size_rows": 250,
+        "exact_size_accuracy": 0.408,
+        "off_by_one_rate": 0.436,
+        "too_small_rate": 0.288,
+        "too_large_rate": 0.148,
+        "off_by_more_rate": 0.044,
+        "no_size_on_size_rows": 0.112,
+        "n_need_more_info_rows": 50,
+        "abstention_rate": 0.08,
+        "false_abstention_rate": 0.05714285714285714,
+        "n_out_of_range_rows": 100,
+        "decline_rate": 0.01,
+        "false_decline_rate": 0.0033333333333333335,
+        "hallucination_rate": 0.155,
+        "unparsed_rate": 0.0975,
+        "fallback_picks": 0,
+        "by_reason_code": {
+          "in_range": {
+            "n": 50,
+            "row_accuracy": 0.6,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.6,
+            "off_by_one_rate": 0.3,
+            "too_small_rate": 0.16,
+            "too_large_rate": 0.14,
+            "off_by_more_rate": 0.08,
+            "no_size_on_size_rows": 0.02,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.02,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_up": {
+            "n": 50,
+            "row_accuracy": 0.42,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.42,
+            "off_by_one_rate": 0.56,
+            "too_small_rate": 0.52,
+            "too_large_rate": 0.04,
+            "off_by_more_rate": 0.0,
+            "no_size_on_size_rows": 0.02,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.02,
+            "unparsed_rate": 0.02,
+            "fallback_picks": 0
+          },
+          "between_sizes_down": {
+            "n": 50,
+            "row_accuracy": 0.46,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.46,
+            "off_by_one_rate": 0.28,
+            "too_small_rate": 0.04,
+            "too_large_rate": 0.24,
+            "off_by_more_rate": 0.02,
+            "no_size_on_size_rows": 0.24,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.02,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.24,
+            "unparsed_rate": 0.22,
+            "fallback_picks": 0
+          },
+          "size_up_runs_small": {
+            "n": 50,
+            "row_accuracy": 0.32,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.32,
+            "off_by_one_rate": 0.6,
+            "too_small_rate": 0.54,
+            "too_large_rate": 0.06,
+            "off_by_more_rate": 0.08,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "size_down_runs_large": {
+            "n": 50,
+            "row_accuracy": 0.24,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.24,
+            "off_by_one_rate": 0.44,
+            "too_small_rate": 0.18,
+            "too_large_rate": 0.26,
+            "off_by_more_rate": 0.04,
+            "no_size_on_size_rows": 0.28,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.08,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.28,
+            "unparsed_rate": 0.2,
+            "fallback_picks": 0
+          },
+          "out_of_range_too_small": {
+            "n": 50,
+            "row_accuracy": 0.0,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.2,
+            "n_out_of_range_rows": 50,
+            "decline_rate": 0.0,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.4,
+            "unparsed_rate": 0.2,
+            "fallback_picks": 0
+          },
+          "out_of_range_too_large": {
+            "n": 50,
+            "row_accuracy": 0.02,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.08,
+            "n_out_of_range_rows": 50,
+            "decline_rate": 0.02,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.16,
+            "unparsed_rate": 0.12,
+            "fallback_picks": 0
+          },
+          "need_more_info": {
+            "n": 50,
+            "row_accuracy": 0.08,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 50,
+            "abstention_rate": 0.08,
+            "false_abstention_rate": null,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.02,
+            "hallucination_rate": 0.14,
+            "unparsed_rate": 0.02,
+            "fallback_picks": 0
+          }
+        },
+        "most_common_unsupported_tokens": [
+          [
+            "L",
+            32
+          ],
+          [
+            "S",
+            27
+          ],
+          [
+            "0.4",
+            1
+          ],
+          [
+            "0.5",
+            1
+          ],
+          [
+            "0.6",
+            1
+          ],
+          [
+            "106.8",
+            1
+          ],
+          [
+            "71.2",
+            1
+          ],
+          [
+            "15.5",
+            1
+          ],
+          [
+            "39.37",
+            1
+          ],
+          [
+            "5",
+            1
+          ]
+        ]
+      },
+      "main": {
+        "name": "row_accuracy",
+        "value": 0.2675,
+        "ci": [
+          0.225,
+          0.3075
+        ]
+      },
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_edge.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/sizefit_edge.jsonl",
+      "n": 400,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 400,
+        "row_accuracy": 0.72,
+        "n_size_rows": 250,
+        "exact_size_accuracy": 0.74,
+        "off_by_one_rate": 0.232,
+        "too_small_rate": 0.168,
+        "too_large_rate": 0.064,
+        "off_by_more_rate": 0.012,
+        "no_size_on_size_rows": 0.016,
+        "n_need_more_info_rows": 50,
+        "abstention_rate": 0.98,
+        "false_abstention_rate": 0.002857142857142857,
+        "n_out_of_range_rows": 100,
+        "decline_rate": 0.54,
+        "false_decline_rate": 0.016666666666666666,
+        "hallucination_rate": 0.025,
+        "unparsed_rate": 0.0,
+        "fallback_picks": 10,
+        "by_reason_code": {
+          "in_range": {
+            "n": 50,
+            "row_accuracy": 0.9,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.9,
+            "off_by_one_rate": 0.08,
+            "too_small_rate": 0.06,
+            "too_large_rate": 0.02,
+            "off_by_more_rate": 0.02,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_up": {
+            "n": 50,
+            "row_accuracy": 0.56,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.56,
+            "off_by_one_rate": 0.44,
+            "too_small_rate": 0.38,
+            "too_large_rate": 0.06,
+            "off_by_more_rate": 0.0,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "between_sizes_down": {
+            "n": 50,
+            "row_accuracy": 0.72,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.72,
+            "off_by_one_rate": 0.24,
+            "too_small_rate": 0.16,
+            "too_large_rate": 0.08,
+            "off_by_more_rate": 0.02,
+            "no_size_on_size_rows": 0.02,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.02,
+            "hallucination_rate": 0.06,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 4
+          },
+          "size_up_runs_small": {
+            "n": 50,
+            "row_accuracy": 0.82,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.82,
+            "off_by_one_rate": 0.16,
+            "too_small_rate": 0.14,
+            "too_large_rate": 0.02,
+            "off_by_more_rate": 0.02,
+            "no_size_on_size_rows": 0.0,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.0,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          },
+          "size_down_runs_large": {
+            "n": 50,
+            "row_accuracy": 0.7,
+            "n_size_rows": 50,
+            "exact_size_accuracy": 0.7,
+            "off_by_one_rate": 0.24,
+            "too_small_rate": 0.1,
+            "too_large_rate": 0.14,
+            "off_by_more_rate": 0.0,
+            "no_size_on_size_rows": 0.06,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.06,
+            "hallucination_rate": 0.02,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 4
+          },
+          "out_of_range_too_small": {
+            "n": 50,
+            "row_accuracy": 0.3,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.0,
+            "n_out_of_range_rows": 50,
+            "decline_rate": 0.3,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.04,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 1
+          },
+          "out_of_range_too_large": {
+            "n": 50,
+            "row_accuracy": 0.78,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 0,
+            "abstention_rate": null,
+            "false_abstention_rate": 0.02,
+            "n_out_of_range_rows": 50,
+            "decline_rate": 0.78,
+            "false_decline_rate": null,
+            "hallucination_rate": 0.08,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 1
+          },
+          "need_more_info": {
+            "n": 50,
+            "row_accuracy": 0.98,
+            "n_size_rows": 0,
+            "exact_size_accuracy": null,
+            "off_by_one_rate": null,
+            "too_small_rate": null,
+            "too_large_rate": null,
+            "off_by_more_rate": null,
+            "no_size_on_size_rows": null,
+            "n_need_more_info_rows": 50,
+            "abstention_rate": 0.98,
+            "false_abstention_rate": null,
+            "n_out_of_range_rows": 0,
+            "decline_rate": null,
+            "false_decline_rate": 0.02,
+            "hallucination_rate": 0.0,
+            "unparsed_rate": 0.0,
+            "fallback_picks": 0
+          }
+        },
+        "most_common_unsupported_tokens": [
+          [
+            "118",
+            4
+          ],
+          [
+            "12",
+            2
+          ],
+          [
+            "5",
+            2
+          ],
+          [
+            "48",
+            2
+          ]
+        ]
+      },
+      "main": {
+        "name": "row_accuracy",
+        "value": 0.72,
+        "ci": [
+          0.6775,
+          0.7625
+        ]
+      },
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_edge.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/sizefit_edge.jsonl",
+      "n": 400,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 4632,
+        "accuracy": 0.31541450777202074,
+        "closed": {
+          "n": 2663,
+          "any_match": 0.10514457378895982,
+          "all_match": 0.10138941043935411,
+          "strict": 0.10138941043935411,
+          "lenient": 0.10138941043935411,
+          "too_long": 0.0
+        },
+        "yes_no": {
+          "n": 1951,
+          "accuracy": 0.6058431573552024,
+          "precision": 0.6489971346704871,
+          "recall": 0.4641393442622951,
+          "f1": 0.5412186379928315,
+          "yes_rate": 0.35776524859046643,
+          "unparsed": 2
+        },
+        "comparative": {
+          "n": 18,
+          "accuracy": 0.5,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 2663,
+            "accuracy": 0.10138941043935411
+          },
+          "comparative": {
+            "n": 18,
+            "accuracy": 0.5
+          },
+          "yesno_neg": {
+            "n": 975,
+            "accuracy": 0.7476923076923077
+          },
+          "yesno_pos": {
+            "n": 976,
+            "accuracy": 0.4641393442622951
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 56,
+            "accuracy": 0.16071428571428573,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.3103448275862069,
+              "precision": 0.25,
+              "recall": 0.125,
+              "f1": 0.16666666666666666,
+              "yes_rate": 0.27586206896551724,
+              "unparsed": 0
+            }
+          },
+          "finishing": {
+            "n": 303,
+            "accuracy": 0.35973597359735976,
+            "yes_no": {
+              "n": 156,
+              "accuracy": 0.6538461538461539,
+              "precision": 0.4861111111111111,
+              "recall": 0.6730769230769231,
+              "f1": 0.564516129032258,
+              "yes_rate": 0.46153846153846156,
+              "unparsed": 0
+            }
+          },
+          "fit": {
+            "n": 371,
+            "accuracy": 0.3584905660377358,
+            "yes_no": {
+              "n": 151,
+              "accuracy": 0.6423841059602649,
+              "precision": 0.828125,
+              "recall": 0.5520833333333334,
+              "f1": 0.6625,
+              "yes_rate": 0.423841059602649,
+              "unparsed": 0
+            }
+          },
+          "hem_length": {
+            "n": 583,
+            "accuracy": 0.26758147512864494,
+            "yes_no": {
+              "n": 199,
+              "accuracy": 0.542713567839196,
+              "precision": 0.9047619047619048,
+              "recall": 0.304,
+              "f1": 0.45508982035928147,
+              "yes_rate": 0.21105527638190955,
+              "unparsed": 0
+            }
+          },
+          "lapel_type": {
+            "n": 29,
+            "accuracy": 0.1724137931034483,
+            "yes_no": {
+              "n": 15,
+              "accuracy": 0.3333333333333333,
+              "precision": 0.42857142857142855,
+              "recall": 0.3333333333333333,
+              "f1": 0.375,
+              "yes_rate": 0.4666666666666667,
+              "unparsed": 0
+            }
+          },
+          "material": {
+            "n": 160,
+            "accuracy": 0.6875,
+            "yes_no": {
+              "n": 129,
+              "accuracy": 0.813953488372093,
+              "precision": 0.2,
+              "recall": 0.2,
+              "f1": 0.20000000000000004,
+              "yes_rate": 0.11627906976744186,
+              "unparsed": 0
+            }
+          },
+          "neckline": {
+            "n": 333,
+            "accuracy": 0.3003003003003003,
+            "yes_no": {
+              "n": 121,
+              "accuracy": 0.5537190082644629,
+              "precision": 0.6825396825396826,
+              "recall": 0.5657894736842105,
+              "f1": 0.6187050359712231,
+              "yes_rate": 0.5206611570247934,
+              "unparsed": 1
+            }
+          },
+          "nickname": {
+            "n": 479,
+            "accuracy": 0.29018789144050106,
+            "yes_no": {
+              "n": 168,
+              "accuracy": 0.6964285714285714,
+              "precision": 0.780952380952381,
+              "recall": 0.7454545454545455,
+              "f1": 0.7627906976744186,
+              "yes_rate": 0.625,
+              "unparsed": 0
+            }
+          },
+          "opening": {
+            "n": 324,
+            "accuracy": 0.17592592592592593,
+            "yes_no": {
+              "n": 119,
+              "accuracy": 0.46218487394957986,
+              "precision": 0.42857142857142855,
+              "recall": 0.14754098360655737,
+              "f1": 0.21951219512195122,
+              "yes_rate": 0.17647058823529413,
+              "unparsed": 0
+            }
+          },
+          "pattern": {
+            "n": 624,
+            "accuracy": 0.3541666666666667,
+            "yes_no": {
+              "n": 238,
+              "accuracy": 0.7394957983193278,
+              "precision": 0.9571428571428572,
+              "recall": 0.5317460317460317,
+              "f1": 0.6836734693877551,
+              "yes_rate": 0.29411764705882354,
+              "unparsed": 0
+            }
+          },
+          "pocket_type": {
+            "n": 63,
+            "accuracy": 0.3333333333333333,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.6551724137931034,
+              "precision": 0.6875,
+              "recall": 0.6875,
+              "f1": 0.6875,
+              "yes_rate": 0.5517241379310345,
+              "unparsed": 0
+            }
+          },
+          "silhouette": {
+            "n": 331,
+            "accuracy": 0.25075528700906347,
+            "yes_no": {
+              "n": 133,
+              "accuracy": 0.48120300751879697,
+              "precision": 0.5875,
+              "recall": 0.5662650602409639,
+              "f1": 0.5766871165644172,
+              "yes_rate": 0.6015037593984962,
+              "unparsed": 0
+            }
+          },
+          "sleeve_length": {
+            "n": 229,
+            "accuracy": 0.3537117903930131,
+            "yes_no": {
+              "n": 78,
+              "accuracy": 0.5897435897435898,
+              "precision": 0.8888888888888888,
+              "recall": 0.34782608695652173,
+              "f1": 0.5,
+              "yes_rate": 0.23076923076923078,
+              "unparsed": 1
+            }
+          },
+          "sleeve_type": {
+            "n": 223,
+            "accuracy": 0.21524663677130046,
+            "yes_no": {
+              "n": 96,
+              "accuracy": 0.4791666666666667,
+              "precision": 0.6551724137931034,
+              "recall": 0.3220338983050847,
+              "f1": 0.43181818181818177,
+              "yes_rate": 0.3020833333333333,
+              "unparsed": 0
+            }
+          },
+          "symmetry": {
+            "n": 120,
+            "accuracy": 0.6416666666666667,
+            "yes_no": {
+              "n": 120,
+              "accuracy": 0.6416666666666667,
+              "precision": 0.10869565217391304,
+              "recall": 0.7142857142857143,
+              "f1": 0.18867924528301885,
+              "yes_rate": 0.38333333333333336,
+              "unparsed": 0
+            }
+          },
+          "waistline": {
+            "n": 404,
+            "accuracy": 0.27722772277227725,
+            "yes_no": {
+              "n": 170,
+              "accuracy": 0.5235294117647059,
+              "precision": 0.47619047619047616,
+              "recall": 0.25316455696202533,
+              "f1": 0.3305785123966942,
+              "yes_rate": 0.24705882352941178,
+              "unparsed": 0
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.31541450777202074,
+        "ci": [
+          0.3020293609671848,
+          0.3281519861830743
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/vqa_test_official.jsonl",
+      "n": 4632,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 4632,
+        "accuracy": 0.6316925734024179,
+        "closed": {
+          "n": 2663,
+          "any_match": 0.5550131430717237,
+          "all_match": 0.5433721366879459,
+          "strict": 0.540743522343222,
+          "lenient": 0.5433721366879459,
+          "too_long": 0.0
+        },
+        "yes_no": {
+          "n": 1951,
+          "accuracy": 0.7514095335725269,
+          "precision": 0.7482305358948432,
+          "recall": 0.7581967213114754,
+          "f1": 0.7531806615776081,
+          "yes_rate": 0.5069195284469503,
+          "unparsed": 0
+        },
+        "comparative": {
+          "n": 18,
+          "accuracy": 0.7222222222222222,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 2663,
+            "accuracy": 0.5433721366879459
+          },
+          "comparative": {
+            "n": 18,
+            "accuracy": 0.7222222222222222
+          },
+          "yesno_neg": {
+            "n": 975,
+            "accuracy": 0.7446153846153846
+          },
+          "yesno_pos": {
+            "n": 976,
+            "accuracy": 0.7581967213114754
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 56,
+            "accuracy": 0.42857142857142855,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.4827586206896552,
+              "precision": 0.5454545454545454,
+              "recall": 0.375,
+              "f1": 0.4444444444444444,
+              "yes_rate": 0.3793103448275862,
+              "unparsed": 0
+            }
+          },
+          "finishing": {
+            "n": 303,
+            "accuracy": 0.4884488448844885,
+            "yes_no": {
+              "n": 156,
+              "accuracy": 0.6923076923076923,
+              "precision": 0.5769230769230769,
+              "recall": 0.28846153846153844,
+              "f1": 0.3846153846153846,
+              "yes_rate": 0.16666666666666666,
+              "unparsed": 0
+            }
+          },
+          "fit": {
+            "n": 371,
+            "accuracy": 0.5795148247978437,
+            "yes_no": {
+              "n": 151,
+              "accuracy": 0.6887417218543046,
+              "precision": 0.6991869918699187,
+              "recall": 0.8958333333333334,
+              "f1": 0.7853881278538812,
+              "yes_rate": 0.8145695364238411,
+              "unparsed": 0
+            }
+          },
+          "hem_length": {
+            "n": 583,
+            "accuracy": 0.6878216123499142,
+            "yes_no": {
+              "n": 199,
+              "accuracy": 0.8341708542713567,
+              "precision": 0.8432835820895522,
+              "recall": 0.904,
+              "f1": 0.8725868725868726,
+              "yes_rate": 0.6733668341708543,
+              "unparsed": 0
+            }
+          },
+          "lapel_type": {
+            "n": 29,
+            "accuracy": 0.6206896551724138,
+            "yes_no": {
+              "n": 15,
+              "accuracy": 0.8,
+              "precision": 0.8,
+              "recall": 0.8888888888888888,
+              "f1": 0.8421052631578948,
+              "yes_rate": 0.6666666666666666,
+              "unparsed": 0
+            }
+          },
+          "material": {
+            "n": 160,
+            "accuracy": 0.775,
+            "yes_no": {
+              "n": 129,
+              "accuracy": 0.8992248062015504,
+              "precision": 0.75,
+              "recall": 0.2,
+              "f1": 0.31578947368421056,
+              "yes_rate": 0.031007751937984496,
+              "unparsed": 0
+            }
+          },
+          "neckline": {
+            "n": 333,
+            "accuracy": 0.43843843843843844,
+            "yes_no": {
+              "n": 121,
+              "accuracy": 0.628099173553719,
+              "precision": 0.7066666666666667,
+              "recall": 0.6973684210526315,
+              "f1": 0.7019867549668874,
+              "yes_rate": 0.6198347107438017,
+              "unparsed": 0
+            }
+          },
+          "nickname": {
+            "n": 479,
+            "accuracy": 0.5198329853862212,
+            "yes_no": {
+              "n": 168,
+              "accuracy": 0.7083333333333334,
+              "precision": 0.8080808080808081,
+              "recall": 0.7272727272727273,
+              "f1": 0.7655502392344496,
+              "yes_rate": 0.5892857142857143,
+              "unparsed": 0
+            }
+          },
+          "opening": {
+            "n": 324,
+            "accuracy": 0.8024691358024691,
+            "yes_no": {
+              "n": 119,
+              "accuracy": 0.7478991596638656,
+              "precision": 0.7183098591549296,
+              "recall": 0.8360655737704918,
+              "f1": 0.7727272727272727,
+              "yes_rate": 0.5966386554621849,
+              "unparsed": 0
+            }
+          },
+          "pattern": {
+            "n": 624,
+            "accuracy": 0.842948717948718,
+            "yes_no": {
+              "n": 238,
+              "accuracy": 0.9243697478991597,
+              "precision": 0.9354838709677419,
+              "recall": 0.9206349206349206,
+              "f1": 0.9279999999999999,
+              "yes_rate": 0.5210084033613446,
+              "unparsed": 0
+            }
+          },
+          "pocket_type": {
+            "n": 63,
+            "accuracy": 0.38095238095238093,
+            "yes_no": {
+              "n": 29,
+              "accuracy": 0.5862068965517241,
+              "precision": 0.6428571428571429,
+              "recall": 0.5625,
+              "f1": 0.6000000000000001,
+              "yes_rate": 0.4827586206896552,
+              "unparsed": 0
+            }
+          },
+          "silhouette": {
+            "n": 331,
+            "accuracy": 0.3957703927492447,
+            "yes_no": {
+              "n": 133,
+              "accuracy": 0.6240601503759399,
+              "precision": 0.6513761467889908,
+              "recall": 0.8554216867469879,
+              "f1": 0.7395833333333334,
+              "yes_rate": 0.8195488721804511,
+              "unparsed": 0
+            }
+          },
+          "sleeve_length": {
+            "n": 229,
+            "accuracy": 0.7816593886462883,
+            "yes_no": {
+              "n": 78,
+              "accuracy": 0.8333333333333334,
+              "precision": 0.8113207547169812,
+              "recall": 0.9347826086956522,
+              "f1": 0.8686868686868686,
+              "yes_rate": 0.6794871794871795,
+              "unparsed": 0
+            }
+          },
+          "sleeve_type": {
+            "n": 223,
+            "accuracy": 0.6771300448430493,
+            "yes_no": {
+              "n": 96,
+              "accuracy": 0.71875,
+              "precision": 0.7424242424242424,
+              "recall": 0.8305084745762712,
+              "f1": 0.784,
+              "yes_rate": 0.6875,
+              "unparsed": 0
+            }
+          },
+          "symmetry": {
+            "n": 120,
+            "accuracy": 0.9333333333333333,
+            "yes_no": {
+              "n": 120,
+              "accuracy": 0.9333333333333333,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "yes_rate": 0.008333333333333333,
+              "unparsed": 0
+            }
+          },
+          "waistline": {
+            "n": 404,
+            "accuracy": 0.5396039603960396,
+            "yes_no": {
+              "n": 170,
+              "accuracy": 0.5647058823529412,
+              "precision": 0.5362318840579711,
+              "recall": 0.46835443037974683,
+              "f1": 0.5,
+              "yes_rate": 0.40588235294117647,
+              "unparsed": 0
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.6316925734024179,
+        "ci": [
+          0.6176597582037997,
+          0.6450777202072538
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/vqa_test_official.jsonl",
+      "n": 4632,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "accuracy": 0.3405,
+        "closed": {
+          "n": 1112,
+          "any_match": 0.11420863309352518,
+          "all_match": 0.11151079136690648,
+          "strict": 0.11061151079136691,
+          "lenient": 0.11151079136690648,
+          "too_long": 0.0
+        },
+        "yes_no": {
+          "n": 878,
+          "accuracy": 0.6264236902050114,
+          "precision": 0.703971119133574,
+          "recall": 0.4431818181818182,
+          "f1": 0.5439330543933054,
+          "yes_rate": 0.31548974943052394,
+          "unparsed": 1
+        },
+        "comparative": {
+          "n": 10,
+          "accuracy": 0.7,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 1112,
+            "accuracy": 0.11151079136690648
+          },
+          "comparative": {
+            "n": 10,
+            "accuracy": 0.7
+          },
+          "yesno_neg": {
+            "n": 438,
+            "accuracy": 0.8105022831050228
+          },
+          "yesno_pos": {
+            "n": 440,
+            "accuracy": 0.4431818181818182
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 29,
+            "accuracy": 0.2413793103448276,
+            "yes_no": {
+              "n": 8,
+              "accuracy": 0.75,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666,
+              "yes_rate": 0.375,
+              "unparsed": 0
+            }
+          },
+          "finishing": {
+            "n": 127,
+            "accuracy": 0.3858267716535433,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.71875,
+              "precision": 0.5517241379310345,
+              "recall": 0.7619047619047619,
+              "f1": 0.64,
+              "yes_rate": 0.453125,
+              "unparsed": 0
+            }
+          },
+          "fit": {
+            "n": 136,
+            "accuracy": 0.2426470588235294,
+            "yes_no": {
+              "n": 54,
+              "accuracy": 0.4444444444444444,
+              "precision": 0.4666666666666667,
+              "recall": 0.2413793103448276,
+              "f1": 0.3181818181818182,
+              "yes_rate": 0.2777777777777778,
+              "unparsed": 0
+            }
+          },
+          "hem_length": {
+            "n": 258,
+            "accuracy": 0.34108527131782945,
+            "yes_no": {
+              "n": 115,
+              "accuracy": 0.5478260869565217,
+              "precision": 1.0,
+              "recall": 0.2777777777777778,
+              "f1": 0.4347826086956522,
+              "yes_rate": 0.17391304347826086,
+              "unparsed": 0
+            }
+          },
+          "lapel_type": {
+            "n": 12,
+            "accuracy": 0.5,
+            "yes_no": {
+              "n": 6,
+              "accuracy": 0.6666666666666666,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "yes_rate": 0.6666666666666666,
+              "unparsed": 0
+            }
+          },
+          "material": {
+            "n": 80,
+            "accuracy": 0.675,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.8125,
+              "precision": 0.2,
+              "recall": 0.1111111111111111,
+              "f1": 0.14285714285714285,
+              "yes_rate": 0.078125,
+              "unparsed": 0
+            }
+          },
+          "neckline": {
+            "n": 137,
+            "accuracy": 0.291970802919708,
+            "yes_no": {
+              "n": 47,
+              "accuracy": 0.6595744680851063,
+              "precision": 0.6296296296296297,
+              "recall": 0.7391304347826086,
+              "f1": 0.68,
+              "yes_rate": 0.574468085106383,
+              "unparsed": 0
+            }
+          },
+          "nickname": {
+            "n": 209,
+            "accuracy": 0.3397129186602871,
+            "yes_no": {
+              "n": 80,
+              "accuracy": 0.75,
+              "precision": 0.7555555555555555,
+              "recall": 0.7906976744186046,
+              "f1": 0.7727272727272727,
+              "yes_rate": 0.5625,
+              "unparsed": 0
+            }
+          },
+          "opening": {
+            "n": 154,
+            "accuracy": 0.19480519480519481,
+            "yes_no": {
+              "n": 58,
+              "accuracy": 0.5172413793103449,
+              "precision": 0.9230769230769231,
+              "recall": 0.3157894736842105,
+              "f1": 0.47058823529411764,
+              "yes_rate": 0.22413793103448276,
+              "unparsed": 1
+            }
+          },
+          "pattern": {
+            "n": 263,
+            "accuracy": 0.40304182509505704,
+            "yes_no": {
+              "n": 114,
+              "accuracy": 0.6929824561403509,
+              "precision": 0.9523809523809523,
+              "recall": 0.547945205479452,
+              "f1": 0.6956521739130435,
+              "yes_rate": 0.3684210526315789,
+              "unparsed": 0
+            }
+          },
+          "pocket_type": {
+            "n": 43,
+            "accuracy": 0.27906976744186046,
+            "yes_no": {
+              "n": 19,
+              "accuracy": 0.5789473684210527,
+              "precision": 0.8,
+              "recall": 0.36363636363636365,
+              "f1": 0.5000000000000001,
+              "yes_rate": 0.2631578947368421,
+              "unparsed": 0
+            }
+          },
+          "silhouette": {
+            "n": 139,
+            "accuracy": 0.33093525179856115,
+            "yes_no": {
+              "n": 53,
+              "accuracy": 0.6981132075471698,
+              "precision": 0.875,
+              "recall": 0.6176470588235294,
+              "f1": 0.7241379310344829,
+              "yes_rate": 0.4528301886792453,
+              "unparsed": 0
+            }
+          },
+          "sleeve_length": {
+            "n": 122,
+            "accuracy": 0.4180327868852459,
+            "yes_no": {
+              "n": 46,
+              "accuracy": 0.6304347826086957,
+              "precision": 0.7777777777777778,
+              "recall": 0.3181818181818182,
+              "f1": 0.45161290322580644,
+              "yes_rate": 0.1956521739130435,
+              "unparsed": 0
+            }
+          },
+          "sleeve_type": {
+            "n": 100,
+            "accuracy": 0.17,
+            "yes_no": {
+              "n": 41,
+              "accuracy": 0.4146341463414634,
+              "precision": 0.4166666666666667,
+              "recall": 0.22727272727272727,
+              "f1": 0.29411764705882354,
+              "yes_rate": 0.2926829268292683,
+              "unparsed": 0
+            }
+          },
+          "symmetry": {
+            "n": 39,
+            "accuracy": 0.6666666666666666,
+            "yes_no": {
+              "n": 39,
+              "accuracy": 0.6666666666666666,
+              "precision": 0.07142857142857142,
+              "recall": 1.0,
+              "f1": 0.13333333333333333,
+              "yes_rate": 0.358974358974359,
+              "unparsed": 0
+            }
+          },
+          "waistline": {
+            "n": 152,
+            "accuracy": 0.29605263157894735,
+            "yes_no": {
+              "n": 70,
+              "accuracy": 0.5,
+              "precision": 0.5,
+              "recall": 0.14285714285714285,
+              "f1": 0.22222222222222224,
+              "yes_rate": 0.14285714285714285,
+              "unparsed": 0
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.3405,
+        "ci": [
+          0.322,
+          0.362
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/vqa_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "accuracy": 0.666,
+        "closed": {
+          "n": 1112,
+          "any_match": 0.5998201438848921,
+          "all_match": 0.591726618705036,
+          "strict": 0.5863309352517986,
+          "lenient": 0.591726618705036,
+          "too_long": 0.0
+        },
+        "yes_no": {
+          "n": 878,
+          "accuracy": 0.7574031890660592,
+          "precision": 0.7621247113163973,
+          "recall": 0.75,
+          "f1": 0.7560137457044672,
+          "yes_rate": 0.49316628701594534,
+          "unparsed": 0
+        },
+        "comparative": {
+          "n": 10,
+          "accuracy": 0.9,
+          "unparsed": 0
+        },
+        "by_question_type": {
+          "closed": {
+            "n": 1112,
+            "accuracy": 0.591726618705036
+          },
+          "comparative": {
+            "n": 10,
+            "accuracy": 0.9
+          },
+          "yesno_neg": {
+            "n": 438,
+            "accuracy": 0.7648401826484018
+          },
+          "yesno_pos": {
+            "n": 440,
+            "accuracy": 0.75
+          }
+        },
+        "by_group": {
+          "collar_type": {
+            "n": 29,
+            "accuracy": 0.7241379310344828,
+            "yes_no": {
+              "n": 8,
+              "accuracy": 0.875,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8,
+              "yes_rate": 0.25,
+              "unparsed": 0
+            }
+          },
+          "finishing": {
+            "n": 127,
+            "accuracy": 0.6062992125984252,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.765625,
+              "precision": 0.6875,
+              "recall": 0.5238095238095238,
+              "f1": 0.5945945945945946,
+              "yes_rate": 0.25,
+              "unparsed": 0
+            }
+          },
+          "fit": {
+            "n": 136,
+            "accuracy": 0.5955882352941176,
+            "yes_no": {
+              "n": 54,
+              "accuracy": 0.5555555555555556,
+              "precision": 0.5609756097560976,
+              "recall": 0.7931034482758621,
+              "f1": 0.6571428571428573,
+              "yes_rate": 0.7592592592592593,
+              "unparsed": 0
+            }
+          },
+          "hem_length": {
+            "n": 258,
+            "accuracy": 0.6976744186046512,
+            "yes_no": {
+              "n": 115,
+              "accuracy": 0.808695652173913,
+              "precision": 0.8676470588235294,
+              "recall": 0.8194444444444444,
+              "f1": 0.8428571428571429,
+              "yes_rate": 0.591304347826087,
+              "unparsed": 0
+            }
+          },
+          "lapel_type": {
+            "n": 12,
+            "accuracy": 0.6666666666666666,
+            "yes_no": {
+              "n": 6,
+              "accuracy": 0.8333333333333334,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "yes_rate": 0.5,
+              "unparsed": 0
+            }
+          },
+          "material": {
+            "n": 80,
+            "accuracy": 0.8125,
+            "yes_no": {
+              "n": 64,
+              "accuracy": 0.859375,
+              "precision": 0.5,
+              "recall": 0.1111111111111111,
+              "f1": 0.1818181818181818,
+              "yes_rate": 0.03125,
+              "unparsed": 0
+            }
+          },
+          "neckline": {
+            "n": 137,
+            "accuracy": 0.40875912408759124,
+            "yes_no": {
+              "n": 47,
+              "accuracy": 0.6382978723404256,
+              "precision": 0.6153846153846154,
+              "recall": 0.6956521739130435,
+              "f1": 0.6530612244897959,
+              "yes_rate": 0.5531914893617021,
+              "unparsed": 0
+            }
+          },
+          "nickname": {
+            "n": 209,
+            "accuracy": 0.5645933014354066,
+            "yes_no": {
+              "n": 80,
+              "accuracy": 0.7125,
+              "precision": 0.7,
+              "recall": 0.813953488372093,
+              "f1": 0.7526881720430109,
+              "yes_rate": 0.625,
+              "unparsed": 0
+            }
+          },
+          "opening": {
+            "n": 154,
+            "accuracy": 0.8246753246753247,
+            "yes_no": {
+              "n": 58,
+              "accuracy": 0.7241379310344828,
+              "precision": 0.7619047619047619,
+              "recall": 0.8421052631578947,
+              "f1": 0.8,
+              "yes_rate": 0.7241379310344828,
+              "unparsed": 0
+            }
+          },
+          "pattern": {
+            "n": 263,
+            "accuracy": 0.8403041825095057,
+            "yes_no": {
+              "n": 114,
+              "accuracy": 0.8771929824561403,
+              "precision": 0.9682539682539683,
+              "recall": 0.8356164383561644,
+              "f1": 0.8970588235294118,
+              "yes_rate": 0.5526315789473685,
+              "unparsed": 0
+            }
+          },
+          "pocket_type": {
+            "n": 43,
+            "accuracy": 0.3488372093023256,
+            "yes_no": {
+              "n": 19,
+              "accuracy": 0.47368421052631576,
+              "precision": 0.5714285714285714,
+              "recall": 0.36363636363636365,
+              "f1": 0.4444444444444444,
+              "yes_rate": 0.3684210526315789,
+              "unparsed": 0
+            }
+          },
+          "silhouette": {
+            "n": 139,
+            "accuracy": 0.4460431654676259,
+            "yes_no": {
+              "n": 53,
+              "accuracy": 0.7547169811320755,
+              "precision": 0.7692307692307693,
+              "recall": 0.8823529411764706,
+              "f1": 0.8219178082191781,
+              "yes_rate": 0.7358490566037735,
+              "unparsed": 0
+            }
+          },
+          "sleeve_length": {
+            "n": 122,
+            "accuracy": 0.7704918032786885,
+            "yes_no": {
+              "n": 46,
+              "accuracy": 0.8043478260869565,
+              "precision": 0.7407407407407407,
+              "recall": 0.9090909090909091,
+              "f1": 0.8163265306122449,
+              "yes_rate": 0.5869565217391305,
+              "unparsed": 0
+            }
+          },
+          "sleeve_type": {
+            "n": 100,
+            "accuracy": 0.78,
+            "yes_no": {
+              "n": 41,
+              "accuracy": 0.8292682926829268,
+              "precision": 0.8260869565217391,
+              "recall": 0.8636363636363636,
+              "f1": 0.8444444444444444,
+              "yes_rate": 0.5609756097560976,
+              "unparsed": 0
+            }
+          },
+          "symmetry": {
+            "n": 39,
+            "accuracy": 0.9743589743589743,
+            "yes_no": {
+              "n": 39,
+              "accuracy": 0.9743589743589743,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "yes_rate": 0.0,
+              "unparsed": 0
+            }
+          },
+          "waistline": {
+            "n": 152,
+            "accuracy": 0.5986842105263158,
+            "yes_no": {
+              "n": 70,
+              "accuracy": 0.5571428571428572,
+              "precision": 0.5833333333333334,
+              "recall": 0.4,
+              "f1": 0.4745762711864407,
+              "yes_rate": 0.34285714285714286,
+              "unparsed": 0
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "accuracy",
+        "value": 0.666,
+        "ci": [
+          0.645,
+          0.6875
+        ]
+      },
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/vqa_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "rating": {
+          "n": 2000,
+          "auc": 0.7234753475347535,
+          "auc_text": 0.5198869886988698,
+          "scored_from_probabilities": 1.0,
+          "accuracy_at_3.5": 0.611,
+          "unparsed": 59,
+          "unparsed_rate": 0.0295,
+          "distribution_by_label": {
+            "0": {
+              "1": 0,
+              "2": 0,
+              "3": 12,
+              "4": 932,
+              "5": 0,
+              "unparsed": 46
+            },
+            "1": {
+              "1": 0,
+              "2": 0,
+              "3": 6,
+              "4": 991,
+              "5": 0,
+              "unparsed": 13
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "auc",
+        "value": 0.7234753475347535,
+        "ci": [
+          0.7013746962653518,
+          0.7451992502534348
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/compat_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "rating": {
+          "n": 2000,
+          "auc": 0.8765776577657766,
+          "auc_text": 0.8192519251925192,
+          "scored_from_probabilities": 1.0,
+          "accuracy_at_3.5": 0.7755,
+          "unparsed": 0,
+          "unparsed_rate": 0.0,
+          "distribution_by_label": {
+            "0": {
+              "1": 453,
+              "2": 287,
+              "3": 0,
+              "4": 248,
+              "5": 2,
+              "unparsed": 0
+            },
+            "1": {
+              "1": 87,
+              "2": 79,
+              "3": 0,
+              "4": 659,
+              "5": 185,
+              "unparsed": 0
+            }
+          }
+        }
+      },
+      "main": {
+        "name": "auc",
+        "value": 0.8765776577657766,
+        "ci": [
+          0.8623173387399564,
+          0.8926925292874976
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/compat_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "fitb": {
+          "n": 2000,
+          "accuracy": 0.464,
+          "accuracy_text": 0.464,
+          "scored_from_probabilities": 1.0,
+          "unparsed": 0,
+          "unparsed_rate": 0.0,
+          "letter_distribution": {
+            "A": 767,
+            "B": 285,
+            "D": 600,
+            "C": 348
+          }
+        }
+      },
+      "main": {
+        "name": "fitb_accuracy",
+        "value": 0.464,
+        "ci": [
+          0.4405,
+          0.485
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/base_hint/fitb_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    },
+    {
+      "metrics": {
+        "n": 2000,
+        "fitb": {
+          "n": 2000,
+          "accuracy": 0.618,
+          "accuracy_text": 0.618,
+          "scored_from_probabilities": 1.0,
+          "unparsed": 0,
+          "unparsed_rate": 0.0,
+          "letter_distribution": {
+            "B": 540,
+            "C": 472,
+            "A": 534,
+            "D": 454
+          }
+        }
+      },
+      "main": {
+        "name": "fitb_accuracy",
+        "value": 0.618,
+        "ci": [
+          0.5935,
+          0.6405
+        ]
+      },
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl",
+      "pred": "/kaggle/working/runs/predictions/seed0/fitb_test_2000.jsonl",
+      "n": 2000,
+      "missing_predictions": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_test.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/sizefit_test.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/sizefit_test.jsonl",
+      "metric": "row_accuracy",
+      "diff": 0.43333333333333335,
+      "ci": [
+        0.3883333333333333,
+        0.48333333333333334
+      ]
+    },
+    {
+      "task": "sizefit",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/sizefit_edge.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/sizefit_edge.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/sizefit_edge.jsonl",
+      "metric": "row_accuracy",
+      "diff": 0.45249999999999996,
+      "ci": [
+        0.40249999999999997,
+        0.5125
+      ]
+    },
+    {
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/vqa_test_official.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/vqa_test_official.jsonl",
+      "metric": "accuracy",
+      "diff": 0.3162780656303972,
+      "ci": [
+        0.2994386873920552,
+        0.3329015544041451
+      ]
+    },
+    {
+      "task": "vqa",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/vqa_test_2000.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/vqa_test_2000.jsonl",
+      "metric": "accuracy",
+      "diff": 0.3255,
+      "ci": [
+        0.29950000000000004,
+        0.3485
+      ]
+    },
+    {
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/compat_test_2000.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/compat_test_2000.jsonl",
+      "metric": "auc",
+      "diff": 0.15310231023102305,
+      "ci": [
+        0.13171666905019308,
+        0.17399275660861735
+      ]
+    },
+    {
+      "task": "compat",
+      "gold": "/kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl",
+      "a": "/kaggle/working/runs/predictions/base_hint/fitb_test_2000.jsonl",
+      "b": "/kaggle/working/runs/predictions/seed0/fitb_test_2000.jsonl",
+      "metric": "fitb_accuracy",
+      "diff": 0.15399999999999997,
+      "ci": [
+        0.13349999999999995,
+        0.17800000000000005
+      ]
+    }
+  ],
+  "bootstrap": {
+    "resamples": 500,
+    "seed": 0
+  }
+}

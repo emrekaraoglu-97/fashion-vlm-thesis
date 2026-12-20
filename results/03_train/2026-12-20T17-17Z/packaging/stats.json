@@ -1,0 +1,371 @@
+{
+ "seed": 0,
+ "root": "/kaggle/working/thesis/datasets/processed",
+ "drop_leaks": true,
+ "config": {
+  "root": "datasets/processed",
+  "out": "datasets/processed/final",
+  "seed": 0,
+  "entries": {
+   "compat": {
+    "task": "compat",
+    "train": [
+     [
+      "compat/disjoint/compat_train_explained.jsonl",
+      "compat/disjoint/compat_train.jsonl"
+     ]
+    ],
+    "val": [
+     [
+      "compat/disjoint/compat_valid_explained.jsonl",
+      "compat/disjoint/compat_valid.jsonl"
+     ]
+    ],
+    "test": [
+     "compat/disjoint/compat_test.jsonl"
+    ],
+    "cap": 5000,
+    "val_cap": 300,
+    "weight": 1
+   },
+   "fitb": {
+    "task": "compat",
+    "train": [
+     "compat/disjoint/fitb_train.jsonl"
+    ],
+    "val": [
+     "compat/disjoint/fitb_valid.jsonl"
+    ],
+    "test": [
+     "compat/disjoint/fitb_test.jsonl"
+    ],
+    "cap": 3000,
+    "val_cap": 200,
+    "weight": 1
+   },
+   "vqa_closed": {
+    "task": "vqa",
+    "train": [
+     "vqa/train.jsonl"
+    ],
+    "val": [
+     "vqa/val.jsonl"
+    ],
+    "test": [
+     "vqa/test.jsonl",
+     "vqa/test_official.jsonl"
+    ],
+    "cap": 6000,
+    "val_cap": 500,
+    "weight": 1
+   },
+   "vqa_open": {
+    "task": "vqa",
+    "train": [
+     "vqa_open/train.jsonl"
+    ],
+    "val": [
+     "vqa_open/val.jsonl"
+    ],
+    "test": [
+     "vqa_open/test.jsonl",
+     "vqa_open/test_official.jsonl"
+    ],
+    "cap": 4000,
+    "val_cap": 300,
+    "weight": 1
+   },
+   "style": {
+    "task": "style",
+    "train": [
+     "style/train.jsonl"
+    ],
+    "val": [
+     "style/val.jsonl"
+    ],
+    "test": [
+     "style/test.jsonl",
+     "style/test_official.jsonl"
+    ],
+    "cap": 3000,
+    "val_cap": 300,
+    "weight": 1,
+    "exclude": {
+     "confidence": "low"
+    },
+    "max_per": {
+     "style": 450,
+     "occasion": 700
+    }
+   },
+   "advice": {
+    "task": "advice",
+    "train": [
+     "advice/dialogues_train.jsonl"
+    ],
+    "val": [
+     "advice/dialogues_val.jsonl"
+    ],
+    "test": [],
+    "cap": 1500,
+    "val_cap": 200,
+    "weight": 1
+   },
+   "sizefit": {
+    "task": "sizefit",
+    "train": [
+     [
+      "sizefit/train_paraphrased.jsonl",
+      "sizefit/train.jsonl"
+     ]
+    ],
+    "val": [
+     [
+      "sizefit/val_paraphrased.jsonl",
+      "sizefit/val.jsonl"
+     ]
+    ],
+    "test": [
+     "sizefit/test.jsonl",
+     "sizefit/eval_edge_cases.jsonl"
+    ],
+    "cap": 2500,
+    "val_cap": 300,
+    "weight": 1
+   }
+  }
+ },
+ "entries": {
+  "compat": {
+   "train": {
+    "files": [
+     "compat/disjoint/compat_train_explained.jsonl"
+    ],
+    "read": 3500,
+    "excluded": 0,
+    "leaked": 41,
+    "duplicates": 0,
+    "kept": 3459,
+    "weight": 1,
+    "written": 3459
+   },
+   "val": {
+    "files": [
+     "compat/disjoint/compat_valid_explained.jsonl"
+    ],
+    "read": 250,
+    "excluded": 0,
+    "leaked": 3,
+    "duplicates": 0,
+    "kept": 247,
+    "weight": 1,
+    "written": 247
+   }
+  },
+  "fitb": {
+   "train": {
+    "files": [
+     "compat/disjoint/fitb_train.jsonl"
+    ],
+    "read": 16644,
+    "excluded": 0,
+    "leaked": 331,
+    "duplicates": 0,
+    "kept": 3000,
+    "weight": 1,
+    "written": 3000
+   },
+   "val": {
+    "files": [
+     "compat/disjoint/fitb_valid.jsonl"
+    ],
+    "read": 2933,
+    "excluded": 0,
+    "leaked": 69,
+    "duplicates": 0,
+    "kept": 200,
+    "weight": 1,
+    "written": 200
+   }
+  },
+  "vqa_closed": {
+   "train": {
+    "files": [
+     "vqa/train.jsonl"
+    ],
+    "read": 145417,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 6000,
+    "weight": 1,
+    "written": 6000
+   },
+   "val": {
+    "files": [
+     "vqa/val.jsonl"
+    ],
+    "read": 18383,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 500,
+    "weight": 1,
+    "written": 500
+   }
+  },
+  "vqa_open": {
+   "train": {
+    "files": [
+     "vqa_open/train.jsonl"
+    ],
+    "read": 5000,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 4000,
+    "weight": 1,
+    "written": 4000
+   },
+   "val": {
+    "files": [
+     "vqa_open/val.jsonl"
+    ],
+    "read": 300,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 300,
+    "weight": 1,
+    "written": 300
+   }
+  },
+  "style": {
+   "train": {
+    "files": [
+     "style/train.jsonl"
+    ],
+    "read": 3440,
+    "excluded": 1,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 2024,
+    "over_label_limit": 1415,
+    "weight": 1,
+    "written": 2024
+   },
+   "val": {
+    "files": [
+     "style/val.jsonl"
+    ],
+    "read": 197,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 197,
+    "weight": 1,
+    "written": 197
+   }
+  },
+  "advice": {
+   "train": {
+    "files": [
+     "advice/dialogues_train.jsonl"
+    ],
+    "read": 1178,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 4,
+    "kept": 1174,
+    "weight": 1,
+    "written": 1174
+   },
+   "val": {
+    "files": [
+     "advice/dialogues_val.jsonl"
+    ],
+    "read": 56,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 56,
+    "weight": 1,
+    "written": 56
+   }
+  },
+  "sizefit": {
+   "train": {
+    "files": [
+     "sizefit/train_paraphrased.jsonl"
+    ],
+    "read": 2841,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 2500,
+    "weight": 1,
+    "written": 2500
+   },
+   "val": {
+    "files": [
+     "sizefit/val_paraphrased.jsonl"
+    ],
+    "read": 289,
+    "excluded": 0,
+    "leaked": 0,
+    "duplicates": 0,
+    "kept": 289,
+    "weight": 1,
+    "written": 289
+   }
+  }
+ },
+ "val_rows_also_in_train": 0,
+ "train": {
+  "rows": 22157,
+  "by_task": {
+   "vqa": 10000,
+   "style": 2024,
+   "compat": 6459,
+   "sizefit": 2500,
+   "advice": 1174
+  },
+  "by_entry": {
+   "vqa_closed": 6000,
+   "vqa_open": 4000,
+   "style": 2024,
+   "fitb": 3000,
+   "compat": 3459,
+   "sizefit": 2500,
+   "advice": 1174
+  },
+  "with_images": 18483,
+  "text_only": 3674,
+  "distinct_images": 40261
+ },
+ "val": {
+  "rows": 1789,
+  "by_task": {
+   "vqa": 800,
+   "style": 197,
+   "sizefit": 289,
+   "compat": 447,
+   "advice": 56
+  },
+  "by_entry": {
+   "vqa_closed": 500,
+   "style": 197,
+   "sizefit": 289,
+   "compat": 247,
+   "vqa_open": 300,
+   "fitb": 200,
+   "advice": 56
+  },
+  "with_images": 1444,
+  "text_only": 345,
+  "distinct_images": 3356
+ },
+ "train_val_shared_images": 373,
+ "test_images": 75663,
+ "leaked_rows": 444
+}

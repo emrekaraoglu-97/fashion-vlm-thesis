@@ -1,0 +1,534 @@
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/emrekaraoglu00/thesis-data
+License(s): other
+downloaded emrekaraoglu00/thesis-data
+copied the unpacked tree of emrekaraoglu00/thesis-data into /kaggle/working/thesis/datasets/processed
+have /kaggle/working/thesis/datasets/processed/eval/sizefit_test.jsonl
+have /kaggle/working/thesis/datasets/processed/eval/sizefit_edge.jsonl
+have /kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl
+have /kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl
+have /kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl
+have /kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl
+    2000 /kaggle/working/thesis/datasets/processed/eval/compat_test_2000.jsonl
+    2000 /kaggle/working/thesis/datasets/processed/eval/fitb_test_2000.jsonl
+     400 /kaggle/working/thesis/datasets/processed/eval/sizefit_edge.jsonl
+     600 /kaggle/working/thesis/datasets/processed/eval/sizefit_test.jsonl
+    2000 /kaggle/working/thesis/datasets/processed/eval/vqa_test_2000.jsonl
+    4632 /kaggle/working/thesis/datasets/processed/eval/vqa_test_official.jsonl
+   11632 total
+datasets/processed now holds:
+== downloads (2026-12-20T13:58:11Z)
+== polyvore_splits
+owj0421/polyvore-outfits at 5aabda5174: 21 of 21 files, 152.2 MB
+  .gitattributes  387 B
+  LICENSE  0 B
+  README.md  3 KB
+  disjoint_compatibility/test.json  7.6 MB
+  disjoint_compatibility/train.json  8.7 MB
+  disjoint_compatibility/valid.json  1.5 MB
+  disjoint_default/test.json  8.0 MB
+  disjoint_default/train.json  9.2 MB
+  disjoint_default/valid.json  1.6 MB
+  disjoint_fill_in_the_blank/test.json  5.7 MB
+  disjoint_fill_in_the_blank/train.json  6.5 MB
+  disjoint_fill_in_the_blank/valid.json  1.2 MB
+  nondisjoint_compatibility/test.json  5.3 MB
+  nondisjoint_compatibility/train.json  28.4 MB
+  nondisjoint_compatibility/valid.json  2.7 MB
+  nondisjoint_default/test.json  5.7 MB
+  nondisjoint_default/train.json  30.3 MB
+  nondisjoint_default/valid.json  2.8 MB
+  nondisjoint_fill_in_the_blank/test.json  3.9 MB
+  nondisjoint_fill_in_the_blank/train.json  21.0 MB
+  nondisjoint_fill_in_the_blank/valid.json  2.0 MB
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files:  10%|▉         | 2/21 [00:00<00:01, 11.72it/s]Fetching 21 files:  24%|██▍       | 5/21 [00:00<00:01, 13.30it/s]Fetching 21 files:  33%|███▎      | 7/21 [00:00<00:01,  7.98it/s]Fetching 21 files:  43%|████▎     | 9/21 [00:00<00:01,  9.16it/s]Fetching 21 files:  57%|█████▋    | 12/21 [00:01<00:00, 12.24it/s]Fetching 21 files:  71%|███████▏  | 15/21 [00:01<00:00, 14.74it/s]Fetching 21 files:  90%|█████████ | 19/21 [00:01<00:00, 18.92it/s]Fetching 21 files: 100%|██████████| 21/21 [00:01<00:00, 13.09it/s]
+wrote polyvore_splits/PROVENANCE.md, 21 files
+== modcloth
+fetching https://mcauleylab.ucsd.edu/public_datasets/data/modcloth/modcloth_final_data.json.gz
+wrote modcloth_final_data.json.gz, 8.2 MB
+wrote modcloth/PROVENANCE.md, 1 files
+== renttherunway
+fetching https://mcauleylab.ucsd.edu/public_datasets/data/renttherunway/renttherunway_final_data.json.gz
+wrote renttherunway_final_data.json.gz, 29.3 MB
+wrote renttherunway/PROVENANCE.md, 1 files
+== fashion_style_instruct
+neuralwork/fashion-style-instruct at fecb652ca5: 3 of 3 files, 2.5 MB
+  .gitattributes  2 KB
+  README.md  882 B
+  data/train-00000-of-00001-9b0ae8e510f95a07.parquet  2.5 MB
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  67%|██████▋   | 2/3 [00:01<00:00,  1.03it/s]Fetching 3 files: 100%|██████████| 3/3 [00:01<00:00,  1.50it/s]
+wrote fashion_style_instruct/PROVENANCE.md, 3 files
+== fashionpedia_annotations
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_train2020.json
+  256.0 MB of 517.1 MB
+  512.0 MB of 517.1 MB
+wrote instances_attributes_train2020.json, 517.1 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/instances_attributes_val2020.json
+wrote instances_attributes_val2020.json, 13.9 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/attributes_train2020.json
+wrote attributes_train2020.json, 26.2 MB
+fetching https://s3.amazonaws.com/ifashionist-dataset/annotations/attributes_val2020.json
+wrote attributes_val2020.json, 735 KB
+wrote fashionpedia/PROVENANCE.md, 4 files
+== sfs_metadata
+zenodo record 833051 has 30 files, 25.52 GB:
+  README.md  3 KB
+  SFS_metadata.csv  45.3 MB
+  images-00  976.6 MB
+  images-01  976.6 MB
+  images-02  976.6 MB
+  images-03  976.6 MB
+  images-04  976.6 MB
+  images-05  976.6 MB
+  images-06  976.6 MB
+  images-07  976.6 MB
+  images-08  976.6 MB
+  images-09  976.6 MB
+  images-10  976.6 MB
+  images-11  976.6 MB
+  images-12  976.6 MB
+  images-13  976.6 MB
+  images-14  976.6 MB
+  images-15  976.6 MB
+  images-16  976.6 MB
+  images-17  976.6 MB
+  images-18  976.6 MB
+  images-19  976.6 MB
+  images-20  976.6 MB
+  images-21  976.6 MB
+  images-22  976.6 MB
+  images-23  976.6 MB
+  images-24  976.6 MB
+  images-25  976.6 MB
+  images-26  699.4 MB
+  qual_data.zip  910 KB
+fetching https://zenodo.org/api/records/833051/files/SFS_metadata.csv/content
+wrote SFS_metadata.csv, 45.3 MB
+fetching https://zenodo.org/api/records/833051/files/README.md/content
+wrote README.md, 3 KB
+wrote sfs/PROVENANCE.md, 2 files
+== polyvore_official
+mvasil/polyvore-outfits at 22cc0c748c: 38 of 38 files, 4.00 GB
+  .gitattributes  316 B
+  .gitignore  18 B
+  README.md  7 KB
+  categories.csv  5 KB
+  data/disjoint/test.parquet  628.6 MB
+  data/disjoint/train.parquet  649.1 MB
+  data/disjoint/validation.parquet  132.4 MB
+  data/nondisjoint/test.parquet  426.8 MB
+  data/nondisjoint/train.parquet  1.79 GB
+  data/nondisjoint/validation.parquet  223.5 MB
+  disjoint/compatibility_test.txt  1.8 MB
+  disjoint/compatibility_train.txt  2.0 MB
+  disjoint/compatibility_valid.txt  372 KB
+  disjoint/fill_in_blank_test.json  2.4 MB
+  disjoint/fill_in_blank_train.json  2.8 MB
+  disjoint/fill_in_blank_valid.json  501 KB
+  disjoint/test.json  8.0 MB
+  disjoint/train.json  9.2 MB
+  disjoint/typespaces.p  1 KB
+  disjoint/valid.json  1.6 MB
+  maryland_polyvore_hardneg/compatibility_test.txt  432 KB
+  maryland_polyvore_hardneg/compatibility_train.txt  2.6 MB
+  maryland_polyvore_hardneg/compatibility_valid.txt  211 KB
+  maryland_polyvore_hardneg/fill_in_blank_test.json  1.1 MB
+  maryland_polyvore_hardneg/fill_in_blank_train.json  6.2 MB
+  maryland_polyvore_hardneg/fill_in_blank_valid.json  524 KB
+  nondisjoint/compatibility_test.txt  1.3 MB
+  nondisjoint/compatibility_train.txt  6.7 MB
+  nondisjoint/compatibility_valid.txt  650 KB
+  nondisjoint/fill_in_blank_test.json  1.7 MB
+  nondisjoint/fill_in_blank_train.json  8.9 MB
+  nondisjoint/fill_in_blank_valid.json  854 KB
+  nondisjoint/test.json  5.7 MB
+  nondisjoint/train.json  30.3 MB
+  nondisjoint/typespaces.p  1 KB
+  nondisjoint/valid.json  2.8 MB
+  polyvore_item_metadata.json  100.3 MB
+  polyvore_outfit_titles.json  6.6 MB
+Fetching 38 files:   0%|          | 0/38 [00:00<?, ?it/s]Fetching 38 files:   5%|▌         | 2/38 [00:00<00:02, 12.05it/s]Fetching 38 files:  13%|█▎        | 5/38 [00:00<00:02, 14.62it/s]Fetching 38 files:  21%|██        | 8/38 [00:00<00:01, 16.71it/s]Fetching 38 files:  26%|██▋       | 10/38 [00:00<00:01, 16.83it/s]Fetching 38 files:  32%|███▏      | 12/38 [00:00<00:02, 11.68it/s]Fetching 38 files:  37%|███▋      | 14/38 [00:01<00:01, 12.71it/s]Fetching 38 files:  45%|████▍     | 17/38 [00:01<00:01, 15.45it/s]Fetching 38 files:  50%|█████     | 19/38 [00:01<00:01, 15.60it/s]Fetching 38 files:  55%|█████▌    | 21/38 [00:01<00:01, 10.89it/s]Fetching 38 files:  63%|██████▎   | 24/38 [00:01<00:01, 12.43it/s]Fetching 38 files:  68%|██████▊   | 26/38 [00:02<00:01, 11.51it/s]Fetching 38 files:  74%|███████▎  | 28/38 [00:02<00:00, 10.31it/s]Fetching 38 files:  79%|███████▉  | 30/38 [00:03<00:01,  4.36it/s]Fetching 38 files:  82%|████████▏ | 31/38 [00:03<00:01,  4.17it/s]Fetching 38 files:  84%|████████▍ | 32/38 [00:03<00:01,  4.29it/s]Fetching 38 files:  87%|████████▋ | 33/38 [00:05<00:02,  1.91it/s]Fetching 38 files:  89%|████████▉ | 34/38 [00:05<00:01,  2.08it/s]Fetching 38 files:  92%|█████████▏| 35/38 [00:06<00:01,  1.98it/s]Fetching 38 files:  95%|█████████▍| 36/38 [00:08<00:02,  1.03s/it]Fetching 38 files: 100%|██████████| 38/38 [00:09<00:00,  1.32it/s]Fetching 38 files: 100%|██████████| 38/38 [00:09<00:00,  3.93it/s]
+wrote polyvore_official/PROVENANCE.md, 38 files
+== fashionpedia images (2026-12-20T13:59:19Z)
+== fashionpedia_images
+fetching https://s3.amazonaws.com/ifashionist-dataset/images/train2020.zip
+  256.0 MB of 3.11 GB
+  512.0 MB of 3.11 GB
+  768.0 MB of 3.11 GB
+  1.00 GB of 3.11 GB
+  1.25 GB of 3.11 GB
+  1.50 GB of 3.11 GB
+  1.75 GB of 3.11 GB
+  2.00 GB of 3.11 GB
+  2.25 GB of 3.11 GB
+  2.50 GB of 3.11 GB
+  2.75 GB of 3.11 GB
+  3.00 GB of 3.11 GB
+wrote train2020.zip, 3.11 GB
+fetching https://s3.amazonaws.com/ifashionist-dataset/images/val_test2020.zip
+wrote val_test2020.zip, 225.5 MB
+wrote fashionpedia/PROVENANCE.md, 6 files
+unpacked 45623 files into /kaggle/working/thesis/datasets/processed/fashionpedia/train, removed /kaggle/working/thesis/datasets/raw/fashionpedia/train2020.zip
+unpacked 3200 files into /kaggle/working/thesis/datasets/processed/fashionpedia/test, removed /kaggle/working/thesis/datasets/raw/fashionpedia/val_test2020.zip
+== polyvore images (2026-12-20T14:01:03Z)
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/test.parquet
+  70,035 rows, 1 row groups
+  schema:
+    item_id: string
+    image: struct<bytes: binary, path: string>
+      child 0, bytes: binary
+      child 1, path: string
+    -- schema metadata --
+    pandas: '{"index_columns": [{"kind": "range", "name": null, "start": 0, "' + 486
+  first row:
+    item_id: '194734151'
+    image: {bytes: <6668 bytes, starts b'\xff\xd8\xff\xe0'>, path: '194734151.jpg'}
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/test.parquet: written 70,035
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/train.parquet: already there 84, written 71,883
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/disjoint/validation.parquet: already there 3,790, written 10,867
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/test.parquet: already there 28,544, written 19,310
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/train.parquet: already there 131,457, written 73,222
+/kaggle/working/thesis/datasets/raw/polyvore_official/data/nondisjoint/validation.parquet: already there 19,441, written 5,691
+total: already there 183,316, written 251,008
+251,008 files in /kaggle/working/thesis/datasets/processed/polyvore_outfits/images
+== converters (2026-12-20T14:01:37Z)
+have compat/disjoint
+have compat/nondisjoint
+have vqa
+have sizefit
+have advice scenarios
+have teacher inputs
+== validation (2026-12-20T14:01:37Z)
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_test.jsonl: 29,538 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_train_explained.jsonl: 3,500 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_train.jsonl: 33,288 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_valid_explained.jsonl: 250 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/compat_valid.jsonl: 5,866 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_test.jsonl: 14,769 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_train.jsonl: 16,644 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/disjoint/fitb_valid.jsonl: 2,933 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_test.jsonl: 19,290 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_train.jsonl: 102,976 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/compat_valid.jsonl: 9,616 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_test.jsonl: 9,645 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_train.jsonl: 51,488 good, 0 bad
+/kaggle/working/thesis/datasets/processed/compat/nondisjoint/fitb_valid.jsonl: 4,808 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/eval_edge_cases.jsonl: 400 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/test.jsonl: 600 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/train.jsonl: 3,000 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/train_paraphrased.jsonl: 2,841 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/val.jsonl: 300 good, 0 bad
+/kaggle/working/thesis/datasets/processed/sizefit/val_paraphrased.jsonl: 289 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/test.jsonl: 18,364 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/test_official.jsonl: 4,632 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/train.jsonl: 145,417 good, 0 bad
+/kaggle/working/thesis/datasets/processed/vqa/val.jsonl: 18,383 good, 0 bad
+total: 498,837 good, 0 bad
+  7.6G	/kaggle/working/thesis/datasets/raw
+  4.2G	/kaggle/working/thesis/datasets/processed
+data ready (2026-12-20T14:02:58Z)
+torch 2.11.0+cu130, cuda 13.0, available True
+transformers 5.12.1, peft 0.20.0, accelerate 1.15.0
+bigframes 2.51.0 requires google-cloud-bigquery-storage, which is not installed.
+google-colab 1.0.0 has requirement jupyter-server==2.20.0, but you have jupyter-server 2.12.5.
+google-colab 1.0.0 has requirement pandas==2.2.3, but you have pandas 2.3.3.
+google-colab 1.0.0 has requirement requests==2.32.4, but you have requests 2.34.2.
+dopamine-rl 4.1.2 has requirement gym<=0.25.2, but you have gym 0.26.2.
+moviepy 1.0.3 has requirement decorator<5.0,>=4.0.2, but you have decorator 5.3.1.
+ydf 0.15.0 has requirement protobuf<7.0.0,>=5.29.1, but you have protobuf 7.36.2.
+gradio 6.30.0 has requirement pillow<13.0,>=8.0, but you have pillow 13.0.0.
+pip check found conflicts; usually Kaggle's own packages, harmless unless an import above failed
+time box 39249s starts 14:03:42Z: bash training/kaggle/evaluate.sh seed0
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/emrekaraoglu00/thesis-runs
+License(s): other
+downloaded emrekaraoglu00/thesis-runs
+copied the unpacked tree of emrekaraoglu00/thesis-runs into /kaggle/working/runs
+evaluating seed0, checkpoint-1385 (2026-12-20T14:03:52Z)
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset URL: https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
+License(s): other
+downloaded emrekaraoglu00/thesis-results
+copied the unpacked tree of emrekaraoglu00/thesis-results into /kaggle/working/runs/predictions
+== base_hint on sizefit_test, gpu 0 (2026-12-20T14:03:54Z)
+== base_hint on compat_test_2000, gpu 1 (2026-12-20T14:03:54Z)
+[sizefit_test] 600 rows, 0 already in /kaggle/working/runs/predictions/base_hint/sizefit_test.jsonl, 600 to do
+[compat_test_2000] 2,000 rows, 0 already in /kaggle/working/runs/predictions/base_hint/compat_test_2000.jsonl, 2,000 to do
+[sizefit_test] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[sizefit_test] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[compat_test_2000] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[compat_test_2000] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[sizefit_test] Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:37<00:37, 37.36s/it]Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 17.80s/it]Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 20.73s/it]
+[compat_test_2000] Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:37<00:37, 37.29s/it]Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 17.76s/it]Fetching 2 files: 100%|██████████| 2/2 [00:41<00:00, 20.69s/it]
+[compat_test_2000] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:01<13:52,  1.01s/it]Loading weights:   9%|▉         | 75/824 [00:01<00:09, 78.24it/s]Loading weights:  11%|█▏        | 93/824 [00:01<00:08, 84.83it/s]Loading weights:  13%|█▎        | 108/824 [00:01<00:07, 91.36it/s]Loading weights:  15%|█▍        | 122/824 [00:01<00:08, 79.95it/s]Loading weights:  16%|█▌        | 133/824 [00:01<00:09, 75.63it/s]Loading weights:  18%|█▊        | 147/824 [00:02<00:10, 63.75it/s]Loading weights:  19%|█▉        | 160/824 [00:02<00:09, 69.78it/s]Loading weights:  21%|██        | 171/824 [00:02<00:08, 73.12it/s]Loading weights:  22%|██▏       | 183/824 [00:02<00:09, 66.36it/s]Loading weights:  24%|██▎       | 195/824 [00:02<00:08, 73.02it/s]Loading weights:  25%|██▌       | 207/824 [00:03<00:09, 64.09it/s]Loading weights:  27%|██▋       | 220/824 [00:03<00:08, 70.27it/s]Loading weights:  28%|██▊       | 231/824 [00:03<00:08, 66.99it/s]Loading weights:  30%|██▉       | 244/824 [00:03<00:08, 65.69it/s]Loading weights:  31%|███       | 255/824 [00:03<00:08, 69.01it/s]Loading weights:  32%|███▏      | 267/824 [00:04<00:08, 63.34it/s]Loading weights:  34%|███▍      | 281/824 [00:04<00:08, 64.91it/s]Loading weights:  36%|███▌      | 293/824 [00:04<00:07, 68.12it/s]Loading weights:  37%|███▋      | 304/824 [00:04<00:07, 67.92it/s]Loading weights:  39%|███▊      | 319/824 [00:04<00:06, 83.62it/s]Loading weights:  40%|███▉      | 329/824 [00:04<00:07, 69.33it/s]Loading weights:  43%|████▎     | 351/824 [00:05<00:06, 77.22it/s]Loading weights:  44%|████▍     | 364/824 [00:05<00:06, 74.69it/s]Loading weights:  46%|████▌     | 377/824 [00:05<00:05, 76.54it/s]Loading weights:  47%|████▋     | 387/824 [00:05<00:05, 74.41it/s]Loading weights:  48%|████▊     | 399/824 [00:05<00:05, 75.66it/s]Loading weights:  50%|████▉     | 411/824 [00:05<00:04, 83.56it/s]Loading weights:  51%|█████     | 420/824 [00:05<00:04, 84.56it/s]Loading weights:  52%|█████▏    | 429/824 [00:06<00:04, 80.40it/s]Loading weights:  58%|█████▊    | 478/824 [00:06<00:01, 177.22it/s]Loading weights:  63%|██████▎   | 522/824 [00:06<00:01, 239.45it/s]Loading weights:  68%|██████▊   | 564/824 [00:06<00:00, 285.18it/s]Loading weights:  75%|███████▍  | 616/824 [00:06<00:00, 340.91it/s]Loading weights:  80%|███████▉  | 656/824 [00:06<00:00, 351.35it/s]Loading weights:  85%|████████▍ | 697/824 [00:06<00:00, 364.89it/s]Loading weights:  90%|█████████ | 742/824 [00:06<00:00, 385.63it/s]Loading weights:  97%|█████████▋| 798/824 [00:06<00:00, 434.19it/s]Loading weights: 100%|██████████| 824/824 [00:07<00:00, 116.46it/s]
+[sizefit_test] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:00<03:45,  3.65it/s]Loading weights:   3%|▎         | 28/824 [00:00<00:11, 71.71it/s]Loading weights:   6%|▌         | 51/824 [00:00<00:10, 76.52it/s]Loading weights:   8%|▊         | 65/824 [00:00<00:08, 88.85it/s]Loading weights:   9%|▉         | 76/824 [00:01<00:09, 76.39it/s]Loading weights:  11%|█         | 89/824 [00:01<00:10, 72.97it/s]Loading weights:  13%|█▎        | 111/824 [00:01<00:09, 73.74it/s]Loading weights:  15%|█▌        | 125/824 [00:01<00:08, 84.57it/s]Loading weights:  16%|█▋        | 135/824 [00:01<00:09, 76.14it/s]Loading weights:  18%|█▊        | 147/824 [00:01<00:08, 79.53it/s]Loading weights:  19%|█▉        | 159/824 [00:02<00:09, 72.04it/s]Loading weights:  21%|██        | 171/824 [00:02<00:08, 81.05it/s]Loading weights:  22%|██▏       | 183/824 [00:02<00:09, 68.67it/s]Loading weights:  24%|██▎       | 195/824 [00:02<00:08, 74.21it/s]Loading weights:  25%|██▌       | 207/824 [00:02<00:08, 73.25it/s]Loading weights:  26%|██▌       | 215/824 [00:02<00:08, 74.62it/s]Loading weights:  27%|██▋       | 223/824 [00:03<00:08, 74.99it/s]Loading weights:  28%|██▊       | 232/824 [00:03<00:08, 70.43it/s]Loading weights:  30%|██▉       | 244/824 [00:03<00:07, 81.56it/s]Loading weights:  31%|███       | 255/824 [00:03<00:07, 72.98it/s]Loading weights:  32%|███▏      | 267/824 [00:03<00:07, 79.04it/s]Loading weights:  33%|███▎      | 276/824 [00:03<00:07, 72.02it/s]Loading weights:  34%|███▍      | 284/824 [00:03<00:07, 67.70it/s]Loading weights:  35%|███▌      | 292/824 [00:04<00:08, 65.60it/s]Loading weights:  37%|███▋      | 303/824 [00:04<00:07, 65.17it/s]Loading weights:  38%|███▊      | 316/824 [00:04<00:06, 77.22it/s]Loading weights:  40%|███▉      | 327/824 [00:04<00:07, 66.43it/s]Loading weights:  41%|████      | 339/824 [00:04<00:06, 74.51it/s]Loading weights:  42%|████▏     | 348/824 [00:04<00:06, 73.13it/s]Loading weights:  43%|████▎     | 356/824 [00:04<00:06, 72.96it/s]Loading weights:  44%|████▍     | 364/824 [00:04<00:06, 71.38it/s]Loading weights:  46%|████▌     | 377/824 [00:05<00:06, 69.11it/s]Loading weights:  47%|████▋     | 387/824 [00:05<00:05, 74.56it/s]Loading weights:  48%|████▊     | 399/824 [00:05<00:06, 69.73it/s]Loading weights:  50%|█████     | 412/824 [00:05<00:04, 82.64it/s]Loading weights:  51%|█████▏    | 423/824 [00:05<00:04, 88.12it/s]Loading weights:  56%|█████▌    | 462/824 [00:05<00:02, 161.59it/s]Loading weights:  63%|██████▎   | 520/824 [00:05<00:01, 264.72it/s]Loading weights:  69%|██████▉   | 572/824 [00:06<00:00, 331.10it/s]Loading weights:  76%|███████▌  | 624/824 [00:06<00:00, 381.75it/s]Loading weights:  81%|████████  | 665/824 [00:06<00:00, 380.97it/s]Loading weights:  86%|████████▋ | 712/824 [00:06<00:00, 403.99it/s]Loading weights:  94%|█████████▍| 774/824 [00:06<00:00, 461.84it/s]Loading weights: 100%|█████████▉| 822/824 [00:06<00:00, 447.61it/s]Loading weights: 100%|██████████| 824/824 [00:06<00:00, 126.03it/s]
+[sizefit_test] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[compat_test_2000] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[sizefit_test] 50/600 rows, 1.0 s/row, about 9 min left
+[sizefit_test] 100/600 rows, 0.9 s/row, about 7 min left
+[sizefit_test] 150/600 rows, 0.8 s/row, about 6 min left
+[compat_test_2000] 50/2,000 rows, 2.7 s/row, about 88 min left
+[sizefit_test] 200/600 rows, 0.8 s/row, about 6 min left
+[sizefit_test] 250/600 rows, 0.8 s/row, about 5 min left
+[compat_test_2000] 100/2,000 rows, 2.6 s/row, about 83 min left
+[sizefit_test] 300/600 rows, 0.9 s/row, about 5 min left
+[sizefit_test] 350/600 rows, 0.9 s/row, about 4 min left
+[sizefit_test] 400/600 rows, 0.9 s/row, about 3 min left
+[compat_test_2000] 150/2,000 rows, 2.7 s/row, about 82 min left
+[sizefit_test] 450/600 rows, 0.9 s/row, about 2 min left
+[sizefit_test] 500/600 rows, 0.9 s/row, about 2 min left
+[sizefit_test] 550/600 rows, 0.9 s/row, about 1 min left
+[compat_test_2000] 200/2,000 rows, 2.7 s/row, about 81 min left
+[sizefit_test] 600/600 rows, 0.9 s/row, about 0 min left
+[sizefit_test] wrote 600 predictions to /kaggle/working/runs/predictions/base_hint/sizefit_test.jsonl
+== base_hint on sizefit_edge, gpu 0 (2026-12-20T14:14:15Z)
+[sizefit_edge] 400 rows, 0 already in /kaggle/working/runs/predictions/base_hint/sizefit_edge.jsonl, 400 to do
+[sizefit_edge] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[sizefit_edge] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[sizefit_edge] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:00<09:24,  1.46it/s]Loading weights:   8%|▊         | 63/824 [00:00<00:07, 106.43it/s]Loading weights:  12%|█▏        | 97/824 [00:00<00:05, 130.40it/s]Loading weights:  15%|█▌        | 124/824 [00:01<00:06, 116.25it/s]Loading weights:  17%|█▋        | 144/824 [00:01<00:05, 118.46it/s]Loading weights:  20%|█▉        | 162/824 [00:01<00:06, 110.06it/s]Loading weights:  22%|██▏       | 183/824 [00:01<00:05, 114.09it/s]Loading weights:  24%|██▍       | 197/824 [00:01<00:05, 118.62it/s]Loading weights:  27%|██▋       | 219/824 [00:02<00:04, 128.17it/s]Loading weights:  28%|██▊       | 234/824 [00:02<00:05, 115.23it/s]Loading weights:  31%|███       | 255/824 [00:02<00:04, 126.27it/s]Loading weights:  33%|███▎      | 269/824 [00:02<00:04, 117.02it/s]Loading weights:  35%|███▌      | 291/824 [00:02<00:04, 114.41it/s]Loading weights:  38%|███▊      | 315/824 [00:02<00:03, 132.21it/s]Loading weights:  40%|███▉      | 329/824 [00:02<00:03, 133.42it/s]Loading weights:  42%|████▏     | 343/824 [00:03<00:03, 125.55it/s]Loading weights:  44%|████▍     | 363/824 [00:03<00:03, 128.72it/s]Loading weights:  46%|████▌     | 377/824 [00:03<00:03, 120.90it/s]Loading weights:  48%|████▊     | 399/824 [00:03<00:03, 131.15it/s]Loading weights:  50%|█████     | 413/824 [00:03<00:03, 120.48it/s]Loading weights:  56%|█████▌    | 462/824 [00:03<00:01, 205.17it/s]Loading weights:  63%|██████▎   | 522/824 [00:03<00:00, 302.35it/s]Loading weights:  71%|███████   | 582/824 [00:03<00:00, 373.15it/s]Loading weights:  79%|███████▊  | 648/824 [00:04<00:00, 444.34it/s]Loading weights:  85%|████████▌ | 702/824 [00:04<00:00, 468.34it/s]Loading weights:  93%|█████████▎| 766/824 [00:04<00:00, 514.71it/s]Loading weights: 100%|█████████▉| 821/824 [00:04<00:00, 467.88it/s]Loading weights: 100%|██████████| 824/824 [00:04<00:00, 188.01it/s]
+[sizefit_edge] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[sizefit_edge] 50/400 rows, 0.8 s/row, about 5 min left
+[sizefit_edge] 100/400 rows, 0.7 s/row, about 4 min left
+[compat_test_2000] 250/2,000 rows, 2.7 s/row, about 79 min left
+[sizefit_edge] 150/400 rows, 1.0 s/row, about 4 min left
+[sizefit_edge] 200/400 rows, 1.0 s/row, about 3 min left
+[compat_test_2000] 300/2,000 rows, 2.7 s/row, about 77 min left
+[sizefit_edge] 250/400 rows, 0.9 s/row, about 2 min left
+[sizefit_edge] 300/400 rows, 0.9 s/row, about 2 min left
+[sizefit_edge] 350/400 rows, 0.9 s/row, about 1 min left
+[sizefit_edge] 400/400 rows, 0.9 s/row, about 0 min left
+[sizefit_edge] wrote 400 predictions to /kaggle/working/runs/predictions/base_hint/sizefit_edge.jsonl
+== base_hint on vqa_test_official, gpu 0 (2026-12-20T14:20:39Z)
+[vqa_test_official] 4,632 rows, 0 already in /kaggle/working/runs/predictions/base_hint/vqa_test_official.jsonl, 4,632 to do
+[compat_test_2000] 350/2,000 rows, 2.7 s/row, about 74 min left
+[vqa_test_official] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[vqa_test_official] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[vqa_test_official] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:00<11:06,  1.24it/s]Loading weights:   9%|▉         | 75/824 [00:00<00:07, 104.79it/s]Loading weights:  13%|█▎        | 105/824 [00:01<00:05, 124.80it/s]Loading weights:  16%|█▌        | 130/824 [00:01<00:06, 114.72it/s]Loading weights:  18%|█▊        | 149/824 [00:01<00:05, 114.68it/s]Loading weights:  21%|██        | 171/824 [00:01<00:06, 108.12it/s]Loading weights:  24%|██▎       | 195/824 [00:01<00:05, 124.42it/s]Loading weights:  26%|██▌       | 211/824 [00:02<00:05, 106.57it/s]Loading weights:  28%|██▊       | 231/824 [00:02<00:05, 112.65it/s]Loading weights:  31%|███       | 255/824 [00:02<00:04, 120.91it/s]Loading weights:  33%|███▎      | 269/824 [00:02<00:04, 115.82it/s]Loading weights:  35%|███▌      | 291/824 [00:02<00:04, 114.08it/s]Loading weights:  38%|███▊      | 315/824 [00:02<00:04, 122.45it/s]Loading weights:  41%|████      | 339/824 [00:03<00:03, 127.48it/s]Loading weights:  43%|████▎     | 353/824 [00:03<00:03, 129.77it/s]Loading weights:  45%|████▍     | 367/824 [00:03<00:03, 120.60it/s]Loading weights:  47%|████▋     | 387/824 [00:03<00:03, 124.15it/s]Loading weights:  50%|████▉     | 411/824 [00:03<00:03, 135.13it/s]Loading weights:  52%|█████▏    | 425/824 [00:03<00:03, 126.44it/s]Loading weights:  60%|██████    | 498/824 [00:03<00:01, 263.59it/s]Loading weights:  68%|██████▊   | 562/824 [00:04<00:00, 351.12it/s]Loading weights:  76%|███████▋  | 630/824 [00:04<00:00, 435.31it/s]Loading weights:  84%|████████▍ | 692/824 [00:04<00:00, 484.61it/s]Loading weights:  92%|█████████▏| 761/824 [00:04<00:00, 541.43it/s]Loading weights: 100%|█████████▉| 821/824 [00:04<00:00, 476.69it/s]Loading weights: 100%|██████████| 824/824 [00:04<00:00, 184.33it/s]
+[vqa_test_official] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[vqa_test_official] 50/4,632 rows, 0.6 s/row, about 47 min left
+[vqa_test_official] 100/4,632 rows, 0.6 s/row, about 45 min left
+[vqa_test_official] 150/4,632 rows, 0.6 s/row, about 44 min left
+[vqa_test_official] 200/4,632 rows, 0.6 s/row, about 43 min left
+[compat_test_2000] 400/2,000 rows, 2.7 s/row, about 72 min left
+[vqa_test_official] 250/4,632 rows, 0.6 s/row, about 43 min left
+[vqa_test_official] 300/4,632 rows, 0.6 s/row, about 42 min left
+[vqa_test_official] 350/4,632 rows, 0.6 s/row, about 42 min left
+[vqa_test_official] 400/4,632 rows, 0.6 s/row, about 41 min left
+[compat_test_2000] 450/2,000 rows, 2.7 s/row, about 70 min left
+[vqa_test_official] 450/4,632 rows, 0.6 s/row, about 41 min left
+[vqa_test_official] 500/4,632 rows, 0.6 s/row, about 40 min left
+[vqa_test_official] 550/4,632 rows, 0.6 s/row, about 40 min left
+[vqa_test_official] 600/4,632 rows, 0.6 s/row, about 39 min left
+[vqa_test_official] 650/4,632 rows, 0.6 s/row, about 39 min left
+[compat_test_2000] 500/2,000 rows, 2.7 s/row, about 68 min left
+[vqa_test_official] 700/4,632 rows, 0.6 s/row, about 39 min left
+[vqa_test_official] 750/4,632 rows, 0.6 s/row, about 38 min left
+[vqa_test_official] 800/4,632 rows, 0.6 s/row, about 38 min left
+[vqa_test_official] 850/4,632 rows, 0.6 s/row, about 37 min left
+[vqa_test_official] 900/4,632 rows, 0.6 s/row, about 37 min left
+[compat_test_2000] 550/2,000 rows, 2.7 s/row, about 66 min left
+[vqa_test_official] 950/4,632 rows, 0.6 s/row, about 36 min left
+[vqa_test_official] 1,000/4,632 rows, 0.6 s/row, about 35 min left
+[vqa_test_official] 1,050/4,632 rows, 0.6 s/row, about 35 min left
+[vqa_test_official] 1,100/4,632 rows, 0.6 s/row, about 35 min left
+[compat_test_2000] 600/2,000 rows, 2.7 s/row, about 63 min left
+[vqa_test_official] 1,150/4,632 rows, 0.6 s/row, about 34 min left
+[vqa_test_official] 1,200/4,632 rows, 0.6 s/row, about 34 min left
+[vqa_test_official] 1,250/4,632 rows, 0.6 s/row, about 33 min left
+[vqa_test_official] 1,300/4,632 rows, 0.6 s/row, about 33 min left
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
+pushed emrekaraoglu00/thesis-results (608K) at 2026-12-20T14:33:57Z
+52 files in /kaggle/tmp/results_out/03_train/2026-12-20T14-33Z (6.0M)
+pushed results/03_train/2026-12-20T14-33Z to emrekaraoglu-97/fashion-vlm-thesis
+[vqa_test_official] 1,350/4,632 rows, 0.6 s/row, about 32 min left
+[compat_test_2000] 650/2,000 rows, 2.7 s/row, about 61 min left
+[vqa_test_official] 1,400/4,632 rows, 0.6 s/row, about 32 min left
+[vqa_test_official] 1,450/4,632 rows, 0.6 s/row, about 31 min left
+[vqa_test_official] 1,500/4,632 rows, 0.6 s/row, about 31 min left
+[vqa_test_official] 1,550/4,632 rows, 0.6 s/row, about 30 min left
+[vqa_test_official] 1,600/4,632 rows, 0.6 s/row, about 30 min left
+[compat_test_2000] 700/2,000 rows, 2.7 s/row, about 59 min left
+[vqa_test_official] 1,650/4,632 rows, 0.6 s/row, about 29 min left
+[vqa_test_official] 1,700/4,632 rows, 0.6 s/row, about 29 min left
+[vqa_test_official] 1,750/4,632 rows, 0.6 s/row, about 28 min left
+[vqa_test_official] 1,800/4,632 rows, 0.6 s/row, about 28 min left
+[vqa_test_official] 1,850/4,632 rows, 0.6 s/row, about 27 min left
+[compat_test_2000] 750/2,000 rows, 2.7 s/row, about 57 min left
+[vqa_test_official] 1,900/4,632 rows, 0.6 s/row, about 27 min left
+[vqa_test_official] 1,950/4,632 rows, 0.6 s/row, about 26 min left
+[vqa_test_official] 2,000/4,632 rows, 0.6 s/row, about 26 min left
+[vqa_test_official] 2,050/4,632 rows, 0.6 s/row, about 25 min left
+[compat_test_2000] 800/2,000 rows, 2.7 s/row, about 54 min left
+[vqa_test_official] 2,100/4,632 rows, 0.6 s/row, about 25 min left
+[vqa_test_official] 2,150/4,632 rows, 0.6 s/row, about 24 min left
+[vqa_test_official] 2,200/4,632 rows, 0.6 s/row, about 24 min left
+[vqa_test_official] 2,250/4,632 rows, 0.6 s/row, about 23 min left
+[vqa_test_official] 2,300/4,632 rows, 0.6 s/row, about 23 min left
+[compat_test_2000] 850/2,000 rows, 2.7 s/row, about 52 min left
+[vqa_test_official] 2,350/4,632 rows, 0.6 s/row, about 22 min left
+[vqa_test_official] 2,400/4,632 rows, 0.6 s/row, about 22 min left
+[vqa_test_official] 2,450/4,632 rows, 0.6 s/row, about 21 min left
+[vqa_test_official] 2,500/4,632 rows, 0.6 s/row, about 21 min left
+[compat_test_2000] 900/2,000 rows, 2.7 s/row, about 50 min left
+[vqa_test_official] 2,550/4,632 rows, 0.6 s/row, about 20 min left
+[vqa_test_official] 2,600/4,632 rows, 0.6 s/row, about 20 min left
+[vqa_test_official] 2,650/4,632 rows, 0.6 s/row, about 19 min left
+[vqa_test_official] 2,700/4,632 rows, 0.6 s/row, about 19 min left
+[vqa_test_official] 2,750/4,632 rows, 0.6 s/row, about 18 min left
+[compat_test_2000] 950/2,000 rows, 2.7 s/row, about 48 min left
+[vqa_test_official] 2,800/4,632 rows, 0.6 s/row, about 18 min left
+[vqa_test_official] 2,850/4,632 rows, 0.6 s/row, about 18 min left
+[vqa_test_official] 2,900/4,632 rows, 0.6 s/row, about 17 min left
+[vqa_test_official] 2,950/4,632 rows, 0.6 s/row, about 17 min left
+[compat_test_2000] 1,000/2,000 rows, 2.7 s/row, about 45 min left
+[vqa_test_official] 3,000/4,632 rows, 0.6 s/row, about 16 min left
+[vqa_test_official] 3,050/4,632 rows, 0.6 s/row, about 16 min left
+[vqa_test_official] 3,100/4,632 rows, 0.6 s/row, about 15 min left
+[vqa_test_official] 3,150/4,632 rows, 0.6 s/row, about 15 min left
+[vqa_test_official] 3,200/4,632 rows, 0.6 s/row, about 14 min left
+[compat_test_2000] 1,050/2,000 rows, 2.7 s/row, about 43 min left
+[vqa_test_official] 3,250/4,632 rows, 0.6 s/row, about 14 min left
+[vqa_test_official] 3,300/4,632 rows, 0.6 s/row, about 13 min left
+[vqa_test_official] 3,350/4,632 rows, 0.6 s/row, about 13 min left
+[vqa_test_official] 3,400/4,632 rows, 0.6 s/row, about 12 min left
+[compat_test_2000] 1,100/2,000 rows, 2.7 s/row, about 41 min left
+[vqa_test_official] 3,450/4,632 rows, 0.6 s/row, about 12 min left
+[vqa_test_official] 3,500/4,632 rows, 0.6 s/row, about 11 min left
+[vqa_test_official] 3,550/4,632 rows, 0.6 s/row, about 11 min left
+[vqa_test_official] 3,600/4,632 rows, 0.6 s/row, about 10 min left
+[vqa_test_official] 3,650/4,632 rows, 0.6 s/row, about 10 min left
+[compat_test_2000] 1,150/2,000 rows, 2.7 s/row, about 39 min left
+[vqa_test_official] 3,700/4,632 rows, 0.6 s/row, about 9 min left
+[vqa_test_official] 3,750/4,632 rows, 0.6 s/row, about 9 min left
+[vqa_test_official] 3,800/4,632 rows, 0.6 s/row, about 8 min left
+[vqa_test_official] 3,850/4,632 rows, 0.6 s/row, about 8 min left
+[vqa_test_official] 3,900/4,632 rows, 0.6 s/row, about 7 min left
+[compat_test_2000] 1,200/2,000 rows, 2.7 s/row, about 36 min left
+[vqa_test_official] 3,950/4,632 rows, 0.6 s/row, about 7 min left
+[vqa_test_official] 4,000/4,632 rows, 0.6 s/row, about 6 min left
+[vqa_test_official] 4,050/4,632 rows, 0.6 s/row, about 6 min left
+[vqa_test_official] 4,100/4,632 rows, 0.6 s/row, about 5 min left
+[vqa_test_official] 4,150/4,632 rows, 0.6 s/row, about 5 min left
+[compat_test_2000] 1,250/2,000 rows, 2.7 s/row, about 34 min left
+[vqa_test_official] 4,200/4,632 rows, 0.6 s/row, about 4 min left
+[vqa_test_official] 4,250/4,632 rows, 0.6 s/row, about 4 min left
+[vqa_test_official] 4,300/4,632 rows, 0.6 s/row, about 3 min left
+[vqa_test_official] 4,350/4,632 rows, 0.6 s/row, about 3 min left
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
+pushed emrekaraoglu00/thesis-results (672K) at 2026-12-20T15:04:06Z
+52 files in /kaggle/tmp/results_out/03_train/2026-12-20T15-04Z (6.4M)
+pushed results/03_train/2026-12-20T15-04Z to emrekaraoglu-97/fashion-vlm-thesis
+[vqa_test_official] 4,400/4,632 rows, 0.6 s/row, about 2 min left
+[compat_test_2000] 1,300/2,000 rows, 2.7 s/row, about 32 min left
+[vqa_test_official] 4,450/4,632 rows, 0.6 s/row, about 2 min left
+[vqa_test_official] 4,500/4,632 rows, 0.6 s/row, about 1 min left
+[vqa_test_official] 4,550/4,632 rows, 0.6 s/row, about 1 min left
+[vqa_test_official] 4,600/4,632 rows, 0.6 s/row, about 0 min left
+[vqa_test_official] 4,632/4,632 rows, 0.6 s/row, about 0 min left
+[vqa_test_official] wrote 4,632 predictions to /kaggle/working/runs/predictions/base_hint/vqa_test_official.jsonl
+== base_hint on vqa_test_2000, gpu 0 (2026-12-20T15:06:28Z)
+[vqa_test_2000] 2,000 rows, 0 already in /kaggle/working/runs/predictions/base_hint/vqa_test_2000.jsonl, 2,000 to do
+[compat_test_2000] 1,350/2,000 rows, 2.7 s/row, about 30 min left
+[vqa_test_2000] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[vqa_test_2000] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[vqa_test_2000] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:00<11:25,  1.20it/s]Loading weights:   9%|▉         | 75/824 [00:00<00:07, 105.07it/s]Loading weights:  13%|█▎        | 110/824 [00:01<00:06, 118.69it/s]Loading weights:  17%|█▋        | 136/824 [00:01<00:05, 119.21it/s]Loading weights:  19%|█▉        | 157/824 [00:01<00:05, 124.99it/s]Loading weights:  21%|██▏       | 176/824 [00:01<00:05, 121.49it/s]Loading weights:  23%|██▎       | 192/824 [00:01<00:05, 116.80it/s]Loading weights:  25%|██▌       | 207/824 [00:02<00:05, 112.48it/s]Loading weights:  27%|██▋       | 220/824 [00:02<00:05, 113.94it/s]Loading weights:  29%|██▉       | 243/824 [00:02<00:04, 121.31it/s]Loading weights:  31%|███       | 256/824 [00:02<00:04, 115.39it/s]Loading weights:  34%|███▍      | 279/824 [00:02<00:04, 119.68it/s]Loading weights:  36%|███▌      | 293/824 [00:02<00:04, 119.38it/s]Loading weights:  37%|███▋      | 306/824 [00:02<00:04, 116.40it/s]Loading weights:  40%|███▉      | 327/824 [00:03<00:04, 120.98it/s]Loading weights:  41%|████▏     | 341/824 [00:03<00:04, 118.86it/s]Loading weights:  43%|████▎     | 353/824 [00:03<00:04, 107.04it/s]Loading weights:  46%|████▌     | 375/824 [00:03<00:03, 118.11it/s]Loading weights:  47%|████▋     | 388/824 [00:03<00:03, 117.23it/s]Loading weights:  49%|████▊     | 400/824 [00:03<00:03, 116.27it/s]Loading weights:  50%|█████     | 413/824 [00:03<00:03, 118.68it/s]Loading weights:  55%|█████▌    | 456/824 [00:03<00:01, 199.58it/s]Loading weights:  63%|██████▎   | 517/824 [00:03<00:00, 310.05it/s]Loading weights:  70%|██████▉   | 574/824 [00:04<00:00, 382.30it/s]Loading weights:  76%|███████▋  | 630/824 [00:04<00:00, 431.30it/s]Loading weights:  84%|████████▍ | 694/824 [00:04<00:00, 486.27it/s]Loading weights:  92%|█████████▏| 762/824 [00:04<00:00, 539.06it/s]Loading weights: 100%|█████████▉| 821/824 [00:04<00:00, 495.87it/s]Loading weights: 100%|██████████| 824/824 [00:04<00:00, 182.21it/s]
+[vqa_test_2000] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[vqa_test_2000] 50/2,000 rows, 0.6 s/row, about 19 min left
+[vqa_test_2000] 100/2,000 rows, 0.6 s/row, about 19 min left
+[vqa_test_2000] 150/2,000 rows, 0.6 s/row, about 18 min left
+[vqa_test_2000] 200/2,000 rows, 0.6 s/row, about 18 min left
+[compat_test_2000] 1,400/2,000 rows, 2.7 s/row, about 27 min left
+[vqa_test_2000] 250/2,000 rows, 0.6 s/row, about 17 min left
+[vqa_test_2000] 300/2,000 rows, 0.6 s/row, about 17 min left
+[vqa_test_2000] 350/2,000 rows, 0.6 s/row, about 16 min left
+[vqa_test_2000] 400/2,000 rows, 0.6 s/row, about 16 min left
+[compat_test_2000] 1,450/2,000 rows, 2.7 s/row, about 25 min left
+[vqa_test_2000] 450/2,000 rows, 0.6 s/row, about 15 min left
+[vqa_test_2000] 500/2,000 rows, 0.6 s/row, about 15 min left
+[vqa_test_2000] 550/2,000 rows, 0.6 s/row, about 14 min left
+[vqa_test_2000] 600/2,000 rows, 0.6 s/row, about 14 min left
+[vqa_test_2000] 650/2,000 rows, 0.6 s/row, about 13 min left
+[compat_test_2000] 1,500/2,000 rows, 2.7 s/row, about 23 min left
+[vqa_test_2000] 700/2,000 rows, 0.6 s/row, about 13 min left
+[vqa_test_2000] 750/2,000 rows, 0.6 s/row, about 12 min left
+[vqa_test_2000] 800/2,000 rows, 0.6 s/row, about 12 min left
+[vqa_test_2000] 850/2,000 rows, 0.6 s/row, about 11 min left
+[compat_test_2000] 1,550/2,000 rows, 2.7 s/row, about 20 min left
+[vqa_test_2000] 900/2,000 rows, 0.6 s/row, about 11 min left
+[vqa_test_2000] 950/2,000 rows, 0.6 s/row, about 10 min left
+[vqa_test_2000] 1,000/2,000 rows, 0.6 s/row, about 10 min left
+[vqa_test_2000] 1,050/2,000 rows, 0.6 s/row, about 9 min left
+[vqa_test_2000] 1,100/2,000 rows, 0.6 s/row, about 9 min left
+[compat_test_2000] 1,600/2,000 rows, 2.7 s/row, about 18 min left
+[vqa_test_2000] 1,150/2,000 rows, 0.6 s/row, about 8 min left
+[vqa_test_2000] 1,200/2,000 rows, 0.6 s/row, about 8 min left
+[vqa_test_2000] 1,250/2,000 rows, 0.6 s/row, about 7 min left
+[vqa_test_2000] 1,300/2,000 rows, 0.6 s/row, about 7 min left
+[compat_test_2000] 1,650/2,000 rows, 2.7 s/row, about 16 min left
+[vqa_test_2000] 1,350/2,000 rows, 0.6 s/row, about 6 min left
+[vqa_test_2000] 1,400/2,000 rows, 0.6 s/row, about 6 min left
+[vqa_test_2000] 1,450/2,000 rows, 0.6 s/row, about 5 min left
+[vqa_test_2000] 1,500/2,000 rows, 0.6 s/row, about 5 min left
+[vqa_test_2000] 1,550/2,000 rows, 0.6 s/row, about 4 min left
+[compat_test_2000] 1,700/2,000 rows, 2.7 s/row, about 14 min left
+[vqa_test_2000] 1,600/2,000 rows, 0.6 s/row, about 4 min left
+[vqa_test_2000] 1,650/2,000 rows, 0.6 s/row, about 3 min left
+[vqa_test_2000] 1,700/2,000 rows, 0.6 s/row, about 3 min left
+[vqa_test_2000] 1,750/2,000 rows, 0.6 s/row, about 2 min left
+[vqa_test_2000] 1,800/2,000 rows, 0.6 s/row, about 2 min left
+[compat_test_2000] 1,750/2,000 rows, 2.7 s/row, about 11 min left
+[vqa_test_2000] 1,850/2,000 rows, 0.6 s/row, about 1 min left
+[vqa_test_2000] 1,900/2,000 rows, 0.6 s/row, about 1 min left
+[vqa_test_2000] 1,950/2,000 rows, 0.6 s/row, about 0 min left
+[vqa_test_2000] 2,000/2,000 rows, 0.6 s/row, about 0 min left
+[vqa_test_2000] wrote 2,000 predictions to /kaggle/working/runs/predictions/base_hint/vqa_test_2000.jsonl
+[compat_test_2000] 1,800/2,000 rows, 2.7 s/row, about 9 min left
+[compat_test_2000] 1,850/2,000 rows, 2.7 s/row, about 7 min left
+[compat_test_2000] 1,900/2,000 rows, 2.7 s/row, about 5 min left
+[compat_test_2000] 1,950/2,000 rows, 2.7 s/row, about 2 min left
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
+pushed emrekaraoglu00/thesis-results (728K) at 2026-12-20T15:34:12Z
+53 files in /kaggle/tmp/results_out/03_train/2026-12-20T15-34Z (6.8M)
+pushed results/03_train/2026-12-20T15-34Z to emrekaraoglu-97/fashion-vlm-thesis
+[compat_test_2000] 2,000/2,000 rows, 2.7 s/row, about 0 min left
+[compat_test_2000] wrote 2,000 predictions to /kaggle/working/runs/predictions/base_hint/compat_test_2000.jsonl
+== base_hint on fitb_test_2000, gpu 1 (2026-12-20T15:35:43Z)
+[fitb_test_2000] 2,000 rows, 0 already in /kaggle/working/runs/predictions/base_hint/fitb_test_2000.jsonl, 2,000 to do
+[fitb_test_2000] [ERROR] `loss` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[fitb_test_2000] [ERROR] `logits` is part of Qwen2_5_VLCausalLMOutputWithPast.__init__'s signature, but not documented. Make sure to add it to the docstring of the function in /usr/local/lib/python3.13/dist-packages/transformers/models/qwen2_5_vl/modeling_qwen2_5_vl.py.
+[fitb_test_2000] Loading weights:   0%|          | 0/824 [00:00<?, ?it/s]Loading weights:   0%|          | 1/824 [00:00<09:46,  1.40it/s]Loading weights:   8%|▊         | 63/824 [00:00<00:07, 98.29it/s]Loading weights:  11%|█         | 90/824 [00:01<00:06, 119.03it/s]Loading weights:  14%|█▎        | 113/824 [00:01<00:05, 124.19it/s]Loading weights:  16%|█▋        | 135/824 [00:01<00:05, 128.30it/s]Loading weights:  19%|█▉        | 159/824 [00:01<00:05, 131.03it/s]Loading weights:  21%|██▏       | 176/824 [00:01<00:04, 138.30it/s]Loading weights:  24%|██▎       | 195/824 [00:01<00:04, 135.65it/s]Loading weights:  27%|██▋       | 219/824 [00:01<00:04, 141.15it/s]Loading weights:  29%|██▊       | 235/824 [00:02<00:04, 141.78it/s]Loading weights:  31%|███       | 255/824 [00:02<00:03, 144.18it/s]Loading weights:  34%|███▍      | 279/824 [00:02<00:03, 140.70it/s]Loading weights:  37%|███▋      | 303/824 [00:02<00:03, 154.06it/s]Loading weights:  39%|███▊      | 319/824 [00:02<00:03, 151.80it/s]Loading weights:  41%|████      | 335/824 [00:02<00:03, 145.63it/s]Loading weights:  43%|████▎     | 351/824 [00:02<00:03, 135.19it/s]Loading weights:  46%|████▌     | 375/824 [00:02<00:02, 150.98it/s]Loading weights:  47%|████▋     | 391/824 [00:03<00:02, 151.02it/s]Loading weights:  49%|████▉     | 407/824 [00:03<00:02, 140.08it/s]Loading weights:  51%|█████▏    | 423/824 [00:03<00:03, 132.51it/s]Loading weights:  61%|██████    | 502/824 [00:03<00:01, 293.68it/s]Loading weights:  70%|███████   | 579/824 [00:03<00:00, 417.44it/s]Loading weights:  78%|███████▊  | 642/824 [00:03<00:00, 467.89it/s]Loading weights:  88%|████████▊ | 726/824 [00:03<00:00, 554.23it/s]Loading weights:  98%|█████████▊| 808/824 [00:03<00:00, 626.22it/s]Loading weights: 100%|██████████| 824/824 [00:03<00:00, 210.22it/s]
+[fitb_test_2000] loaded Qwen/Qwen2.5-VL-3B-Instruct on cuda:0, float16
+[fitb_test_2000] 50/2,000 rows, 1.2 s/row, about 39 min left
+[fitb_test_2000] 100/2,000 rows, 1.2 s/row, about 37 min left
+[fitb_test_2000] 150/2,000 rows, 1.2 s/row, about 37 min left
+[fitb_test_2000] 200/2,000 rows, 1.2 s/row, about 36 min left
+[fitb_test_2000] 250/2,000 rows, 1.2 s/row, about 35 min left
+[fitb_test_2000] 300/2,000 rows, 1.2 s/row, about 34 min left
+[fitb_test_2000] 350/2,000 rows, 1.2 s/row, about 33 min left
+[fitb_test_2000] 400/2,000 rows, 1.2 s/row, about 32 min left
+[fitb_test_2000] 450/2,000 rows, 1.2 s/row, about 31 min left
+[fitb_test_2000] 500/2,000 rows, 1.2 s/row, about 30 min left
+[fitb_test_2000] 550/2,000 rows, 1.2 s/row, about 29 min left
+[fitb_test_2000] 600/2,000 rows, 1.2 s/row, about 28 min left
+[fitb_test_2000] 650/2,000 rows, 1.2 s/row, about 27 min left
+[fitb_test_2000] 700/2,000 rows, 1.2 s/row, about 26 min left
+[fitb_test_2000] 750/2,000 rows, 1.2 s/row, about 25 min left
+[fitb_test_2000] 800/2,000 rows, 1.2 s/row, about 24 min left
+[fitb_test_2000] 850/2,000 rows, 1.2 s/row, about 23 min left
+[fitb_test_2000] 900/2,000 rows, 1.2 s/row, about 22 min left
+[fitb_test_2000] 950/2,000 rows, 1.2 s/row, about 21 min left
+[fitb_test_2000] 1,000/2,000 rows, 1.2 s/row, about 20 min left
+[fitb_test_2000] 1,050/2,000 rows, 1.2 s/row, about 19 min left
+[fitb_test_2000] 1,100/2,000 rows, 1.2 s/row, about 18 min left
+[fitb_test_2000] 1,150/2,000 rows, 1.2 s/row, about 17 min left
+[fitb_test_2000] 1,200/2,000 rows, 1.2 s/row, about 16 min left
+[fitb_test_2000] 1,250/2,000 rows, 1.2 s/row, about 15 min left
+[fitb_test_2000] 1,300/2,000 rows, 1.2 s/row, about 14 min left
+[fitb_test_2000] 1,350/2,000 rows, 1.2 s/row, about 13 min left
+[fitb_test_2000] 1,400/2,000 rows, 1.2 s/row, about 12 min left
+Warning: Looks like you're using an outdated `kaggle` version (installed: 2.0.2), please consider upgrading to the latest version (2.2.5)
+Dataset version is being created. Please check progress at https://www.kaggle.com/datasets/emrekaraoglu00/thesis-results
+pushed emrekaraoglu00/thesis-results (760K) at 2026-12-20T16:04:18Z

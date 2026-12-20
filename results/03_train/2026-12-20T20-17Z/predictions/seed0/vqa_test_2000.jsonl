@@ -1,0 +1,1346 @@
+{"id": 0, "prediction": "Yes, the top is a tank top.", "task": "vqa"}
+{"id": 1, "prediction": "Yes, the dress is midi length.", "task": "vqa"}
+{"id": 2, "prediction": "The coat. It is floor length, while the dress is mini length.", "task": "vqa"}
+{"id": 3, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 4, "prediction": "Fit and flare.", "task": "vqa"}
+{"id": 5, "prediction": "Yes, the shorts are roll-up shorts.", "task": "vqa"}
+{"id": 6, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 7, "prediction": "No, the jacket has set-in sleeves.", "task": "vqa"}
+{"id": 8, "prediction": "Mini length.", "task": "vqa"}
+{"id": 9, "prediction": "Yes, the dress has a flare silhouette.", "task": "vqa"}
+{"id": 10, "prediction": "One shoulder and off-the-shoulder.", "task": "vqa"}
+{"id": 11, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 12, "prediction": "Yes, the jumpsuit has three-quarter sleeves.", "task": "vqa"}
+{"id": 13, "prediction": "No, the dress is a bodycon dress.", "task": "vqa"}
+{"id": 14, "prediction": "No, the cape has no special finishing.", "task": "vqa"}
+{"id": 15, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 16, "prediction": "Yes, the cardigan has short sleeves.", "task": "vqa"}
+{"id": 17, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 18, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 19, "prediction": "Biker jacket.", "task": "vqa"}
+{"id": 20, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 21, "prediction": "Yes, the dress has gathering.", "task": "vqa"}
+{"id": 22, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 23, "prediction": "Plain.", "task": "vqa"}
+{"id": 24, "prediction": "High waist.", "task": "vqa"}
+{"id": 25, "prediction": "Yes, the jacket is single breasted.", "task": "vqa"}
+{"id": 26, "prediction": "Straight.", "task": "vqa"}
+{"id": 27, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 28, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 29, "prediction": "Straight.", "task": "vqa"}
+{"id": 30, "prediction": "Yes, the top is a classic t-shirt.", "task": "vqa"}
+{"id": 31, "prediction": "Yes, the shorts have a regular fit.", "task": "vqa"}
+{"id": 32, "prediction": "Yes, the shorts have a fly opening.", "task": "vqa"}
+{"id": 33, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 34, "prediction": "Slash pocket and welt pocket.", "task": "vqa"}
+{"id": 35, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 36, "prediction": "Shift dress.", "task": "vqa"}
+{"id": 37, "prediction": "Plain.", "task": "vqa"}
+{"id": 38, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 39, "prediction": "Straight.", "task": "vqa"}
+{"id": 40, "prediction": "Floor length.", "task": "vqa"}
+{"id": 41, "prediction": "Shift dress.", "task": "vqa"}
+{"id": 42, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 43, "prediction": "A-line.", "task": "vqa"}
+{"id": 44, "prediction": "Round neck.", "task": "vqa"}
+{"id": 45, "prediction": "No, the top has a regular fit.", "task": "vqa"}
+{"id": 46, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 47, "prediction": "Biker jacket.", "task": "vqa"}
+{"id": 48, "prediction": "No, the dress is zip-up.", "task": "vqa"}
+{"id": 49, "prediction": "Print.", "task": "vqa"}
+{"id": 50, "prediction": "Yes, the outfit has a round neck.", "task": "vqa"}
+{"id": 51, "prediction": "No, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 52, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 53, "prediction": "No, the top has a v-neck.", "task": "vqa"}
+{"id": 54, "prediction": "Jeans.", "task": "vqa"}
+{"id": 55, "prediction": "No, the dress has set-in sleeves.", "task": "vqa"}
+{"id": 56, "prediction": "Tight.", "task": "vqa"}
+{"id": 57, "prediction": "Jeans.", "task": "vqa"}
+{"id": 58, "prediction": "Yes, the shorts have a normal waist.", "task": "vqa"}
+{"id": 59, "prediction": "No, the cardigans are symmetrical.", "task": "vqa"}
+{"id": 60, "prediction": "Yes, the jacket has an oversized lapel.", "task": "vqa"}
+{"id": 61, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 62, "prediction": "Plain.", "task": "vqa"}
+{"id": 63, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 64, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 65, "prediction": "Plain.", "task": "vqa"}
+{"id": 66, "prediction": "Yes, the jacket has welt pockets.", "task": "vqa"}
+{"id": 67, "prediction": "No, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 68, "prediction": "Yes, the dress has a loose fit.", "task": "vqa"}
+{"id": 69, "prediction": "No, the dress is a gown.", "task": "vqa"}
+{"id": 70, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 71, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 72, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 73, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 74, "prediction": "Round neck.", "task": "vqa"}
+{"id": 75, "prediction": "Floral.", "task": "vqa"}
+{"id": 76, "prediction": "No, the dress is zip-up.", "task": "vqa"}
+{"id": 77, "prediction": "Gathering.", "task": "vqa"}
+{"id": 78, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 79, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 80, "prediction": "Gathering.", "task": "vqa"}
+{"id": 81, "prediction": "Yes, the dress is a sheath dress.", "task": "vqa"}
+{"id": 82, "prediction": "Yes, the vest is zip-up.", "task": "vqa"}
+{"id": 83, "prediction": "Off-the-shoulder.", "task": "vqa"}
+{"id": 84, "prediction": "A-line.", "task": "vqa"}
+{"id": 85, "prediction": "No, the shorts are symmetrical.", "task": "vqa"}
+{"id": 86, "prediction": "Tank top.", "task": "vqa"}
+{"id": 87, "prediction": "Yes, the skirt has an a-line silhouette.", "task": "vqa"}
+{"id": 88, "prediction": "Yes, the top has a normal waist.", "task": "vqa"}
+{"id": 89, "prediction": "Shift dress.", "task": "vqa"}
+{"id": 90, "prediction": "V-neck.", "task": "vqa"}
+{"id": 91, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 92, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 93, "prediction": "Yes, the top is hip length.", "task": "vqa"}
+{"id": 94, "prediction": "Straight.", "task": "vqa"}
+{"id": 95, "prediction": "Mini length.", "task": "vqa"}
+{"id": 96, "prediction": "Yes, the dress has elbow-length sleeves.", "task": "vqa"}
+{"id": 97, "prediction": "Pencil.", "task": "vqa"}
+{"id": 98, "prediction": "Plastic.", "task": "vqa"}
+{"id": 99, "prediction": "No, the skirt is made of fabric only.", "task": "vqa"}
+{"id": 100, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 101, "prediction": "Floor length.", "task": "vqa"}
+{"id": 102, "prediction": "Plain.", "task": "vqa"}
+{"id": 103, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 104, "prediction": "Regular.", "task": "vqa"}
+{"id": 105, "prediction": "No, the pants have a skeleton print.", "task": "vqa"}
+{"id": 106, "prediction": "No, the dress has a high neck.", "task": "vqa"}
+{"id": 107, "prediction": "No, the jacket is a blazer.", "task": "vqa"}
+{"id": 108, "prediction": "No, the dress has a plain pattern.", "task": "vqa"}
+{"id": 109, "prediction": "Slash pocket.", "task": "vqa"}
+{"id": 110, "prediction": "Print.", "task": "vqa"}
+{"id": 111, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 112, "prediction": "No, the pants have pleats.", "task": "vqa"}
+{"id": 113, "prediction": "Yes, the top has a loose fit.", "task": "vqa"}
+{"id": 114, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 115, "prediction": "Yes, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 116, "prediction": "Round neck.", "task": "vqa"}
+{"id": 117, "prediction": "Plain.", "task": "vqa"}
+{"id": 118, "prediction": "No, the coat has wrist-length sleeves.", "task": "vqa"}
+{"id": 119, "prediction": "Regular.", "task": "vqa"}
+{"id": 120, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 121, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 122, "prediction": "Yes, the dress has curved pockets.", "task": "vqa"}
+{"id": 123, "prediction": "Regular.", "task": "vqa"}
+{"id": 124, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 125, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 126, "prediction": "No, the dress is a sheath dress.", "task": "vqa"}
+{"id": 127, "prediction": "Plain.", "task": "vqa"}
+{"id": 128, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 129, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 130, "prediction": "Gown.", "task": "vqa"}
+{"id": 131, "prediction": "Gathering and beading.", "task": "vqa"}
+{"id": 132, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 133, "prediction": "Yes, the jacket is zip-up.", "task": "vqa"}
+{"id": 134, "prediction": "No, the coat has no waistline.", "task": "vqa"}
+{"id": 135, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 136, "prediction": "No, the skirt is zip-up.", "task": "vqa"}
+{"id": 137, "prediction": "Yes, the pants are plain.", "task": "vqa"}
+{"id": 138, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 139, "prediction": "Plain.", "task": "vqa"}
+{"id": 140, "prediction": "Yes, the pants are midi length.", "task": "vqa"}
+{"id": 141, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 142, "prediction": "No, the dress is zip-up.", "task": "vqa"}
+{"id": 143, "prediction": "A-line.", "task": "vqa"}
+{"id": 144, "prediction": "Plain.", "task": "vqa"}
+{"id": 145, "prediction": "Yes, the pants are plain.", "task": "vqa"}
+{"id": 146, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 147, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 148, "prediction": "Yes, the pants have a fly opening.", "task": "vqa"}
+{"id": 149, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 150, "prediction": "No, the dress is mini length.", "task": "vqa"}
+{"id": 151, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 152, "prediction": "Yes, the outfit has a shirt collar.", "task": "vqa"}
+{"id": 153, "prediction": "Yes, the dress is a wrap dress.", "task": "vqa"}
+{"id": 154, "prediction": "No, the shirt is symmetrical.", "task": "vqa"}
+{"id": 155, "prediction": "Plain.", "task": "vqa"}
+{"id": 156, "prediction": "Yes, the pants have a washed finish.", "task": "vqa"}
+{"id": 157, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 158, "prediction": "No, the coat is plain.", "task": "vqa"}
+{"id": 159, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 160, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 161, "prediction": "Yes, the shorts are below the knee length.", "task": "vqa"}
+{"id": 162, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 163, "prediction": "Round neck.", "task": "vqa"}
+{"id": 164, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 165, "prediction": "No, the top is plain.", "task": "vqa"}
+{"id": 166, "prediction": "A-line.", "task": "vqa"}
+{"id": 167, "prediction": "Plain.", "task": "vqa"}
+{"id": 168, "prediction": "Plunging neckline.", "task": "vqa"}
+{"id": 169, "prediction": "Yes, the top is collarless.", "task": "vqa"}
+{"id": 170, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 171, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 172, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 173, "prediction": "Regular.", "task": "vqa"}
+{"id": 174, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 175, "prediction": "Yes, the shorts are mini length.", "task": "vqa"}
+{"id": 176, "prediction": "Plain.", "task": "vqa"}
+{"id": 177, "prediction": "A-line.", "task": "vqa"}
+{"id": 178, "prediction": "Yes, the top has a loose fit.", "task": "vqa"}
+{"id": 179, "prediction": "No, the dress has a round neck.", "task": "vqa"}
+{"id": 180, "prediction": "No, the dress has short sleeves.", "task": "vqa"}
+{"id": 181, "prediction": "Plain.", "task": "vqa"}
+{"id": 182, "prediction": "Pants.", "task": "vqa"}
+{"id": 183, "prediction": "Leggings.", "task": "vqa"}
+{"id": 184, "prediction": "Hip length.", "task": "vqa"}
+{"id": 185, "prediction": "Regular collar.", "task": "vqa"}
+{"id": 186, "prediction": "Yes, the shirt is plain.", "task": "vqa"}
+{"id": 187, "prediction": "No, the top has a round neck.", "task": "vqa"}
+{"id": 188, "prediction": "No, the top has no waistline.", "task": "vqa"}
+{"id": 189, "prediction": "Yes, the pants have a fly opening.", "task": "vqa"}
+{"id": 190, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 191, "prediction": "No, the coat has no special finishing.", "task": "vqa"}
+{"id": 192, "prediction": "No, the dress has a regular fit.", "task": "vqa"}
+{"id": 193, "prediction": "Regular.", "task": "vqa"}
+{"id": 194, "prediction": "Plain.", "task": "vqa"}
+{"id": 195, "prediction": "Regular.", "task": "vqa"}
+{"id": 196, "prediction": "Yes, the dress is a halter dress.", "task": "vqa"}
+{"id": 197, "prediction": "Regular.", "task": "vqa"}
+{"id": 198, "prediction": "Yes, the dress has a normal waist.", "task": "vqa"}
+{"id": 199, "prediction": "No, the dress has short sleeves.", "task": "vqa"}
+{"id": 200, "prediction": "Regular.", "task": "vqa"}
+{"id": 201, "prediction": "No, the dress is maxi length.", "task": "vqa"}
+{"id": 202, "prediction": "Slash pocket.", "task": "vqa"}
+{"id": 203, "prediction": "No, the tops have no special finishing.", "task": "vqa"}
+{"id": 204, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 205, "prediction": "Yes, the dress has a circle silhouette.", "task": "vqa"}
+{"id": 206, "prediction": "Plain.", "task": "vqa"}
+{"id": 207, "prediction": "Stripes.", "task": "vqa"}
+{"id": 208, "prediction": "Washed finish and washed finish.", "task": "vqa"}
+{"id": 209, "prediction": "Straight.", "task": "vqa"}
+{"id": 210, "prediction": "Gathering.", "task": "vqa"}
+{"id": 211, "prediction": "No, the shorts have a normal waist.", "task": "vqa"}
+{"id": 212, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 213, "prediction": "No, the dress is a sheath dress.", "task": "vqa"}
+{"id": 214, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 215, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 216, "prediction": "Yes, the dress is a sweater dress.", "task": "vqa"}
+{"id": 217, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 218, "prediction": "Print.", "task": "vqa"}
+{"id": 219, "prediction": "Plain.", "task": "vqa"}
+{"id": 220, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 221, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 222, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 223, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 224, "prediction": "High waist.", "task": "vqa"}
+{"id": 225, "prediction": "Straight.", "task": "vqa"}
+{"id": 226, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 227, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 228, "prediction": "U-neck.", "task": "vqa"}
+{"id": 229, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 230, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 231, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 232, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 233, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 234, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 235, "prediction": "No, the skirt is symmetrical.", "task": "vqa"}
+{"id": 236, "prediction": "No, the shirt has no waistline.", "task": "vqa"}
+{"id": 237, "prediction": "Yes, the sweater has a regular fit.", "task": "vqa"}
+{"id": 238, "prediction": "No, the coat has set-in sleeves.", "task": "vqa"}
+{"id": 239, "prediction": "No, the dress is a sheath dress.", "task": "vqa"}
+{"id": 240, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 241, "prediction": "Yes, the dress has a pencil silhouette.", "task": "vqa"}
+{"id": 242, "prediction": "No, the jacket has no waistline.", "task": "vqa"}
+{"id": 243, "prediction": "No, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 244, "prediction": "Straight.", "task": "vqa"}
+{"id": 245, "prediction": "No, the jumpsuit has a normal waist.", "task": "vqa"}
+{"id": 246, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 247, "prediction": "Plastic.", "task": "vqa"}
+{"id": 248, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 249, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 250, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 251, "prediction": "Wrap opening.", "task": "vqa"}
+{"id": 252, "prediction": "Yes, the dress has set-in sleeves.", "task": "vqa"}
+{"id": 253, "prediction": "Plain.", "task": "vqa"}
+{"id": 254, "prediction": "No, the top has set-in sleeves.", "task": "vqa"}
+{"id": 255, "prediction": "Skater dress.", "task": "vqa"}
+{"id": 256, "prediction": "Loose.", "task": "vqa"}
+{"id": 257, "prediction": "No, the dress has stripes.", "task": "vqa"}
+{"id": 258, "prediction": "High waist.", "task": "vqa"}
+{"id": 259, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 260, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 261, "prediction": "Yes, the dress is a sheath dress.", "task": "vqa"}
+{"id": 262, "prediction": "Floral.", "task": "vqa"}
+{"id": 263, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 264, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 265, "prediction": "Yes, the dress is a skater dress.", "task": "vqa"}
+{"id": 266, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 267, "prediction": "Pencil.", "task": "vqa"}
+{"id": 268, "prediction": "Hip length.", "task": "vqa"}
+{"id": 269, "prediction": "Yes, the dress has a high waist.", "task": "vqa"}
+{"id": 270, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 271, "prediction": "Print.", "task": "vqa"}
+{"id": 272, "prediction": "Plain.", "task": "vqa"}
+{"id": 273, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 274, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 275, "prediction": "No, the dress has a normal waist.", "task": "vqa"}
+{"id": 276, "prediction": "Yes, the jacket has set-in sleeves.", "task": "vqa"}
+{"id": 277, "prediction": "Round neck.", "task": "vqa"}
+{"id": 278, "prediction": "No, the shorts have no special finishing.", "task": "vqa"}
+{"id": 279, "prediction": "Shawl lapel.", "task": "vqa"}
+{"id": 280, "prediction": "Yes, the coat has a regular fit.", "task": "vqa"}
+{"id": 281, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 282, "prediction": "No, the pants are trousers.", "task": "vqa"}
+{"id": 283, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 284, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 285, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 286, "prediction": "Abstract.", "task": "vqa"}
+{"id": 287, "prediction": "Yes, the dress has a normal waist.", "task": "vqa"}
+{"id": 288, "prediction": "Yes, the dress is a sheath dress.", "task": "vqa"}
+{"id": 289, "prediction": "Short.", "task": "vqa"}
+{"id": 290, "prediction": "V-neck.", "task": "vqa"}
+{"id": 291, "prediction": "Gathering.", "task": "vqa"}
+{"id": 292, "prediction": "No, the jumpsuit has a normal waist.", "task": "vqa"}
+{"id": 293, "prediction": "Gown.", "task": "vqa"}
+{"id": 294, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 295, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 296, "prediction": "Yes, the shirt has set-in sleeves.", "task": "vqa"}
+{"id": 297, "prediction": "No, the skirt has an A-line silhouette.", "task": "vqa"}
+{"id": 298, "prediction": "Regular.", "task": "vqa"}
+{"id": 299, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 300, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 301, "prediction": "Yes, the shorts are micro length.", "task": "vqa"}
+{"id": 302, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 303, "prediction": "Plain.", "task": "vqa"}
+{"id": 304, "prediction": "No, the pants have no special finishing.", "task": "vqa"}
+{"id": 305, "prediction": "No, the skirt is made of fabric only.", "task": "vqa"}
+{"id": 306, "prediction": "No, the shirt has a boat neck.", "task": "vqa"}
+{"id": 307, "prediction": "Hip length.", "task": "vqa"}
+{"id": 308, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 309, "prediction": "Biker jacket.", "task": "vqa"}
+{"id": 310, "prediction": "Yes, the dress is a slip dress.", "task": "vqa"}
+{"id": 311, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 312, "prediction": "Yes, the dress is a gown.", "task": "vqa"}
+{"id": 313, "prediction": "No, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 314, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 315, "prediction": "Straight.", "task": "vqa"}
+{"id": 316, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 317, "prediction": "Print.", "task": "vqa"}
+{"id": 318, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 319, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 320, "prediction": "Yes, the shirt has a regular fit.", "task": "vqa"}
+{"id": 321, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 322, "prediction": "Abstract.", "task": "vqa"}
+{"id": 323, "prediction": "No, the dress is mini length.", "task": "vqa"}
+{"id": 324, "prediction": "Yes, the coat has a regular fit.", "task": "vqa"}
+{"id": 325, "prediction": "Yes, the pants have a washed finish.", "task": "vqa"}
+{"id": 326, "prediction": "Yes, the dress is below the knee length.", "task": "vqa"}
+{"id": 327, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 328, "prediction": "Blazer.", "task": "vqa"}
+{"id": 329, "prediction": "Yes, the dress has a normal waist.", "task": "vqa"}
+{"id": 330, "prediction": "Bodycon dress.", "task": "vqa"}
+{"id": 331, "prediction": "No, the pants are trousers.", "task": "vqa"}
+{"id": 332, "prediction": "Yes, the dress has a shirt collar.", "task": "vqa"}
+{"id": 333, "prediction": "No, the dress is above-the-knee length.", "task": "vqa"}
+{"id": 334, "prediction": "Round neck.", "task": "vqa"}
+{"id": 335, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 336, "prediction": "Straight.", "task": "vqa"}
+{"id": 337, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 338, "prediction": "No, the dress is zip-up.", "task": "vqa"}
+{"id": 339, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 340, "prediction": "Yes, the dress is a shift dress.", "task": "vqa"}
+{"id": 341, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 342, "prediction": "No, the dress has a normal waist.", "task": "vqa"}
+{"id": 343, "prediction": "Plain.", "task": "vqa"}
+{"id": 344, "prediction": "Yes, the pants have a fly opening.", "task": "vqa"}
+{"id": 345, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 346, "prediction": "Yes, the dress has a normal waist.", "task": "vqa"}
+{"id": 347, "prediction": "No, the top is plain.", "task": "vqa"}
+{"id": 348, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 349, "prediction": "Jeans.", "task": "vqa"}
+{"id": 350, "prediction": "Yes, the coat is plain.", "task": "vqa"}
+{"id": 351, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 352, "prediction": "Halter neck.", "task": "vqa"}
+{"id": 353, "prediction": "No, the pants are mini length.", "task": "vqa"}
+{"id": 354, "prediction": "Floor length.", "task": "vqa"}
+{"id": 355, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 356, "prediction": "One shoulder and asymmetric neckline.", "task": "vqa"}
+{"id": 357, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 358, "prediction": "No, the dress is floor length.", "task": "vqa"}
+{"id": 359, "prediction": "No, the cardigan has no special finishing.", "task": "vqa"}
+{"id": 360, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 361, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 362, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 363, "prediction": "Yes, the top has a surplice neck.", "task": "vqa"}
+{"id": 364, "prediction": "Yes, the dress is a sheath dress.", "task": "vqa"}
+{"id": 365, "prediction": "Mini length.", "task": "vqa"}
+{"id": 366, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 367, "prediction": "Yes, the jacket is single breasted.", "task": "vqa"}
+{"id": 368, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 369, "prediction": "No, the skirt is knee length.", "task": "vqa"}
+{"id": 370, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 371, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 372, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 373, "prediction": "Yes, the top is a tunic top.", "task": "vqa"}
+{"id": 374, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 375, "prediction": "Curved pocket.", "task": "vqa"}
+{"id": 376, "prediction": "No, the pants are leggings.", "task": "vqa"}
+{"id": 377, "prediction": "No, the shorts have no special finishing.", "task": "vqa"}
+{"id": 378, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 379, "prediction": "Jeans.", "task": "vqa"}
+{"id": 380, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 381, "prediction": "Yes, the dress is floor length.", "task": "vqa"}
+{"id": 382, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 383, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 384, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 385, "prediction": "Straight.", "task": "vqa"}
+{"id": 386, "prediction": "Yes, the skirt has an a-line silhouette.", "task": "vqa"}
+{"id": 387, "prediction": "Yes, the dress has a tent silhouette.", "task": "vqa"}
+{"id": 388, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 389, "prediction": "Leggings.", "task": "vqa"}
+{"id": 390, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 391, "prediction": "No, the pants are symmetrical.", "task": "vqa"}
+{"id": 392, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 393, "prediction": "High waist.", "task": "vqa"}
+{"id": 394, "prediction": "No, the pants have distressing.", "task": "vqa"}
+{"id": 395, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 396, "prediction": "No, the vest has no visible neckline.", "task": "vqa"}
+{"id": 397, "prediction": "Fit and flare.", "task": "vqa"}
+{"id": 398, "prediction": "Jeans.", "task": "vqa"}
+{"id": 399, "prediction": "Yes, the dress has bishop sleeves.", "task": "vqa"}
+{"id": 400, "prediction": "Yes, the dress is a sweater dress.", "task": "vqa"}
+{"id": 401, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 402, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 403, "prediction": "No, the jacket is made of fabric only.", "task": "vqa"}
+{"id": 404, "prediction": "Straight.", "task": "vqa"}
+{"id": 405, "prediction": "Skater dress.", "task": "vqa"}
+{"id": 406, "prediction": "No, the top has wrist-length sleeves.", "task": "vqa"}
+{"id": 407, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 408, "prediction": "Fit and flare.", "task": "vqa"}
+{"id": 409, "prediction": "Mini length.", "task": "vqa"}
+{"id": 410, "prediction": "Mini length.", "task": "vqa"}
+{"id": 411, "prediction": "Yes, the shorts are plain.", "task": "vqa"}
+{"id": 412, "prediction": "Yes, the pants have patch pockets.", "task": "vqa"}
+{"id": 413, "prediction": "Yes, the tops have a regular fit.", "task": "vqa"}
+{"id": 414, "prediction": "Yes, the top is a classic t-shirt.", "task": "vqa"}
+{"id": 415, "prediction": "No, the dress is mini length.", "task": "vqa"}
+{"id": 416, "prediction": "Yes, the dress is floor length.", "task": "vqa"}
+{"id": 417, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 418, "prediction": "Print.", "task": "vqa"}
+{"id": 419, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 420, "prediction": "No, the skirt has a pencil silhouette.", "task": "vqa"}
+{"id": 421, "prediction": "Yes, the dress is a gown.", "task": "vqa"}
+{"id": 422, "prediction": "Yes, the dress has set-in sleeves.", "task": "vqa"}
+{"id": 423, "prediction": "Short.", "task": "vqa"}
+{"id": 424, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 425, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 426, "prediction": "No, the top has short sleeves.", "task": "vqa"}
+{"id": 427, "prediction": "Yes, the pants have a straight silhouette.", "task": "vqa"}
+{"id": 428, "prediction": "No, the dress is zip-up.", "task": "vqa"}
+{"id": 429, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 430, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 431, "prediction": "The dress. It is micro length, while the coat is hip length.", "task": "vqa"}
+{"id": 432, "prediction": "Yes, the coat has set-in sleeves.", "task": "vqa"}
+{"id": 433, "prediction": "Plain.", "task": "vqa"}
+{"id": 434, "prediction": "Yes, the dress is above-the-knee length.", "task": "vqa"}
+{"id": 435, "prediction": "A-line.", "task": "vqa"}
+{"id": 436, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 437, "prediction": "Fit and flare.", "task": "vqa"}
+{"id": 438, "prediction": "Wool coat.", "task": "vqa"}
+{"id": 439, "prediction": "Circle.", "task": "vqa"}
+{"id": 440, "prediction": "Regular.", "task": "vqa"}
+{"id": 441, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 442, "prediction": "Round neck.", "task": "vqa"}
+{"id": 443, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 444, "prediction": "Yes, the jackets are above-the-hip length.", "task": "vqa"}
+{"id": 445, "prediction": "Print.", "task": "vqa"}
+{"id": 446, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 447, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 448, "prediction": "Regular.", "task": "vqa"}
+{"id": 449, "prediction": "Print.", "task": "vqa"}
+{"id": 450, "prediction": "No, the jacket has no special finishing.", "task": "vqa"}
+{"id": 451, "prediction": "Jeans.", "task": "vqa"}
+{"id": 452, "prediction": "No, the top has set-in sleeves.", "task": "vqa"}
+{"id": 453, "prediction": "Short.", "task": "vqa"}
+{"id": 454, "prediction": "No, the jacket is made of fabric only.", "task": "vqa"}
+{"id": 455, "prediction": "Plain.", "task": "vqa"}
+{"id": 456, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 457, "prediction": "A-line.", "task": "vqa"}
+{"id": 458, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 459, "prediction": "Straight.", "task": "vqa"}
+{"id": 460, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 461, "prediction": "No, the top has no visible collar.", "task": "vqa"}
+{"id": 462, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 463, "prediction": "No, the pants have no special finishing.", "task": "vqa"}
+{"id": 464, "prediction": "No, the pants are jeans.", "task": "vqa"}
+{"id": 465, "prediction": "No, the top is a sleeveless top.", "task": "vqa"}
+{"id": 466, "prediction": "Plain.", "task": "vqa"}
+{"id": 467, "prediction": "Mini length.", "task": "vqa"}
+{"id": 468, "prediction": "Regular.", "task": "vqa"}
+{"id": 469, "prediction": "A-line.", "task": "vqa"}
+{"id": 470, "prediction": "Plain.", "task": "vqa"}
+{"id": 471, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 472, "prediction": "No, the jumpsuit has a plain pattern.", "task": "vqa"}
+{"id": 473, "prediction": "No, the jacket is above-the-hip length.", "task": "vqa"}
+{"id": 474, "prediction": "No, the dress is above-the-knee length.", "task": "vqa"}
+{"id": 475, "prediction": "Print.", "task": "vqa"}
+{"id": 476, "prediction": "Boat neck.", "task": "vqa"}
+{"id": 477, "prediction": "Plastic.", "task": "vqa"}
+{"id": 478, "prediction": "Beading and appliques.", "task": "vqa"}
+{"id": 479, "prediction": "Yes, the dress is single breasted.", "task": "vqa"}
+{"id": 480, "prediction": "No, the pants have a regular fit.", "task": "vqa"}
+{"id": 481, "prediction": "A-line.", "task": "vqa"}
+{"id": 482, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 483, "prediction": "Skater dress.", "task": "vqa"}
+{"id": 484, "prediction": "Shift dress.", "task": "vqa"}
+{"id": 485, "prediction": "Stripes.", "task": "vqa"}
+{"id": 486, "prediction": "Plunging neckline.", "task": "vqa"}
+{"id": 487, "prediction": "No, the dress has no visible opening.", "task": "vqa"}
+{"id": 488, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 489, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 490, "prediction": "Plain.", "task": "vqa"}
+{"id": 491, "prediction": "No, the top has a normal waist.", "task": "vqa"}
+{"id": 492, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 493, "prediction": "Plain.", "task": "vqa"}
+{"id": 494, "prediction": "Pants.", "task": "vqa"}
+{"id": 495, "prediction": "No, the pants have welt pockets.", "task": "vqa"}
+{"id": 496, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 497, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 498, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 499, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 500, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 501, "prediction": "Tight.", "task": "vqa"}
+{"id": 502, "prediction": "No, the sweater has no waistline.", "task": "vqa"}
+{"id": 503, "prediction": "Regular.", "task": "vqa"}
+{"id": 504, "prediction": "Yes, the skirt is mini length.", "task": "vqa"}
+{"id": 505, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 506, "prediction": "Round neck.", "task": "vqa"}
+{"id": 507, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 508, "prediction": "Camisole.", "task": "vqa"}
+{"id": 509, "prediction": "A-line.", "task": "vqa"}
+{"id": 510, "prediction": "Knee length.", "task": "vqa"}
+{"id": 511, "prediction": "Round neck.", "task": "vqa"}
+{"id": 512, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 513, "prediction": "Plain.", "task": "vqa"}
+{"id": 514, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 515, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 516, "prediction": "Tight.", "task": "vqa"}
+{"id": 517, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 518, "prediction": "Plain.", "task": "vqa"}
+{"id": 519, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 520, "prediction": "Abstract.", "task": "vqa"}
+{"id": 521, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 522, "prediction": "Yes, the jumpsuit has a tight fit.", "task": "vqa"}
+{"id": 523, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 524, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 525, "prediction": "Yes, the dress has ivory on it.", "task": "vqa"}
+{"id": 526, "prediction": "Biker jacket.", "task": "vqa"}
+{"id": 527, "prediction": "Yes, the top is a classic t-shirt.", "task": "vqa"}
+{"id": 528, "prediction": "Yes, the pants are below the knee length.", "task": "vqa"}
+{"id": 529, "prediction": "Yes, the shirt is plain.", "task": "vqa"}
+{"id": 530, "prediction": "Wool coat.", "task": "vqa"}
+{"id": 531, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 532, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 533, "prediction": "No, the top has a print.", "task": "vqa"}
+{"id": 534, "prediction": "Round neck.", "task": "vqa"}
+{"id": 535, "prediction": "Yes, the pants are maxi length.", "task": "vqa"}
+{"id": 536, "prediction": "Short.", "task": "vqa"}
+{"id": 537, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 538, "prediction": "U-neck.", "task": "vqa"}
+{"id": 539, "prediction": "Straight.", "task": "vqa"}
+{"id": 540, "prediction": "Yes, the pants are plain.", "task": "vqa"}
+{"id": 541, "prediction": "Straight.", "task": "vqa"}
+{"id": 542, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 543, "prediction": "Crop top.", "task": "vqa"}
+{"id": 544, "prediction": "Yes, the skirt has a straight silhouette.", "task": "vqa"}
+{"id": 545, "prediction": "Yes, the shirt is above-the-hip length.", "task": "vqa"}
+{"id": 546, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 547, "prediction": "Plain.", "task": "vqa"}
+{"id": 548, "prediction": "Yes, the pants have a normal waist.", "task": "vqa"}
+{"id": 549, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 550, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 551, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 552, "prediction": "Yes, the top has beading.", "task": "vqa"}
+{"id": 553, "prediction": "Yes, the pants have a fly opening.", "task": "vqa"}
+{"id": 554, "prediction": "One shoulder and asymmetric neckline.", "task": "vqa"}
+{"id": 555, "prediction": "Mini length.", "task": "vqa"}
+{"id": 556, "prediction": "Knee length.", "task": "vqa"}
+{"id": 557, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 558, "prediction": "Yes, the dress has short sleeves.", "task": "vqa"}
+{"id": 559, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 560, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 561, "prediction": "Notched lapel.", "task": "vqa"}
+{"id": 562, "prediction": "Round neck.", "task": "vqa"}
+{"id": 563, "prediction": "The jacket. It is micro length, while the top is above-the-hip length.", "task": "vqa"}
+{"id": 564, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 565, "prediction": "Plain.", "task": "vqa"}
+{"id": 566, "prediction": "Yes, the dress has a normal waist.", "task": "vqa"}
+{"id": 567, "prediction": "A-line.", "task": "vqa"}
+{"id": 568, "prediction": "Straight.", "task": "vqa"}
+{"id": 569, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 570, "prediction": "Floral.", "task": "vqa"}
+{"id": 571, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 572, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 573, "prediction": "Ruching.", "task": "vqa"}
+{"id": 574, "prediction": "Mini length.", "task": "vqa"}
+{"id": 575, "prediction": "No, the dress has a bell silhouette.", "task": "vqa"}
+{"id": 576, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 577, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 578, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 579, "prediction": "Plain.", "task": "vqa"}
+{"id": 580, "prediction": "No, the dress has an A-line silhouette.", "task": "vqa"}
+{"id": 581, "prediction": "No, the skirt has no waistline.", "task": "vqa"}
+{"id": 582, "prediction": "Regular.", "task": "vqa"}
+{"id": 583, "prediction": "Round neck.", "task": "vqa"}
+{"id": 584, "prediction": "Print.", "task": "vqa"}
+{"id": 585, "prediction": "Print.", "task": "vqa"}
+{"id": 586, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 587, "prediction": "Yes, the top has a straight across neck.", "task": "vqa"}
+{"id": 588, "prediction": "Floor length.", "task": "vqa"}
+{"id": 589, "prediction": "Yes, the top is a tank top.", "task": "vqa"}
+{"id": 590, "prediction": "Circle.", "task": "vqa"}
+{"id": 591, "prediction": "No, the dress is a sundress.", "task": "vqa"}
+{"id": 592, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 593, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 594, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 595, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 596, "prediction": "A-line.", "task": "vqa"}
+{"id": 597, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 598, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 599, "prediction": "Yes, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 600, "prediction": "Fit and flare.", "task": "vqa"}
+{"id": 601, "prediction": "No, the coat has a check pattern.", "task": "vqa"}
+{"id": 602, "prediction": "V-neck.", "task": "vqa"}
+{"id": 603, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 604, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 605, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 606, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 607, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 608, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 609, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 610, "prediction": "Yes, the top has wrist-length sleeves.", "task": "vqa"}
+{"id": 611, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 612, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 613, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 614, "prediction": "Yes, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 615, "prediction": "Patch pocket.", "task": "vqa"}
+{"id": 616, "prediction": "Plain.", "task": "vqa"}
+{"id": 617, "prediction": "Yes, the dress has a round neck.", "task": "vqa"}
+{"id": 618, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 619, "prediction": "Regular.", "task": "vqa"}
+{"id": 620, "prediction": "Boat neck.", "task": "vqa"}
+{"id": 621, "prediction": "Plain.", "task": "vqa"}
+{"id": 622, "prediction": "Straight.", "task": "vqa"}
+{"id": 623, "prediction": "The dress. It is micro length, while the shorts are mini length.", "task": "vqa"}
+{"id": 624, "prediction": "No, the shorts are symmetrical.", "task": "vqa"}
+{"id": 625, "prediction": "Washed finish.", "task": "vqa"}
+{"id": 626, "prediction": "No, the shirt has a boat neck.", "task": "vqa"}
+{"id": 627, "prediction": "Short.", "task": "vqa"}
+{"id": 628, "prediction": "Plain.", "task": "vqa"}
+{"id": 629, "prediction": "Yes, the top has a normal waist.", "task": "vqa"}
+{"id": 630, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 631, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 632, "prediction": "Yes, the dress has an a-line silhouette.", "task": "vqa"}
+{"id": 633, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 634, "prediction": "No, the pants have a washed finish.", "task": "vqa"}
+{"id": 635, "prediction": "No, the top has no special finishing.", "task": "vqa"}
+{"id": 636, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 637, "prediction": "A-line.", "task": "vqa"}
+{"id": 638, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 639, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 640, "prediction": "Yes, the jacket has elbow-length sleeves.", "task": "vqa"}
+{"id": 641, "prediction": "No, the coat has no waistline.", "task": "vqa"}
+{"id": 642, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 643, "prediction": "Yes, the shirt is plain.", "task": "vqa"}
+{"id": 644, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 645, "prediction": "No, the shirt is symmetrical.", "task": "vqa"}
+{"id": 646, "prediction": "Plain.", "task": "vqa"}
+{"id": 647, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 648, "prediction": "No, the shirt is made of fabric only.", "task": "vqa"}
+{"id": 649, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 650, "prediction": "Regular.", "task": "vqa"}
+{"id": 651, "prediction": "Plain.", "task": "vqa"}
+{"id": 652, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 653, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 654, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 655, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 656, "prediction": "Yes, the pants have a fly opening.", "task": "vqa"}
+{"id": 657, "prediction": "No, the skirt is symmetrical.", "task": "vqa"}
+{"id": 658, "prediction": "A-line.", "task": "vqa"}
+{"id": 659, "prediction": "No, the skirt is a midi skirt.", "task": "vqa"}
+{"id": 660, "prediction": "Regular.", "task": "vqa"}
+{"id": 661, "prediction": "Round neck.", "task": "vqa"}
+{"id": 662, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 663, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 664, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 665, "prediction": "Floor length.", "task": "vqa"}
+{"id": 666, "prediction": "Gathering.", "task": "vqa"}
+{"id": 667, "prediction": "Yes, the jacket has elbow-length sleeves.", "task": "vqa"}
+{"id": 668, "prediction": "No, the dress has set-in sleeves.", "task": "vqa"}
+{"id": 669, "prediction": "No, the top has no special finishing.", "task": "vqa"}
+{"id": 670, "prediction": "Regular.", "task": "vqa"}
+{"id": 671, "prediction": "Straight.", "task": "vqa"}
+{"id": 672, "prediction": "Round neck.", "task": "vqa"}
+{"id": 673, "prediction": "High waist.", "task": "vqa"}
+{"id": 674, "prediction": "Yes, the jacket has a tight fit.", "task": "vqa"}
+{"id": 675, "prediction": "Jeans.", "task": "vqa"}
+{"id": 676, "prediction": "V-neck.", "task": "vqa"}
+{"id": 677, "prediction": "No, the dress is above-the-knee length.", "task": "vqa"}
+{"id": 678, "prediction": "No, the shirt has set-in sleeves.", "task": "vqa"}
+{"id": 679, "prediction": "Gown.", "task": "vqa"}
+{"id": 680, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 681, "prediction": "Patch pocket.", "task": "vqa"}
+{"id": 682, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 683, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 684, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 685, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 686, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 687, "prediction": "No, the top is plain.", "task": "vqa"}
+{"id": 688, "prediction": "No, the dress has a floral pattern.", "task": "vqa"}
+{"id": 689, "prediction": "Yes, the dress has an a-line silhouette.", "task": "vqa"}
+{"id": 690, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 691, "prediction": "No, the shirt is hip length.", "task": "vqa"}
+{"id": 692, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 693, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 694, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 695, "prediction": "Yes, the jacket is plain.", "task": "vqa"}
+{"id": 696, "prediction": "Print.", "task": "vqa"}
+{"id": 697, "prediction": "Checks.", "task": "vqa"}
+{"id": 698, "prediction": "Yes, the dress is floor length.", "task": "vqa"}
+{"id": 699, "prediction": "No, the dress is a shift dress.", "task": "vqa"}
+{"id": 700, "prediction": "No, the jumpsuit has a normal waist.", "task": "vqa"}
+{"id": 701, "prediction": "Floral.", "task": "vqa"}
+{"id": 702, "prediction": "No, the shorts are symmetrical.", "task": "vqa"}
+{"id": 703, "prediction": "No, the jacket has a print.", "task": "vqa"}
+{"id": 704, "prediction": "Plain.", "task": "vqa"}
+{"id": 705, "prediction": "Yes, the dress has an illusion neck.", "task": "vqa"}
+{"id": 706, "prediction": "A-line.", "task": "vqa"}
+{"id": 707, "prediction": "Yes, the dress is maxi length.", "task": "vqa"}
+{"id": 708, "prediction": "No, the jacket has a regular fit.", "task": "vqa"}
+{"id": 709, "prediction": "No, the dress has a normal waist.", "task": "vqa"}
+{"id": 710, "prediction": "Regular.", "task": "vqa"}
+{"id": 711, "prediction": "Mini length.", "task": "vqa"}
+{"id": 712, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 713, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 714, "prediction": "Gathering.", "task": "vqa"}
+{"id": 715, "prediction": "Yes, the pants have a straight silhouette.", "task": "vqa"}
+{"id": 716, "prediction": "Abstract.", "task": "vqa"}
+{"id": 717, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 718, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 719, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 720, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 721, "prediction": "Blazer.", "task": "vqa"}
+{"id": 722, "prediction": "Yes, the dress has beading.", "task": "vqa"}
+{"id": 723, "prediction": "Round neck.", "task": "vqa"}
+{"id": 724, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 725, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 726, "prediction": "Yes, the jacket is micro length.", "task": "vqa"}
+{"id": 727, "prediction": "No, the dress is a sheath dress.", "task": "vqa"}
+{"id": 728, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 729, "prediction": "Plastic.", "task": "vqa"}
+{"id": 730, "prediction": "Yes, the dress is mini length.", "task": "vqa"}
+{"id": 731, "prediction": "Pleats.", "task": "vqa"}
+{"id": 732, "prediction": "Yes, the dress has an a-line silhouette.", "task": "vqa"}
+{"id": 733, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 734, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 735, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 736, "prediction": "Floor length.", "task": "vqa"}
+{"id": 737, "prediction": "Yes, the top is a smock top.", "task": "vqa"}
+{"id": 738, "prediction": "Yes, the dress is floor length.", "task": "vqa"}
+{"id": 739, "prediction": "Yes, the dress has a straight across neck.", "task": "vqa"}
+{"id": 740, "prediction": "Yes, the dress is a halter dress.", "task": "vqa"}
+{"id": 741, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 742, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 743, "prediction": "Plain.", "task": "vqa"}
+{"id": 744, "prediction": "No, the dress is mini length.", "task": "vqa"}
+{"id": 745, "prediction": "Plain.", "task": "vqa"}
+{"id": 746, "prediction": "No, the jacket is hip length.", "task": "vqa"}
+{"id": 747, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 748, "prediction": "Plain.", "task": "vqa"}
+{"id": 749, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 750, "prediction": "Regular.", "task": "vqa"}
+{"id": 751, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 752, "prediction": "Straight.", "task": "vqa"}
+{"id": 753, "prediction": "Yes, the coat is zip-up.", "task": "vqa"}
+{"id": 754, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 755, "prediction": "Yes, the jumpsuit is plain.", "task": "vqa"}
+{"id": 756, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 757, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 758, "prediction": "No, the skirt has a normal waist.", "task": "vqa"}
+{"id": 759, "prediction": "One shoulder and asymmetrical neckline.", "task": "vqa"}
+{"id": 760, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 761, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 762, "prediction": "Yes, the outfit has a scoop neck.", "task": "vqa"}
+{"id": 763, "prediction": "Floral.", "task": "vqa"}
+{"id": 764, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 765, "prediction": "No, the top has set-in sleeves.", "task": "vqa"}
+{"id": 766, "prediction": "No, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 767, "prediction": "Yes, the dress is a sheath dress.", "task": "vqa"}
+{"id": 768, "prediction": "No, the pants have a regular fit.", "task": "vqa"}
+{"id": 769, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 770, "prediction": "The skirt. It is floor length, while the dress is above-the-knee length.", "task": "vqa"}
+{"id": 771, "prediction": "No, the skirt is a plaid skirt.", "task": "vqa"}
+{"id": 772, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 773, "prediction": "Yes, the jumpsuit has a regular fit.", "task": "vqa"}
+{"id": 774, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 775, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 776, "prediction": "Plain.", "task": "vqa"}
+{"id": 777, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 778, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 779, "prediction": "Print.", "task": "vqa"}
+{"id": 780, "prediction": "Print.", "task": "vqa"}
+{"id": 781, "prediction": "Plain.", "task": "vqa"}
+{"id": 782, "prediction": "Short.", "task": "vqa"}
+{"id": 783, "prediction": "Plain.", "task": "vqa"}
+{"id": 784, "prediction": "Henley neck.", "task": "vqa"}
+{"id": 785, "prediction": "Short shorts.", "task": "vqa"}
+{"id": 786, "prediction": "Round neck.", "task": "vqa"}
+{"id": 787, "prediction": "Plain.", "task": "vqa"}
+{"id": 788, "prediction": "No, the pants have no special finishing.", "task": "vqa"}
+{"id": 789, "prediction": "Yes, the pants are jeans.", "task": "vqa"}
+{"id": 790, "prediction": "A-line.", "task": "vqa"}
+{"id": 791, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 792, "prediction": "Straight.", "task": "vqa"}
+{"id": 793, "prediction": "Yes, the jacket has a notched lapel.", "task": "vqa"}
+{"id": 794, "prediction": "Plain.", "task": "vqa"}
+{"id": 795, "prediction": "No, the skirt has gathering.", "task": "vqa"}
+{"id": 796, "prediction": "Crop top.", "task": "vqa"}
+{"id": 797, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 798, "prediction": "Floor length.", "task": "vqa"}
+{"id": 799, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 800, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 801, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 802, "prediction": "Straight.", "task": "vqa"}
+{"id": 803, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 804, "prediction": "Yes, the jumpsuit has a normal waist.", "task": "vqa"}
+{"id": 805, "prediction": "No, the shorts are short shorts.", "task": "vqa"}
+{"id": 806, "prediction": "Yes, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 807, "prediction": "Floor length.", "task": "vqa"}
+{"id": 808, "prediction": "Gown.", "task": "vqa"}
+{"id": 809, "prediction": "Yes, the top has a tight fit.", "task": "vqa"}
+{"id": 810, "prediction": "No, the top has elbow-length sleeves.", "task": "vqa"}
+{"id": 811, "prediction": "No, the dress has gathering.", "task": "vqa"}
+{"id": 812, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 813, "prediction": "Yes, the pants have a washed finish.", "task": "vqa"}
+{"id": 814, "prediction": "Mini length.", "task": "vqa"}
+{"id": 815, "prediction": "Yes, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 816, "prediction": "No, the jacket has welt pockets.", "task": "vqa"}
+{"id": 817, "prediction": "Tight.", "task": "vqa"}
+{"id": 818, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 819, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 820, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 821, "prediction": "Plain.", "task": "vqa"}
+{"id": 822, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 823, "prediction": "Tight.", "task": "vqa"}
+{"id": 824, "prediction": "Jeans.", "task": "vqa"}
+{"id": 825, "prediction": "No, the top has no special finishing.", "task": "vqa"}
+{"id": 826, "prediction": "Plain.", "task": "vqa"}
+{"id": 827, "prediction": "No, the jacket has no special finishing.", "task": "vqa"}
+{"id": 828, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 829, "prediction": "Yes, the pants are maxi length.", "task": "vqa"}
+{"id": 830, "prediction": "Yes, the dress has a pencil silhouette.", "task": "vqa"}
+{"id": 831, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 832, "prediction": "Plain.", "task": "vqa"}
+{"id": 833, "prediction": "Gathering.", "task": "vqa"}
+{"id": 834, "prediction": "Regular.", "task": "vqa"}
+{"id": 835, "prediction": "Regular.", "task": "vqa"}
+{"id": 836, "prediction": "U-neck.", "task": "vqa"}
+{"id": 837, "prediction": "No, the jacket has a regular fit.", "task": "vqa"}
+{"id": 838, "prediction": "Denim jacket.", "task": "vqa"}
+{"id": 839, "prediction": "No, the shirt has no special finishing.", "task": "vqa"}
+{"id": 840, "prediction": "Regular.", "task": "vqa"}
+{"id": 841, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 842, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 843, "prediction": "No, the sweater has a round neck.", "task": "vqa"}
+{"id": 844, "prediction": "Pleated.", "task": "vqa"}
+{"id": 845, "prediction": "No, the shirt is hip length.", "task": "vqa"}
+{"id": 846, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 847, "prediction": "Yes, the pants are leggings.", "task": "vqa"}
+{"id": 848, "prediction": "Pleats and beading.", "task": "vqa"}
+{"id": 849, "prediction": "Suit dress.", "task": "vqa"}
+{"id": 850, "prediction": "Mini length.", "task": "vqa"}
+{"id": 851, "prediction": "Yes, the shirt is single breasted.", "task": "vqa"}
+{"id": 852, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 853, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 854, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 855, "prediction": "No, the pants are maxi length.", "task": "vqa"}
+{"id": 856, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 857, "prediction": "Mini length.", "task": "vqa"}
+{"id": 858, "prediction": "Plastic.", "task": "vqa"}
+{"id": 859, "prediction": "Slash pocket.", "task": "vqa"}
+{"id": 860, "prediction": "Plain.", "task": "vqa"}
+{"id": 861, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 862, "prediction": "Washed finish.", "task": "vqa"}
+{"id": 863, "prediction": "No, the shorts are made of fabric only.", "task": "vqa"}
+{"id": 864, "prediction": "No, the cardigan is symmetrical.", "task": "vqa"}
+{"id": 865, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 866, "prediction": "No, the jacket has no waistline.", "task": "vqa"}
+{"id": 867, "prediction": "Plain.", "task": "vqa"}
+{"id": 868, "prediction": "Yes, the pants have a tight fit.", "task": "vqa"}
+{"id": 869, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 870, "prediction": "No, the jumpsuit is plain.", "task": "vqa"}
+{"id": 871, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 872, "prediction": "Floral.", "task": "vqa"}
+{"id": 873, "prediction": "No, the dress has a round neck.", "task": "vqa"}
+{"id": 874, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 875, "prediction": "Yes, the jacket is plain.", "task": "vqa"}
+{"id": 876, "prediction": "Straight.", "task": "vqa"}
+{"id": 877, "prediction": "No, the outfit has a round neck.", "task": "vqa"}
+{"id": 878, "prediction": "Plain.", "task": "vqa"}
+{"id": 879, "prediction": "No, the coat is mini length.", "task": "vqa"}
+{"id": 880, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 881, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 882, "prediction": "Yes, the dress has a flare silhouette.", "task": "vqa"}
+{"id": 883, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 884, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 885, "prediction": "Plain.", "task": "vqa"}
+{"id": 886, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 887, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 888, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 889, "prediction": "Short shorts.", "task": "vqa"}
+{"id": 890, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 891, "prediction": "Regular.", "task": "vqa"}
+{"id": 892, "prediction": "Jeans.", "task": "vqa"}
+{"id": 893, "prediction": "No, the coat has no special finishing.", "task": "vqa"}
+{"id": 894, "prediction": "Yes, the top is a crop top.", "task": "vqa"}
+{"id": 895, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 896, "prediction": "Midi length.", "task": "vqa"}
+{"id": 897, "prediction": "Yes, the top has a normal waist.", "task": "vqa"}
+{"id": 898, "prediction": "Yes, the jacket is above-the-hip length.", "task": "vqa"}
+{"id": 899, "prediction": "No, the skirt has a normal waist.", "task": "vqa"}
+{"id": 900, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 901, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 902, "prediction": "Yes, the pants have a washed finish.", "task": "vqa"}
+{"id": 903, "prediction": "No, the pants have welt pockets.", "task": "vqa"}
+{"id": 904, "prediction": "Plain.", "task": "vqa"}
+{"id": 905, "prediction": "Plain.", "task": "vqa"}
+{"id": 906, "prediction": "Bodycon dress.", "task": "vqa"}
+{"id": 907, "prediction": "Yes, the pants have a tight fit.", "task": "vqa"}
+{"id": 908, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 909, "prediction": "Yes, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 910, "prediction": "Slash pocket.", "task": "vqa"}
+{"id": 911, "prediction": "Plain.", "task": "vqa"}
+{"id": 912, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 913, "prediction": "No, the dress has a round neck.", "task": "vqa"}
+{"id": 914, "prediction": "Yes, the top is mini length.", "task": "vqa"}
+{"id": 915, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 916, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 917, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 918, "prediction": "Straight.", "task": "vqa"}
+{"id": 919, "prediction": "Straight.", "task": "vqa"}
+{"id": 920, "prediction": "No, the shirt is made of fabric only.", "task": "vqa"}
+{"id": 921, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 922, "prediction": "Round neck.", "task": "vqa"}
+{"id": 923, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 924, "prediction": "Skater skirt.", "task": "vqa"}
+{"id": 925, "prediction": "Yes, the shorts are mini length.", "task": "vqa"}
+{"id": 926, "prediction": "Short.", "task": "vqa"}
+{"id": 927, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 928, "prediction": "No, the skirt has a wide leg silhouette.", "task": "vqa"}
+{"id": 929, "prediction": "Gown.", "task": "vqa"}
+{"id": 930, "prediction": "Plain.", "task": "vqa"}
+{"id": 931, "prediction": "Plain.", "task": "vqa"}
+{"id": 932, "prediction": "Pencil.", "task": "vqa"}
+{"id": 933, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 934, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 935, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 936, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 937, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 938, "prediction": "Off-the-shoulder.", "task": "vqa"}
+{"id": 939, "prediction": "No, the top has short sleeves.", "task": "vqa"}
+{"id": 940, "prediction": "No, the top has no special finishing.", "task": "vqa"}
+{"id": 941, "prediction": "Yes, the dress has a print.", "task": "vqa"}
+{"id": 942, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 943, "prediction": "Regular.", "task": "vqa"}
+{"id": 944, "prediction": "No, the dress is mini length.", "task": "vqa"}
+{"id": 945, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 946, "prediction": "Leggings.", "task": "vqa"}
+{"id": 947, "prediction": "Leopard print.", "task": "vqa"}
+{"id": 948, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 949, "prediction": "Yes, the dress has a high waist.", "task": "vqa"}
+{"id": 950, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 951, "prediction": "Knee length.", "task": "vqa"}
+{"id": 952, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 953, "prediction": "Yes, the coat is plain.", "task": "vqa"}
+{"id": 954, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 955, "prediction": "Square neck.", "task": "vqa"}
+{"id": 956, "prediction": "Print.", "task": "vqa"}
+{"id": 957, "prediction": "Print.", "task": "vqa"}
+{"id": 958, "prediction": "Yes, the dress has short sleeves.", "task": "vqa"}
+{"id": 959, "prediction": "Bodycon dress.", "task": "vqa"}
+{"id": 960, "prediction": "Regular.", "task": "vqa"}
+{"id": 961, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 962, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 963, "prediction": "Floor length.", "task": "vqa"}
+{"id": 964, "prediction": "No, the dress has a boat neck.", "task": "vqa"}
+{"id": 965, "prediction": "High waist.", "task": "vqa"}
+{"id": 966, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 967, "prediction": "Yes, the dress is a gown.", "task": "vqa"}
+{"id": 968, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 969, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 970, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 971, "prediction": "Yes, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 972, "prediction": "Plain.", "task": "vqa"}
+{"id": 973, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 974, "prediction": "Yes, the top has a scoop neck.", "task": "vqa"}
+{"id": 975, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 976, "prediction": "Print.", "task": "vqa"}
+{"id": 977, "prediction": "Yes, the pants have a normal waist.", "task": "vqa"}
+{"id": 978, "prediction": "Yes, the sweater has a scoop neck.", "task": "vqa"}
+{"id": 979, "prediction": "Short.", "task": "vqa"}
+{"id": 980, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 981, "prediction": "No, the dress is a sheath dress.", "task": "vqa"}
+{"id": 982, "prediction": "Plain.", "task": "vqa"}
+{"id": 983, "prediction": "No, the shorts are mini shorts.", "task": "vqa"}
+{"id": 984, "prediction": "Gathering and ruching.", "task": "vqa"}
+{"id": 985, "prediction": "Yes, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 986, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 987, "prediction": "Floral.", "task": "vqa"}
+{"id": 988, "prediction": "Washed finish.", "task": "vqa"}
+{"id": 989, "prediction": "Plain.", "task": "vqa"}
+{"id": 990, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 991, "prediction": "Circle.", "task": "vqa"}
+{"id": 992, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 993, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 994, "prediction": "Abstract.", "task": "vqa"}
+{"id": 995, "prediction": "Polo shirt collar.", "task": "vqa"}
+{"id": 996, "prediction": "Yes, the jacket has set-in sleeves.", "task": "vqa"}
+{"id": 997, "prediction": "Regular.", "task": "vqa"}
+{"id": 998, "prediction": "Knee length.", "task": "vqa"}
+{"id": 999, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 1000, "prediction": "No, the jacket is plain.", "task": "vqa"}
+{"id": 1001, "prediction": "No, the skirt is mini length.", "task": "vqa"}
+{"id": 1002, "prediction": "No, the dress is above-the-knee length.", "task": "vqa"}
+{"id": 1003, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 1004, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1005, "prediction": "Yes, the pants are plain.", "task": "vqa"}
+{"id": 1006, "prediction": "No, the skirt has a pencil silhouette.", "task": "vqa"}
+{"id": 1007, "prediction": "No, the pants have fly opening and welt pocket.", "task": "vqa"}
+{"id": 1008, "prediction": "Yes, the pants have a regular fit.", "task": "vqa"}
+{"id": 1009, "prediction": "Leggings.", "task": "vqa"}
+{"id": 1010, "prediction": "Abstract.", "task": "vqa"}
+{"id": 1011, "prediction": "No, the top is floor length.", "task": "vqa"}
+{"id": 1012, "prediction": "Yes, the shirt has elbow-length sleeves.", "task": "vqa"}
+{"id": 1013, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1014, "prediction": "No, the shirt is made of fabric only.", "task": "vqa"}
+{"id": 1015, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1016, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1017, "prediction": "Yes, the dress has a print.", "task": "vqa"}
+{"id": 1018, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1019, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1020, "prediction": "Jeans.", "task": "vqa"}
+{"id": 1021, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 1022, "prediction": "Plain.", "task": "vqa"}
+{"id": 1023, "prediction": "Yes, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 1024, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1025, "prediction": "Plain.", "task": "vqa"}
+{"id": 1026, "prediction": "No, the shorts are midi length.", "task": "vqa"}
+{"id": 1027, "prediction": "Print.", "task": "vqa"}
+{"id": 1028, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1029, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 1030, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 1031, "prediction": "Flap pocket and welt pocket.", "task": "vqa"}
+{"id": 1032, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1033, "prediction": "Yes, the skirt is plain.", "task": "vqa"}
+{"id": 1034, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 1035, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1036, "prediction": "Yes, the shirt is plain.", "task": "vqa"}
+{"id": 1037, "prediction": "Short shorts.", "task": "vqa"}
+{"id": 1038, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 1039, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1040, "prediction": "Plain.", "task": "vqa"}
+{"id": 1041, "prediction": "No, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 1042, "prediction": "No, the shirt has no special finishing.", "task": "vqa"}
+{"id": 1043, "prediction": "No, the dress has no waistline.", "task": "vqa"}
+{"id": 1044, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 1045, "prediction": "The jacket. It is micro length, while the top is above-the-hip length.", "task": "vqa"}
+{"id": 1046, "prediction": "Notched lapel.", "task": "vqa"}
+{"id": 1047, "prediction": "No, the dress has a floral pattern.", "task": "vqa"}
+{"id": 1048, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 1049, "prediction": "Tank top.", "task": "vqa"}
+{"id": 1050, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1051, "prediction": "Yes, the coat is zip-up.", "task": "vqa"}
+{"id": 1052, "prediction": "Short.", "task": "vqa"}
+{"id": 1053, "prediction": "Plastic.", "task": "vqa"}
+{"id": 1054, "prediction": "Short shorts.", "task": "vqa"}
+{"id": 1055, "prediction": "Yes, the cardigan is single breasted.", "task": "vqa"}
+{"id": 1056, "prediction": "Short shorts.", "task": "vqa"}
+{"id": 1057, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1058, "prediction": "Short.", "task": "vqa"}
+{"id": 1059, "prediction": "Plain.", "task": "vqa"}
+{"id": 1060, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1061, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1062, "prediction": "Yes, the dress has smocking.", "task": "vqa"}
+{"id": 1063, "prediction": "Plain.", "task": "vqa"}
+{"id": 1064, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1065, "prediction": "Yes, the dress is floor length.", "task": "vqa"}
+{"id": 1066, "prediction": "Yes, the shorts have curved pockets.", "task": "vqa"}
+{"id": 1067, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1068, "prediction": "Yes, the dress has gathering.", "task": "vqa"}
+{"id": 1069, "prediction": "Yes, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 1070, "prediction": "Plain.", "task": "vqa"}
+{"id": 1071, "prediction": "Yes, the shirt is single breasted.", "task": "vqa"}
+{"id": 1072, "prediction": "Regular.", "task": "vqa"}
+{"id": 1073, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1074, "prediction": "Plain.", "task": "vqa"}
+{"id": 1075, "prediction": "No, the shorts are mini length.", "task": "vqa"}
+{"id": 1076, "prediction": "Yes, the pants are plain.", "task": "vqa"}
+{"id": 1077, "prediction": "No, the jacket is symmetrical.", "task": "vqa"}
+{"id": 1078, "prediction": "No, the jacket has no waistline.", "task": "vqa"}
+{"id": 1079, "prediction": "Plastic.", "task": "vqa"}
+{"id": 1080, "prediction": "Slash pocket.", "task": "vqa"}
+{"id": 1081, "prediction": "Plain.", "task": "vqa"}
+{"id": 1082, "prediction": "Regular.", "task": "vqa"}
+{"id": 1083, "prediction": "Short.", "task": "vqa"}
+{"id": 1084, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1085, "prediction": "Yes, the top is a tank top.", "task": "vqa"}
+{"id": 1086, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 1087, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1088, "prediction": "Plain.", "task": "vqa"}
+{"id": 1089, "prediction": "Washed finish and pleats.", "task": "vqa"}
+{"id": 1090, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1091, "prediction": "Plain.", "task": "vqa"}
+{"id": 1092, "prediction": "No, the dress has a v-neck.", "task": "vqa"}
+{"id": 1093, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1094, "prediction": "Yes, the pants are maxi length.", "task": "vqa"}
+{"id": 1095, "prediction": "Baseball tee.", "task": "vqa"}
+{"id": 1096, "prediction": "No, the top has no special finishing.", "task": "vqa"}
+{"id": 1097, "prediction": "Welt pocket and flap pocket.", "task": "vqa"}
+{"id": 1098, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1099, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1100, "prediction": "Yes, the top has a normal waist.", "task": "vqa"}
+{"id": 1101, "prediction": "Sweetheart neckline.", "task": "vqa"}
+{"id": 1102, "prediction": "No, the jumpsuit is symmetrical.", "task": "vqa"}
+{"id": 1103, "prediction": "No, the top is plain.", "task": "vqa"}
+{"id": 1104, "prediction": "Yes, the pants have a normal waist.", "task": "vqa"}
+{"id": 1105, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 1106, "prediction": "No, the shorts have a fly opening.", "task": "vqa"}
+{"id": 1107, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1108, "prediction": "No, the dress is plain.", "task": "vqa"}
+{"id": 1109, "prediction": "Yes, the skirt has a plant pattern.", "task": "vqa"}
+{"id": 1110, "prediction": "No, the sweater is hip length.", "task": "vqa"}
+{"id": 1111, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1112, "prediction": "No, the top has a round neck.", "task": "vqa"}
+{"id": 1113, "prediction": "Appliques.", "task": "vqa"}
+{"id": 1114, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 1115, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1116, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1117, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 1118, "prediction": "Yes, the pants are jeans.", "task": "vqa"}
+{"id": 1119, "prediction": "No, the skirt is made of fabric only.", "task": "vqa"}
+{"id": 1120, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1121, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1122, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1123, "prediction": "Yes, the dress has a high neck.", "task": "vqa"}
+{"id": 1124, "prediction": "Yes, the outfit has a round neck.", "task": "vqa"}
+{"id": 1125, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1126, "prediction": "No, the dress is a gown.", "task": "vqa"}
+{"id": 1127, "prediction": "Boat neck.", "task": "vqa"}
+{"id": 1128, "prediction": "Print.", "task": "vqa"}
+{"id": 1129, "prediction": "No, the dress has a scalloped edge detail.", "task": "vqa"}
+{"id": 1130, "prediction": "Yes, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 1131, "prediction": "No, the jacket has no waistline.", "task": "vqa"}
+{"id": 1132, "prediction": "Regular.", "task": "vqa"}
+{"id": 1133, "prediction": "Print.", "task": "vqa"}
+{"id": 1134, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1135, "prediction": "No, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1136, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1137, "prediction": "Yes, the top has a regular fit.", "task": "vqa"}
+{"id": 1138, "prediction": "Yes, the dress has a round neck.", "task": "vqa"}
+{"id": 1139, "prediction": "Regular.", "task": "vqa"}
+{"id": 1140, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1141, "prediction": "Yes, the coat has set-in sleeves.", "task": "vqa"}
+{"id": 1142, "prediction": "No, the coat is made of fabric only.", "task": "vqa"}
+{"id": 1143, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1144, "prediction": "No, the pants have a washed finish.", "task": "vqa"}
+{"id": 1145, "prediction": "Yes, the skirt is knee length.", "task": "vqa"}
+{"id": 1146, "prediction": "Hip length.", "task": "vqa"}
+{"id": 1147, "prediction": "Washed finish.", "task": "vqa"}
+{"id": 1148, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 1149, "prediction": "Notched lapel.", "task": "vqa"}
+{"id": 1150, "prediction": "Blazer.", "task": "vqa"}
+{"id": 1151, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1152, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1153, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1154, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1155, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1156, "prediction": "No, the pants have welt pockets.", "task": "vqa"}
+{"id": 1157, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1158, "prediction": "No, the top has a round neck.", "task": "vqa"}
+{"id": 1159, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1160, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1161, "prediction": "Sheath skirt.", "task": "vqa"}
+{"id": 1162, "prediction": "Yes, the top has beading.", "task": "vqa"}
+{"id": 1163, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 1164, "prediction": "Print.", "task": "vqa"}
+{"id": 1165, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 1166, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1167, "prediction": "Yes, the dress has gathering.", "task": "vqa"}
+{"id": 1168, "prediction": "No, the pants have a regular fit.", "task": "vqa"}
+{"id": 1169, "prediction": "Yes, the top is a tube top.", "task": "vqa"}
+{"id": 1170, "prediction": "Short.", "task": "vqa"}
+{"id": 1171, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1172, "prediction": "Yes, the dress has gathering.", "task": "vqa"}
+{"id": 1173, "prediction": "Circle.", "task": "vqa"}
+{"id": 1174, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1175, "prediction": "Yes, the pants are jeans.", "task": "vqa"}
+{"id": 1176, "prediction": "Yes, the shirt has a regular fit.", "task": "vqa"}
+{"id": 1177, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 1178, "prediction": "Short.", "task": "vqa"}
+{"id": 1179, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 1180, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}
+{"id": 1181, "prediction": "Hip length.", "task": "vqa"}
+{"id": 1182, "prediction": "High waist.", "task": "vqa"}
+{"id": 1183, "prediction": "Plain.", "task": "vqa"}
+{"id": 1184, "prediction": "Blazer.", "task": "vqa"}
+{"id": 1185, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1186, "prediction": "No, the dress has a sweetheart neckline.", "task": "vqa"}
+{"id": 1187, "prediction": "Yes, the vest is plain.", "task": "vqa"}
+{"id": 1188, "prediction": "Yes, the top has a normal waist.", "task": "vqa"}
+{"id": 1189, "prediction": "Off-the-shoulder.", "task": "vqa"}
+{"id": 1190, "prediction": "Sheath dress.", "task": "vqa"}
+{"id": 1191, "prediction": "Skater skirt.", "task": "vqa"}
+{"id": 1192, "prediction": "A-line.", "task": "vqa"}
+{"id": 1193, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 1194, "prediction": "Straight.", "task": "vqa"}
+{"id": 1195, "prediction": "Plain.", "task": "vqa"}
+{"id": 1196, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 1197, "prediction": "Plain.", "task": "vqa"}
+{"id": 1198, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1199, "prediction": "Yes, the dress has seam pockets.", "task": "vqa"}
+{"id": 1200, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1201, "prediction": "No, the dress has a straight silhouette.", "task": "vqa"}
+{"id": 1202, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 1203, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1204, "prediction": "No, the jumpsuit is made of fabric only.", "task": "vqa"}
+{"id": 1205, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1206, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 1207, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 1208, "prediction": "Yes, the skirt has a pencil silhouette.", "task": "vqa"}
+{"id": 1209, "prediction": "Skater skirt.", "task": "vqa"}
+{"id": 1210, "prediction": "The coat. It is midi length, while the dress is mini length.", "task": "vqa"}
+{"id": 1211, "prediction": "Yes, the dress is zip-up.", "task": "vqa"}
+{"id": 1212, "prediction": "No, the shirt is plain.", "task": "vqa"}
+{"id": 1213, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 1214, "prediction": "Print.", "task": "vqa"}
+{"id": 1215, "prediction": "Patch pocket and flap pocket.", "task": "vqa"}
+{"id": 1216, "prediction": "Straight.", "task": "vqa"}
+{"id": 1217, "prediction": "Yes, the dress has a v-neck.", "task": "vqa"}
+{"id": 1218, "prediction": "No, the dress has a plunging neckline and a v-neckline.", "task": "vqa"}
+{"id": 1219, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 1220, "prediction": "Plain.", "task": "vqa"}
+{"id": 1221, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1222, "prediction": "No, the coat has welt pockets.", "task": "vqa"}
+{"id": 1223, "prediction": "Plain.", "task": "vqa"}
+{"id": 1224, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1225, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1226, "prediction": "High waist.", "task": "vqa"}
+{"id": 1227, "prediction": "Floral.", "task": "vqa"}
+{"id": 1228, "prediction": "Print.", "task": "vqa"}
+{"id": 1229, "prediction": "Checks.", "task": "vqa"}
+{"id": 1230, "prediction": "No, the shirt is made of fabric only.", "task": "vqa"}
+{"id": 1231, "prediction": "Yes, the dress has a circle silhouette.", "task": "vqa"}
+{"id": 1232, "prediction": "Plain.", "task": "vqa"}
+{"id": 1233, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1234, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1235, "prediction": "No, the dress has gathering.", "task": "vqa"}
+{"id": 1236, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1237, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 1238, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1239, "prediction": "Short.", "task": "vqa"}
+{"id": 1240, "prediction": "Floor length.", "task": "vqa"}
+{"id": 1241, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1242, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1243, "prediction": "No, the jacket has a regular fit.", "task": "vqa"}
+{"id": 1244, "prediction": "Normal waist.", "task": "vqa"}
+{"id": 1245, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1246, "prediction": "High waist.", "task": "vqa"}
+{"id": 1247, "prediction": "Washed finish.", "task": "vqa"}
+{"id": 1248, "prediction": "Yes, the sweater has wrist-length sleeves.", "task": "vqa"}
+{"id": 1249, "prediction": "Zip-up.", "task": "vqa"}
+{"id": 1250, "prediction": "Washed finish and pleats.", "task": "vqa"}
+{"id": 1251, "prediction": "Abstract.", "task": "vqa"}
+{"id": 1252, "prediction": "Round neck.", "task": "vqa"}
+{"id": 1253, "prediction": "No, the skirt has no special finishing.", "task": "vqa"}
+{"id": 1254, "prediction": "Plain.", "task": "vqa"}
+{"id": 1255, "prediction": "Floral.", "task": "vqa"}
+{"id": 1256, "prediction": "Plain.", "task": "vqa"}
+{"id": 1257, "prediction": "Yes, the pants have a regular fit.", "task": "vqa"}
+{"id": 1258, "prediction": "No, the skirt is made of fabric only.", "task": "vqa"}
+{"id": 1259, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1260, "prediction": "A-line.", "task": "vqa"}
+{"id": 1261, "prediction": "No, the shorts have a regular fit.", "task": "vqa"}
+{"id": 1262, "prediction": "Tight.", "task": "vqa"}
+{"id": 1263, "prediction": "No, the pants are made of fabric only.", "task": "vqa"}
+{"id": 1264, "prediction": "Gathering.", "task": "vqa"}
+{"id": 1265, "prediction": "A-line.", "task": "vqa"}
+{"id": 1266, "prediction": "Yes, the jacket is hip length.", "task": "vqa"}
+{"id": 1267, "prediction": "No, the dress has a gown silhouette.", "task": "vqa"}
+{"id": 1268, "prediction": "Gown.", "task": "vqa"}
+{"id": 1269, "prediction": "Mermaid.", "task": "vqa"}
+{"id": 1270, "prediction": "No, the dress has no special finishing.", "task": "vqa"}
+{"id": 1271, "prediction": "Mini length.", "task": "vqa"}
+{"id": 1272, "prediction": "Plain.", "task": "vqa"}
+{"id": 1273, "prediction": "Yes, the dress has an a-line silhouette.", "task": "vqa"}
+{"id": 1274, "prediction": "Regular.", "task": "vqa"}
+{"id": 1275, "prediction": "Regular.", "task": "vqa"}
+{"id": 1276, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1277, "prediction": "Welt pocket.", "task": "vqa"}
+{"id": 1278, "prediction": "Yes, the dress is plain.", "task": "vqa"}
+{"id": 1279, "prediction": "No, the jacket has flap pockets.", "task": "vqa"}
+{"id": 1280, "prediction": "Single breasted.", "task": "vqa"}
+{"id": 1281, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1282, "prediction": "No, the dress has ruching.", "task": "vqa"}
+{"id": 1283, "prediction": "Leggings.", "task": "vqa"}
+{"id": 1284, "prediction": "Plain.", "task": "vqa"}
+{"id": 1285, "prediction": "Regular.", "task": "vqa"}
+{"id": 1286, "prediction": "No, the shirt has no special finishing.", "task": "vqa"}
+{"id": 1287, "prediction": "Regular.", "task": "vqa"}
+{"id": 1288, "prediction": "Yes, the dress has wrist-length sleeves.", "task": "vqa"}
+{"id": 1289, "prediction": "No, the jacket has flap pockets.", "task": "vqa"}
+{"id": 1290, "prediction": "Notched lapel.", "task": "vqa"}
+{"id": 1291, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1292, "prediction": "Hip length.", "task": "vqa"}
+{"id": 1293, "prediction": "Wrist-length.", "task": "vqa"}
+{"id": 1294, "prediction": "Boat neck.", "task": "vqa"}
+{"id": 1295, "prediction": "Above-the-hip length.", "task": "vqa"}
+{"id": 1296, "prediction": "Yes, the jacket is a blazer.", "task": "vqa"}
+{"id": 1297, "prediction": "Plastic.", "task": "vqa"}
+{"id": 1298, "prediction": "No, the jacket has welt pockets.", "task": "vqa"}
+{"id": 1299, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 1300, "prediction": "Gown.", "task": "vqa"}
+{"id": 1301, "prediction": "Plain.", "task": "vqa"}
+{"id": 1302, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 1303, "prediction": "No, the top is a hoodie.", "task": "vqa"}
+{"id": 1304, "prediction": "Straight.", "task": "vqa"}
+{"id": 1305, "prediction": "Maxi length.", "task": "vqa"}
+{"id": 1306, "prediction": "Yes, the dress has a fit and flare silhouette.", "task": "vqa"}
+{"id": 1307, "prediction": "Above-the-knee length.", "task": "vqa"}
+{"id": 1308, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1309, "prediction": "Yes, the top has a straight across neck.", "task": "vqa"}
+{"id": 1310, "prediction": "Regular.", "task": "vqa"}
+{"id": 1311, "prediction": "Hip length.", "task": "vqa"}
+{"id": 1312, "prediction": "Crop top.", "task": "vqa"}
+{"id": 1313, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1314, "prediction": "No, the dress is made of fabric only.", "task": "vqa"}
+{"id": 1315, "prediction": "Plain.", "task": "vqa"}
+{"id": 1316, "prediction": "No, the skirt is a pencil skirt.", "task": "vqa"}
+{"id": 1317, "prediction": "A-line.", "task": "vqa"}
+{"id": 1318, "prediction": "No, the jacket has wrist-length sleeves.", "task": "vqa"}
+{"id": 1319, "prediction": "Yes, the skirt is knee length.", "task": "vqa"}
+{"id": 1320, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 1321, "prediction": "No, the top is symmetrical.", "task": "vqa"}
+{"id": 1322, "prediction": "Yes, the top has set-in sleeves.", "task": "vqa"}
+{"id": 1323, "prediction": "Hip length.", "task": "vqa"}
+{"id": 1324, "prediction": "Yes, the skirt is midi length.", "task": "vqa"}
+{"id": 1325, "prediction": "No, the jacket is made of fabric only.", "task": "vqa"}
+{"id": 1326, "prediction": "Straight.", "task": "vqa"}
+{"id": 1327, "prediction": "Straight across neck.", "task": "vqa"}
+{"id": 1328, "prediction": "Plain.", "task": "vqa"}
+{"id": 1329, "prediction": "One shoulder and asymmetric neckline.", "task": "vqa"}
+{"id": 1330, "prediction": "High waist.", "task": "vqa"}
+{"id": 1331, "prediction": "No, the jacket has lettering.", "task": "vqa"}
+{"id": 1332, "prediction": "Yes, the jacket is double breasted.", "task": "vqa"}
+{"id": 1333, "prediction": "Set-in sleeve.", "task": "vqa"}
+{"id": 1334, "prediction": "Yes, the top has a round neck.", "task": "vqa"}
+{"id": 1335, "prediction": "Shirt collar.", "task": "vqa"}
+{"id": 1336, "prediction": "Yes, the shirt is plain.", "task": "vqa"}
+{"id": 1337, "prediction": "Regular.", "task": "vqa"}
+{"id": 1338, "prediction": "No, the pants are plain.", "task": "vqa"}
+{"id": 1339, "prediction": "Yes, the top is plain.", "task": "vqa"}
+{"id": 1340, "prediction": "Plastic.", "task": "vqa"}
+{"id": 1341, "prediction": "No, the dress is symmetrical.", "task": "vqa"}
+{"id": 1342, "prediction": "Fly opening.", "task": "vqa"}
+{"id": 1343, "prediction": "Classic t-shirt.", "task": "vqa"}
+{"id": 1344, "prediction": "No, the top is made of fabric only.", "task": "vqa"}
+{"id": 1345, "prediction": "Yes, the top is above-the-hip length.", "task": "vqa"}

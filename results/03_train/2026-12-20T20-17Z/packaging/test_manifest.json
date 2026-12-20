@@ -1,0 +1,71 @@
+{
+ "root": "/kaggle/working/thesis/datasets/processed",
+ "files": [
+  {
+   "entry": "compat",
+   "task": "compat",
+   "path": "compat/disjoint/compat_test.jsonl",
+   "rows": 29538,
+   "images": 69839,
+   "sha256": "81278a72f3b0a7bd2d1eb5c70f73c39f347a6516dd4d8c3a02f2110b2f7fc4dc"
+  },
+  {
+   "entry": "fitb",
+   "task": "compat",
+   "path": "compat/disjoint/fitb_test.jsonl",
+   "rows": 14769,
+   "images": 68173,
+   "sha256": "f6b4430bb124f0624feb559bc9664aaac735104d1810d4654d25727214ada256"
+  },
+  {
+   "entry": "vqa_closed",
+   "task": "vqa",
+   "path": "vqa/test.jsonl",
+   "rows": 18364,
+   "images": 4592,
+   "sha256": "9ee5d2f044ae4ff0ff7479bc3830225a0d5f9f0486aaadef4aeb2285a1d4cb50"
+  },
+  {
+   "entry": "vqa_closed",
+   "task": "vqa",
+   "path": "vqa/test_official.jsonl",
+   "rows": 4632,
+   "images": 1158,
+   "sha256": "a247bf5c7510997777aa37285eff13248070f86807b60f08de744ca42343ac0c"
+  },
+  {
+   "entry": "sizefit",
+   "task": "sizefit",
+   "path": "sizefit/test.jsonl",
+   "rows": 600,
+   "images": 0,
+   "sha256": "68fb9f915780fe6d0981d20547e581be6d1b52be800453c20e308692f0321d59"
+  },
+  {
+   "entry": "sizefit",
+   "task": "sizefit",
+   "path": "sizefit/eval_edge_cases.jsonl",
+   "rows": 400,
+   "images": 0,
+   "sha256": "48d4d05751e1f00125f6dffe4822bd00946228f5dab6689b0d07b89b6b2a2bfa"
+  }
+ ],
+ "missing": [
+  {
+   "entry": "vqa_open",
+   "path": "vqa_open/test.jsonl"
+  },
+  {
+   "entry": "vqa_open",
+   "path": "vqa_open/test_official.jsonl"
+  },
+  {
+   "entry": "style",
+   "path": "style/test.jsonl"
+  },
+  {
+   "entry": "style",
+   "path": "style/test_official.jsonl"
+  }
+ ]
+}

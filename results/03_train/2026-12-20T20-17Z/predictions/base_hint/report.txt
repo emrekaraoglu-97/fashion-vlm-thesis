@@ -1,0 +1,21 @@
+task     predictions                                           n  metric          value            95% CI  also                                                                                                       
+-------  -------------------------------------------------  ----  -------------  ------  ----------------  -----------------------------------------------------------------------------------------------------------
+sizefit  sizefit_test.jsonl                                  600  row_accuracy    36.3%    [32.7%, 39.8%]  exact size 45.4%, abstain ok 24.0%, halluc. 7.3%, unparsed 1.0%                                            
+sizefit  sizefit_test.jsonl                                  600  row_accuracy    33.2%    [29.3%, 36.8%]  exact size 42.3%, abstain ok 14.0%, halluc. 14.7%, unparsed 10.3%                                          
+sizefit  sizefit_edge.jsonl                                  400  row_accuracy    29.2%    [24.8%, 34.2%]  exact size 42.4%, abstain ok 22.0%, halluc. 8.0%, unparsed 2.8%                                            
+sizefit  sizefit_edge.jsonl                                  400  row_accuracy    26.8%    [22.5%, 30.8%]  exact size 40.8%, abstain ok 8.0%, halluc. 15.5%, unparsed 9.8%                                            
+vqa      vqa_test_official.jsonl                            4632  accuracy        24.3%    [22.9%, 25.5%]  closed 7.2%, closed any length 13.5%, closed too long 43.9%, yes/no F1 62.0%, yes rate 52.0%, compar. 55.6%
+vqa      vqa_test_official.jsonl                            4632  accuracy        31.5%    [30.2%, 32.8%]  closed 10.1%, closed any length 10.1%, closed too long 0.0%, yes/no F1 54.1%, yes rate 35.8%, compar. 50.0%
+vqa      vqa_test_2000.jsonl                                2000  accuracy        28.3%    [26.0%, 30.2%]  closed 8.5%, closed any length 15.2%, closed too long 44.6%, yes/no F1 65.0%, yes rate 49.1%, compar. 80.0%
+vqa      vqa_test_2000.jsonl                                2000  accuracy        34.1%    [32.2%, 36.2%]  closed 11.2%, closed any length 11.2%, closed too long 0.0%, yes/no F1 54.4%, yes rate 31.5%, compar. 70.0%
+compat   compat_test_2000.jsonl                             2000  auc             0.551    [0.528, 0.572]  AUC from text 0.551, acc@3.5 55.5%, unparsed 13.1%                                                         
+compat   compat_test_2000.jsonl                             2000  auc             0.723    [0.701, 0.745]  AUC from text 0.520, acc@3.5 61.1%, unparsed 2.9%                                                          
+compat   fitb_test_2000.jsonl                               2000  fitb_accuracy   47.1%    [44.9%, 49.1%]  from text 47.1%, unparsed 0.0%                                                                             
+compat   fitb_test_2000.jsonl                               2000  fitb_accuracy   46.4%    [44.0%, 48.5%]  from text 46.4%, unparsed 0.0%                                                                             
+sizefit  sizefit_test.jsonl - sizefit_test.jsonl                  row_accuracy   -0.032  [-0.073, +0.010]  paired                                                                                                     
+sizefit  sizefit_edge.jsonl - sizefit_edge.jsonl                  row_accuracy   -0.025  [-0.085, +0.025]  paired                                                                                                     
+vqa      vqa_test_official.jsonl - vqa_test_official.jsonl        accuracy       +0.072  [+0.059, +0.084]  paired                                                                                                     
+vqa      vqa_test_2000.jsonl - vqa_test_2000.jsonl                accuracy       +0.058  [+0.040, +0.078]  paired                                                                                                     
+compat   compat_test_2000.jsonl - compat_test_2000.jsonl          auc            +0.173  [+0.149, +0.203]  paired                                                                                                     
+compat   fitb_test_2000.jsonl - fitb_test_2000.jsonl              fitb_accuracy  -0.007  [-0.017, +0.003]  paired                                                                                                     
+wrote /kaggle/working/runs/predictions/base_hint/report.json
